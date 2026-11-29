@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+
+<html class="h-full bg-surface" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>CampusCash - Notifications &amp; Alerts</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-tint": "#006a61",
+            "on-secondary-fixed-variant": "#005236",
+            "primary-fixed-dim": "#6bd8cb",
+            "outline-variant": "#bcc9c6",
+            "inverse-on-surface": "#eaf1ff",
+            "surface": "#f8f9ff",
+            "tertiary-fixed-dim": "#ffb77d",
+            "surface-container-low": "#eff4ff",
+            "outline": "#6d7a77",
+            "primary-container": "#008378",
+            "on-background": "#0b1c30",
+            "surface-container-lowest": "#ffffff",
+            "primary": "#00685f",
+            "on-secondary-fixed": "#002113",
+            "inverse-surface": "#213145",
+            "inverse-primary": "#6bd8cb",
+            "on-tertiary": "#ffffff",
+            "on-surface": "#0b1c30",
+            "background": "#f8f9ff",
+            "on-tertiary-fixed-variant": "#6e3900",
+            "on-surface-variant": "#3d4947",
+            "surface-variant": "#d3e4fe",
+            "on-primary-container": "#f4fffc",
+            "tertiary": "#8d4b00",
+            "surface-container-highest": "#d3e4fe",
+            "error": "#ba1a1a",
+            "secondary-fixed": "#6ffbbe",
+            "surface-container-high": "#dce9ff",
+            "on-tertiary-container": "#fffbff",
+            "on-secondary": "#ffffff",
+            "primary-fixed": "#89f5e7",
+            "surface-dim": "#cbdbf5",
+            "on-primary-fixed-variant": "#005049",
+            "on-primary-fixed": "#00201d",
+            "tertiary-fixed": "#ffdcc3",
+            "surface-bright": "#f8f9ff",
+            "on-secondary-container": "#00714d",
+            "on-primary": "#ffffff",
+            "on-tertiary-fixed": "#2f1500",
+            "surface-container": "#e5eeff",
+            "secondary": "#006c49",
+            "on-error": "#ffffff",
+            "error-container": "#ffdad6",
+            "tertiary-container": "#b15f00",
+            "secondary-fixed-dim": "#4edea3",
+            "secondary-container": "#6cf8bb",
+            "on-error-container": "#93000a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "space-md": "0.75rem",
+            "space-xs": "0.25rem",
+            "gutter": "0.75rem",
+            "margin": "1rem",
+            "space-lg": "1rem",
+            "space-xl": "1.5rem"
+          },
+          "fontFamily": {
+            "title-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "currency-display": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "currency-item": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "display": ["Plus Jakarta Sans"],
+            "title-md": ["Inter"],
+            "label-md": ["Inter"]
+          },
+          "fontSize": {
+            "title-lg": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "currency-display": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "currency-item": ["15px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "title-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    /* Mobile app viewport mock wrapping */
+    @media (min-width: 640px) {
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        background-color: #e2e8f0;
+      }
+      .mobile-frame {
+        max-width: 390px;
+        min-height: 844px;
+        height: 100vh;
+        max-height: 890px;
+        border-radius: 40px;
+        box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
+        overflow: hidden;
+        border: 8px solid #0f172a;
+        position: relative;
+      }
+    }
+    /* Hide scrollbar for category pills */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface antialiased selection:bg-primary selection:text-white m-0 p-0 font-body-md">
+<!-- Mobile Viewport Container -->
+<div class="mobile-frame w-full max-w-[390px] mx-auto bg-surface flex flex-col h-full relative overflow-hidden">
+<!-- Top Status Bar & App Bar Area -->
+<header class="bg-surface-container-lowest sticky top-0 z-40 w-full pt-safe border-b border-outline-variant/30">
+<!-- iOS / Modern Native Status Bar Mock -->
+<div class="flex justify-between items-center px-margin pt-2 text-[13px] font-semibold text-on-surface font-title-md">
+<span>9:41</span>
+<div class="flex items-center space-x-1.5 text-on-surface">
+<span class="material-symbols-outlined text-[16px]">signal_cellular_alt</span>
+<span class="material-symbols-outlined text-[16px]">wifi</span>
+<span class="material-symbols-outlined text-[18px]">battery_full</span>
+</div>
+</div>
+<!-- Top Bar Content -->
+<div class="flex justify-between items-center w-full px-margin h-14">
+<div class="flex items-center space-x-2">
+<a aria-label="Back to Home" class="p-1.5 -ml-1.5 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors active:scale-95 duration-150 flex items-center justify-center" href="index.html">
+<span class="material-symbols-outlined text-[24px]">arrow_back</span>
+</a>
+<h1 class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">Notifications</h1>
+</div>
+<button class="text-label-sm font-label-sm font-semibold text-primary bg-primary-container/10 hover:bg-primary-container/20 px-3 py-1.5 rounded-full transition-colors active:scale-95 duration-150" id="markAllReadBtn">
+          Mark all read
+        </button>
+</div>
+<!-- Filter Chips Row -->
+<div class="flex items-center space-x-2 px-margin pb-3 overflow-x-auto no-scrollbar">
+<button class="filter-pill flex items-center shrink-0 space-x-1.5 px-3 py-1.5 rounded-full bg-primary text-on-primary font-label-md text-label-md font-medium shadow-sm transition-transform active:scale-95">
+<span>All</span>
+<span class="bg-on-primary/20 text-on-primary text-[10px] px-1.5 py-0.2 rounded-full font-bold">5</span>
+</button>
+<button class="filter-pill flex items-center shrink-0 space-x-1.5 px-3 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant/40 hover:bg-surface-container-low font-label-md text-label-md font-medium transition-transform active:scale-95">
+<span>Unread</span>
+<span class="bg-secondary-container text-on-secondary-container text-[10px] px-1.5 py-0.2 rounded-full font-bold">3</span>
+</button>
+<button class="filter-pill flex items-center shrink-0 space-x-1.5 px-3 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant/40 hover:bg-surface-container-low font-label-md text-label-md font-medium transition-transform active:scale-95">
+<span>Budget Alerts</span>
+<span class="bg-surface-container text-on-surface-variant text-[10px] px-1.5 py-0.2 rounded-full font-bold">2</span>
+</button>
+<button class="filter-pill flex items-center shrink-0 space-x-1.5 px-3 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant/40 hover:bg-surface-container-low font-label-md text-label-md font-medium transition-transform active:scale-95">
+<span>Bill Reminders</span>
+<span class="bg-surface-container text-on-surface-variant text-[10px] px-1.5 py-0.2 rounded-full font-bold">1</span>
+</button>
+</div>
+</header>
+<!-- Scrollable Main Content -->
+<main class="flex-1 overflow-y-auto no-scrollbar pb-28">
+<!-- SECTION: TODAY -->
+<section class="mt-4">
+<div class="flex items-center justify-between px-margin mb-2">
+<div class="flex items-center space-x-2">
+<span class="font-label-sm text-label-sm font-semibold tracking-wider text-outline uppercase">Today</span>
+<span class="bg-secondary-container text-on-secondary-container font-label-sm text-[10px] px-2 py-0.5 rounded-full font-bold">3 new</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">Oct 19, 2024</span>
+</div>
+<div class="px-margin space-y-3">
+<!-- Item 1: Budget Alert (Unread) -->
+<article class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-space-lg shadow-sm relative overflow-hidden transition-all duration-200 hover:shadow-md">
+<div class="flex items-start space-x-space-md">
+<div class="shrink-0 w-10 h-10 rounded-full bg-tertiary-fixed/40 text-tertiary border border-tertiary-fixed-dim flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]" data-icon="warning" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-1 mb-1">
+<div class="flex items-center space-x-1.5 truncate">
+<h2 class="font-title-md text-title-md text-on-surface font-semibold truncate">Budget Alert · Food</h2>
+<span class="w-2 h-2 rounded-full bg-primary shrink-0 animate-pulse"></span>
+</div>
+<span class="font-label-sm text-label-sm text-outline shrink-0">10m ago</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-snug mb-3">
+                  Food budget is <span class="font-semibold text-tertiary">80% used</span>. You have spent ₹2,000 of your ₹2,500 monthly limit with 11 days remaining.
+                </p>
+<div class="flex items-center space-x-2">
+<a class="inline-flex items-center space-x-1 px-3 py-1.5 rounded-lg border border-primary/30 text-primary bg-primary-container/10 font-label-md text-label-md font-semibold hover:bg-primary-container/20 transition-colors active:scale-95" href="budget.html">
+<span>Review Budget</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+</div>
+</div>
+</div>
+</article>
+<!-- Item 2: Recurring Bill Due (Unread) -->
+<article class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-space-lg shadow-sm relative overflow-hidden transition-all duration-200 hover:shadow-md">
+<div class="flex items-start space-x-space-md">
+<div class="shrink-0 w-10 h-10 rounded-full bg-primary-fixed/40 text-primary border border-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]" data-icon="receipt_long">receipt_long</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-1 mb-1">
+<div class="flex items-center space-x-1.5 truncate">
+<h2 class="font-title-md text-title-md text-on-surface font-semibold truncate">Recurring Expense · Mess Dues</h2>
+<span class="w-2 h-2 rounded-full bg-primary shrink-0 animate-pulse"></span>
+</div>
+<span class="font-label-sm text-label-sm text-outline shrink-0">2h ago</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-snug mb-3">
+                  Campus Mess payment of <span class="font-currency-item font-semibold text-on-surface">₹2,500</span> is due tomorrow (20 Oct). Ensure sufficient balance in your primary UPI bank account.
+                </p>
+<div class="flex items-center space-x-2">
+<a class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-primary text-on-primary font-label-md text-label-md font-semibold shadow-sm hover:bg-surface-tint transition-colors active:scale-95" href="recurring.html">
+<span class="material-symbols-outlined text-[16px]">account_balance_wallet</span>
+<span>Pay via UPI</span>
+</a>
+<span class="text-label-sm text-label-sm text-secondary font-medium">Due in 24 hrs</span>
+</div>
+</div>
+</div>
+</article>
+<!-- Item 3: Spending Pace Notice (Unread) -->
+<article class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-space-lg shadow-sm relative overflow-hidden transition-all duration-200 hover:shadow-md">
+<div class="flex items-start space-x-space-md">
+<div class="shrink-0 w-10 h-10 rounded-full bg-error-container/40 text-error border border-error-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]" data-icon="trending_up">trending_up</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-1 mb-1">
+<div class="flex items-center space-x-1.5 truncate">
+<h2 class="font-title-md text-title-md text-on-surface font-semibold truncate">Daily Spending Pace</h2>
+<span class="w-2 h-2 rounded-full bg-primary shrink-0 animate-pulse"></span>
+</div>
+<span class="font-label-sm text-label-sm text-outline shrink-0">4h ago</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-snug mb-2.5">
+                  Today's spending is <span class="font-currency-item font-semibold text-error">₹140</span>, which is higher than your recommended <span class="font-currency-item text-on-surface">₹78/day</span> pace. Limit snacks to stay on track.
+                </p>
+<div class="inline-flex items-center space-x-1 px-2.5 py-1 rounded bg-error-container/40 text-on-error-container font-label-sm text-label-sm font-medium">
+<span class="material-symbols-outlined text-[14px]">info</span>
+<span>Exceeds daily target</span>
+</div>
+</div>
+</div>
+</article>
+</div>
+</section>
+<!-- SECTION: YESTERDAY -->
+<section class="mt-6">
+<div class="flex items-center justify-between px-margin mb-2">
+<span class="font-label-sm text-label-sm font-semibold tracking-wider text-outline uppercase">Yesterday</span>
+<span class="font-label-sm text-label-sm text-outline">Oct 18, 2024</span>
+</div>
+<div class="px-margin space-y-3">
+<!-- Item 4: Monthly Spending Report (Read) -->
+<article class="bg-surface-container-lowest/80 border border-outline-variant/30 rounded-xl p-space-lg shadow-sm relative overflow-hidden transition-all duration-200 hover:shadow-md opacity-90">
+<div class="flex items-start space-x-space-md">
+<div class="shrink-0 w-10 h-10 rounded-full bg-surface-variant text-primary border border-outline-variant/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]" data-icon="bar_chart">bar_chart</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-1 mb-1">
+<h2 class="font-title-md text-title-md text-on-surface font-semibold truncate">Monthly Spending Report Ready</h2>
+<span class="font-label-sm text-label-sm text-outline shrink-0">8:30 PM</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-snug mb-3">
+                  Your mid-month spending overview is generated. Total expenses: <span class="font-currency-item font-semibold text-on-surface">₹3,660</span>. You saved <span class="font-currency-item font-semibold text-secondary">₹460</span> compared to last month!
+                </p>
+<div class="flex items-center space-x-2">
+<a class="inline-flex items-center space-x-1 px-3 py-1.5 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md font-medium hover:bg-surface-container transition-colors active:scale-95" href="analytics.html">
+<span>View Analytics</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</article>
+<!-- Item 5: Savings Goal Milestone (Read) -->
+<article class="bg-surface-container-lowest/80 border border-outline-variant/30 rounded-xl p-space-lg shadow-sm relative overflow-hidden transition-all duration-200 hover:shadow-md opacity-90">
+<div class="flex items-start space-x-space-md">
+<div class="shrink-0 w-10 h-10 rounded-full bg-secondary-fixed/50 text-secondary border border-secondary-fixed-dim flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]" data-icon="emoji_events">emoji_events</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-1 mb-1">
+<h2 class="font-title-md text-title-md text-on-surface font-semibold truncate">Goal Progress · Headphones</h2>
+<span class="font-label-sm text-label-sm text-outline shrink-0">2:15 PM</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-snug mb-2">
+                  You reached <span class="font-semibold text-secondary">61%</span> (<span class="font-currency-item font-semibold text-on-surface">₹1,850</span> / ₹3,000) of your New Headphones goal.
+                </p>
+<!-- Mini Progress Bar -->
+<div class="w-full bg-surface-container rounded-full h-2 mb-3 overflow-hidden">
+<div class="bg-secondary h-2 rounded-full" style="width: 61%"></div>
+</div>
+<div class="flex items-center space-x-2">
+<a class="inline-flex items-center space-x-1 px-3 py-1.5 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md font-medium hover:bg-surface-container transition-colors active:scale-95" href="goals.html">
+<span>View Goals</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+</div>
+</div>
+</div>
+</article>
+</div>
+</section>
+<!-- Settings Preference Nudge Banner -->
+<div class="mt-6 mx-margin p-3.5 bg-surface-container-low rounded-xl border border-outline-variant/30 flex items-center justify-between">
+<div class="flex items-center space-x-2.5">
+<span class="material-symbols-outlined text-primary text-[20px]">tune</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Manage alerts in <span class="font-semibold text-on-surface">Profile Settings</span>
+</p>
+</div>
+<a class="text-primary hover:text-surface-tint font-label-sm text-label-sm font-semibold flex items-center active:scale-95 transition-transform" href="profile.html">
+<span>Edit</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+</div>
+</main>
+<!-- Bottom Navigation Bar (CampusCash Design System Shell Component) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-gutter h-16 pb-safe bg-surface-container-lowest dark:bg-inverse-surface border-t border-outline-variant/30 dark:border-outline/20">
+<!-- Home -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-3 py-1 hover:text-primary dark:hover:text-primary-fixed transition-colors duration-150 active:scale-95" href="index.html">
+<span class="material-symbols-outlined text-[24px]" data-icon="home">home</span>
+<span class="text-label-sm font-label-sm mt-0.5">Home</span>
+</a>
+<!-- Expenses -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-3 py-1 hover:text-primary dark:hover:text-primary-fixed transition-colors duration-150 active:scale-95" href="expenses.html">
+<span class="material-symbols-outlined text-[24px]" data-icon="receipt_long">receipt_long</span>
+<span class="text-label-sm font-label-sm mt-0.5">Expenses</span>
+</a>
+<!-- Analytics -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-3 py-1 hover:text-primary dark:hover:text-primary-fixed transition-colors duration-150 active:scale-95" href="analytics.html">
+<span class="material-symbols-outlined text-[24px]" data-icon="bar_chart">bar_chart</span>
+<span class="text-label-sm font-label-sm mt-0.5">Analytics</span>
+</a>
+<!-- Budget -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-3 py-1 hover:text-primary dark:hover:text-primary-fixed transition-colors duration-150 active:scale-95" href="budget.html">
+<span class="material-symbols-outlined text-[24px]" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="text-label-sm font-label-sm mt-0.5">Budget</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-3 py-1 hover:text-primary dark:hover:text-primary-fixed transition-colors duration-150 active:scale-95" href="profile.html">
+<span class="material-symbols-outlined text-[24px]" data-icon="person">person</span>
+<span class="text-label-sm font-label-sm mt-0.5">Profile</span>
+</a>
+</nav>
+</div>
+<!-- Inline Script for Filter and Mark All Read Micro-interactions -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const markAllReadBtn = document.getElementById('markAllReadBtn');
+      const unreadDots = document.querySelectorAll('.animate-pulse');
+      const filterPills = document.querySelectorAll('.filter-pill');
+
+      if (markAllReadBtn) {
+        markAllReadBtn.addEventListener('click', () => {
+          unreadDots.forEach(dot => {
+            dot.classList.remove('animate-pulse', 'bg-primary');
+            dot.classList.add('hidden');
+          });
+          markAllReadBtn.textContent = 'All read';
+          markAllReadBtn.classList.remove('text-primary', 'bg-primary-container/10');
+          markAllReadBtn.classList.add('text-outline', 'bg-transparent', 'cursor-default');
+        });
+      }
+
+      filterPills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          filterPills.forEach(p => {
+            p.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+            p.classList.add('bg-surface-container-lowest', 'text-on-surface-variant', 'border', 'border-outline-variant/40');
+            const badge = p.querySelector('span:last-child');
+            if (badge && !badge.classList.contains('bg-secondary-container')) {
+              badge.classList.remove('bg-on-primary/20', 'text-on-primary');
+              badge.classList.add('bg-surface-container', 'text-on-surface-variant');
+            }
+          });
+
+          pill.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant', 'border', 'border-outline-variant/40');
+          pill.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+          const activeBadge = pill.querySelector('span:last-child');
+          if (activeBadge) {
+            activeBadge.classList.remove('bg-surface-container', 'text-on-surface-variant', 'bg-secondary-container', 'text-on-secondary-container');
+            activeBadge.classList.add('bg-on-primary/20', 'text-on-primary');
+          }
+        });
+      });
+    });
+  </script>
+</body></html>

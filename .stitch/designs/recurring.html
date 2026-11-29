@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Recurring Expenses - CampusCash</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config Verbatim -->
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-low": "#eff4ff",
+            "secondary": "#006c49",
+            "secondary-fixed": "#6ffbbe",
+            "surface": "#f8f9ff",
+            "on-secondary-container": "#00714d",
+            "on-background": "#0b1c30",
+            "outline": "#6d7a77",
+            "tertiary-fixed-dim": "#ffb77d",
+            "on-tertiary-container": "#fffbff",
+            "surface-container-highest": "#d3e4fe",
+            "background": "#f8f9ff",
+            "on-tertiary-fixed-variant": "#6e3900",
+            "error": "#ba1a1a",
+            "surface-container-high": "#dce9ff",
+            "on-error": "#ffffff",
+            "primary-fixed-dim": "#6bd8cb",
+            "surface-dim": "#cbdbf5",
+            "primary-fixed": "#89f5e7",
+            "outline-variant": "#bcc9c6",
+            "surface-tint": "#006a61",
+            "on-tertiary-fixed": "#2f1500",
+            "on-primary-container": "#f4fffc",
+            "on-tertiary": "#ffffff",
+            "on-surface-variant": "#3d4947",
+            "inverse-primary": "#6bd8cb",
+            "on-primary-fixed": "#00201d",
+            "surface-container": "#e5eeff",
+            "secondary-fixed-dim": "#4edea3",
+            "primary": "#00685f",
+            "on-primary": "#ffffff",
+            "on-secondary": "#ffffff",
+            "inverse-surface": "#213145",
+            "primary-container": "#008378",
+            "tertiary-container": "#b15f00",
+            "tertiary-fixed": "#ffdcc3",
+            "error-container": "#ffdad6",
+            "inverse-on-surface": "#eaf1ff",
+            "on-secondary-fixed": "#002113",
+            "tertiary": "#8d4b00",
+            "surface-variant": "#d3e4fe",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-fixed-variant": "#005049",
+            "surface-bright": "#f8f9ff",
+            "on-secondary-fixed-variant": "#005236",
+            "secondary-container": "#6cf8bb",
+            "on-error-container": "#93000a",
+            "on-surface": "#0b1c30"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-xl": "1.5rem",
+            "space-lg": "1rem",
+            "margin": "1rem",
+            "space-sm": "0.5rem",
+            "space-md": "0.75rem",
+            "gutter": "0.75rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "title-md": ["Inter"],
+            "body-md": ["Inter"],
+            "title-lg": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "display": ["Plus Jakarta Sans"],
+            "currency-item": ["Inter"],
+            "label-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "currency-display": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "title-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "title-lg": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "display": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "currency-item": ["15px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "currency-display": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    /* Physical tap states and micro-interactions */
+    .tap-press {
+      transition: transform 0.12s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .tap-press:active {
+      transform: scale(0.97);
+    }
+    /* Hide horizontal scrollbar */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md antialiased min-h-screen flex flex-col justify-between items-center selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Mobile Viewport Container (390px simulated/constrained) -->
+<div class="w-full max-w-[390px] min-h-screen flex flex-col bg-background relative shadow-sm pb-24">
+<!-- Top App Bar Component -->
+<header class="sticky top-0 z-40 bg-surface/95 backdrop-blur-md px-margin h-14 flex items-center justify-between border-b border-outline-variant/30">
+<div class="flex items-center gap-3">
+<a class="tap-press w-9 h-9 flex items-center justify-center rounded-full hover:bg-surface-container-low text-on-surface transition-colors" href="budget.html">
+<span class="material-symbols-outlined text-[22px]">arrow_back</span>
+</a>
+<h1 class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">Recurring Expenses</h1>
+</div>
+<button class="tap-press bg-primary hover:bg-primary-container text-on-primary font-title-md text-[13px] px-3.5 py-1.5 rounded-full flex items-center gap-1 shadow-sm font-semibold transition-all" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Add Bill</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 px-margin pt-4 flex flex-col gap-4">
+<!-- Monthly Commitments Summary Card (Bento Style) -->
+<section class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-space-lg shadow-[0px_1px_3px_rgba(15,23,42,0.04)]">
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-md text-label-md text-on-surface-variant font-medium">Total Committed</span>
+<div class="flex items-baseline gap-1.5 mt-0.5">
+<span class="font-currency-display text-currency-display text-on-surface tracking-tight">₹6,998</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">/ month</span>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 bg-surface-container-low text-primary px-2.5 py-1 rounded-full text-label-sm font-label-sm font-semibold border border-outline-variant/20">
+<span class="material-symbols-outlined text-[14px]">event_repeat</span>
+<span>4 Active Bills</span>
+</span>
+</div>
+<div class="mt-3.5 pt-3 border-t border-outline-variant/20 flex flex-col gap-2">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-primary">info</span>
+              Included in monthly budget
+            </span>
+<span class="font-semibold text-on-surface">₹6,998 / ₹12,000</span>
+</div>
+<!-- Progress Bar for Committed Share of Budget -->
+<div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full transition-all duration-300" style="width: 58.3%;"></div>
+</div>
+<span class="font-body-sm text-[11px] text-on-surface-variant">58% of ₹12,000 monthly allowance reserved for fixed commitments</span>
+</div>
+</section>
+<!-- Upcoming Due Alert Card -->
+<section class="bg-[#FFFBEB] border border-[#FDE68A] rounded-xl p-3.5 shadow-sm flex items-start gap-3">
+<div class="w-9 h-9 rounded-full bg-[#FEF3C7] flex items-center justify-center shrink-0 text-[#B45309]">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">notifications_active</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<h2 class="font-title-md text-[13px] text-[#92400E] font-semibold">Payment Due Tomorrow</h2>
+<span class="text-[11px] font-bold text-[#B45309] bg-[#FEF3C7] px-2 py-0.5 rounded-full">20 Oct</span>
+</div>
+<p class="font-body-sm text-body-sm text-[#78350F] mt-1 leading-snug">
+            Mess payment of <span class="font-semibold text-on-surface">₹2,500</span> is due tomorrow. Ensure sufficient balance in your primary UPI bank account.
+          </p>
+<div class="flex items-center gap-2 mt-2.5">
+<button class="tap-press bg-[#D97706] hover:bg-[#B45309] text-white font-label-md text-label-md px-3 py-1.5 rounded-lg font-semibold shadow-xs" type="button">
+              Pay via UPI
+            </button>
+<button class="tap-press bg-transparent hover:bg-[#FEF3C7] text-[#92400E] font-label-md text-label-md px-2.5 py-1.5 rounded-lg font-medium transition-colors" type="button">
+              Snooze
+            </button>
+</div>
+</div>
+</section>
+<!-- Frequency Filter Tabs (Horizontal Scrollable Pills) -->
+<section class="overflow-x-auto no-scrollbar -mx-margin px-margin py-1">
+<div class="flex items-center gap-2 min-w-max">
+<!-- Active Tab -->
+<button class="tap-press px-3.5 py-1.5 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md font-semibold shadow-xs border border-secondary/20 flex items-center gap-1.5" type="button">
+<span>All</span>
+<span class="w-4 h-4 rounded-full bg-on-secondary-container/10 flex items-center justify-center text-[10px]">4</span>
+</button>
+<!-- Inactive Tabs -->
+<button class="tap-press px-3.5 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-label-md text-label-md font-medium border border-outline-variant/30 flex items-center gap-1.5" type="button">
+<span>Monthly</span>
+<span class="text-on-surface-variant/70 text-[11px]">3</span>
+</button>
+<button class="tap-press px-3.5 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-label-md text-label-md font-medium border border-outline-variant/30 flex items-center gap-1.5" type="button">
+<span>Daily / Weekly</span>
+<span class="text-on-surface-variant/70 text-[11px]">0</span>
+</button>
+<button class="tap-press px-3.5 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-label-md text-label-md font-medium border border-outline-variant/30 flex items-center gap-1.5" type="button">
+<span>Annual</span>
+<span class="text-on-surface-variant/70 text-[11px]">1</span>
+</button>
+</div>
+</section>
+<!-- Recurring Subscriptions & Fixed Bills List -->
+<section class="flex flex-col gap-2.5">
+<div class="flex items-center justify-between px-0.5">
+<span class="font-title-md text-title-md text-on-surface font-semibold">Active Subscriptions</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Sorted by due date</span>
+</div>
+<!-- Card 1: Hostel Rent & Maintenance -->
+<article class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-3.5 shadow-[0px_1px_3px_rgba(15,23,42,0.04)] flex flex-col gap-2.5 tap-press">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-[#E0F2FE] text-[#0284C7] flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">apartment</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface font-semibold leading-tight">Hostel Rent &amp; Maint.</h3>
+<span class="font-body-sm text-[12px] text-on-surface-variant">Due 1st of every month</span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-currency-item text-currency-item text-on-surface font-bold tracking-tight">₹4,000</span>
+<span class="block font-body-sm text-[11px] text-on-surface-variant">/ month</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant/20 font-label-sm text-label-sm">
+<span class="inline-flex items-center gap-1 text-[#15803D] bg-[#DCFCE7] px-2 py-0.5 rounded-full font-semibold">
+<span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+              Paid for Oct
+            </span>
+<div class="flex items-center gap-3 text-on-surface-variant">
+<span class="text-body-sm text-[11px]">Auto-record ON</span>
+<button aria-label="Bill actions" class="p-1 hover:text-on-surface" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 2: Campus Mess & Canteen Dues -->
+<article class="bg-surface-container-lowest border-2 border-[#FDE68A] rounded-xl p-3.5 shadow-sm flex flex-col gap-2.5 tap-press relative overflow-hidden">
+<div class="absolute -right-6 top-3 bg-[#FEF3C7] text-[#B45309] text-[10px] font-bold px-7 py-0.5 rotate-45 uppercase tracking-wider">
+            Due
+          </div>
+<div class="flex items-start justify-between pr-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-[#FEF3C7] text-[#D97706] flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">restaurant</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface font-semibold leading-tight">Campus Mess &amp; Canteen</h3>
+<span class="font-body-sm text-[12px] text-[#B45309] font-medium">Due tomorrow (20 Oct)</span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-currency-item text-currency-item text-[#DC2626] font-bold tracking-tight">₹2,500</span>
+<span class="block font-body-sm text-[11px] text-on-surface-variant">/ month</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant/20">
+<span class="inline-flex items-center gap-1 text-[#B45309] bg-[#FEF3C7] px-2 py-0.5 rounded-full font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[13px]">alarm</span>
+              Due soon
+            </span>
+<div class="flex items-center gap-2">
+<button class="tap-press bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md font-semibold px-3 py-1 rounded-md shadow-xs" type="button">
+                Pay via UPI
+              </button>
+<button class="tap-press border border-outline-variant/40 hover:bg-surface-container-low text-on-surface-variant font-label-md text-label-md font-medium px-2.5 py-1 rounded-md" type="button">
+                Mark Paid
+              </button>
+</div>
+</div>
+</article>
+<!-- Card 3: Mobile 5G Student Recharge -->
+<article class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-3.5 shadow-[0px_1px_3px_rgba(15,23,42,0.04)] flex flex-col gap-2.5 tap-press">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-[#CCFBF1] text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">wifi_tethering</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface font-semibold leading-tight">Mobile 5G Student Pack</h3>
+<span class="font-body-sm text-[12px] text-on-surface-variant">Renews 28 Oct</span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-currency-item text-currency-item text-on-surface font-bold tracking-tight">₹299</span>
+<span class="block font-body-sm text-[11px] text-on-surface-variant">/ 28 days</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant/20 font-label-sm text-label-sm">
+<span class="inline-flex items-center gap-1 text-on-secondary-container bg-secondary-container/40 px-2 py-0.5 rounded-full font-medium">
+<span class="material-symbols-outlined text-[13px]">autorenew</span>
+              Auto-debit active
+            </span>
+<span class="text-body-sm text-[11px] text-on-surface-variant">Jio Prepaid · 8 days left</span>
+</div>
+</article>
+<!-- Card 4: Spotify & Cloud Subscriptions -->
+<article class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-3.5 shadow-[0px_1px_3px_rgba(15,23,42,0.04)] flex flex-col gap-2.5 tap-press">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-[#F3E8FF] text-[#7E22CE] flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">headphones</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface font-semibold leading-tight">Spotify Duo + Google One</h3>
+<span class="font-body-sm text-[12px] text-on-surface-variant">Renews 05 Nov</span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-currency-item text-currency-item text-on-surface font-bold tracking-tight">₹199</span>
+<span class="block font-body-sm text-[11px] text-on-surface-variant">your share</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant/20 font-label-sm text-label-sm">
+<span class="inline-flex items-center gap-1 text-on-surface-variant bg-surface-container-low px-2 py-0.5 rounded-full font-medium">
+<span class="material-symbols-outlined text-[13px]">group</span>
+              Shared with Rohan &amp; Sid
+            </span>
+<a class="text-primary hover:underline font-semibold text-[11px]" href="expenses.html">View split</a>
+</div>
+</article>
+</section>
+<!-- Student Tip / Split Action Banner -->
+<section class="bg-surface-container-low border border-outline-variant/30 rounded-xl p-3.5 flex items-center gap-3 mt-1">
+<div class="w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">share</span>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="font-title-md text-[13px] text-on-surface font-semibold">Splitting a flat bill?</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-tight mt-0.5">
+            Divide Wi-Fi or electricity with your roommates in one click.
+          </p>
+</div>
+<button class="tap-press bg-surface-container-lowest border border-outline-variant/40 hover:bg-surface-container-highest text-on-surface text-label-md font-label-md px-3 py-1.5 rounded-lg font-semibold shrink-0" type="button">
+          Split
+        </button>
+</section>
+</main>
+<!-- Bottom Navigation Bar (Matching Shared Components JSON) -->
+<!-- Active Tab: Budget (Semantic match for recurring commitments management) -->
+<nav aria-label="Bottom navigation" class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-gutter h-16 pb-safe bg-surface-container-lowest shadow-[0px_-2px_6px_rgba(15,23,42,0.03)]">
+<!-- Home -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:text-primary transition-colors duration-150 active:scale-95" href="index.html">
+<span class="material-symbols-outlined text-[22px]">home</span>
+<span class="text-label-sm font-label-sm mt-0.5">Home</span>
+</a>
+<!-- Expenses -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:text-primary transition-colors duration-150 active:scale-95" href="expenses.html">
+<span class="material-symbols-outlined text-[22px]">receipt_long</span>
+<span class="text-label-sm font-label-sm mt-0.5">Expenses</span>
+</a>
+<!-- Analytics -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:text-primary transition-colors duration-150 active:scale-95" href="analytics.html">
+<span class="material-symbols-outlined text-[22px]">bar_chart</span>
+<span class="text-label-sm font-label-sm mt-0.5">Analytics</span>
+</a>
+<!-- Budget (ACTIVE) -->
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-3 py-1 font-semibold active:scale-95 transition-transform duration-150" href="budget.html">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+<span class="text-label-sm font-label-sm mt-0.5">Budget</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:text-primary transition-colors duration-150 active:scale-95" href="profile.html">
+<span class="material-symbols-outlined text-[22px]">person</span>
+<span class="text-label-sm font-label-sm mt-0.5">Profile</span>
+</a>
+</nav>
+</div>
+</body></html>

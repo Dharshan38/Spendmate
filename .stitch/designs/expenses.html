@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+
+<html class="h-full bg-surface" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Expenses - CampusCash</title>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Inter & Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS with forms & container-queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-surface-variant": "#3d4947",
+            "on-secondary-container": "#00714d",
+            "inverse-primary": "#6bd8cb",
+            "tertiary-fixed-dim": "#ffb77d",
+            "inverse-on-surface": "#eaf1ff",
+            "on-tertiary-container": "#fffbff",
+            "on-tertiary": "#ffffff",
+            "on-surface": "#0b1c30",
+            "on-secondary": "#ffffff",
+            "tertiary-fixed": "#ffdcc3",
+            "on-error": "#ffffff",
+            "secondary-fixed-dim": "#4edea3",
+            "on-error-container": "#93000a",
+            "secondary-container": "#6cf8bb",
+            "outline-variant": "#bcc9c6",
+            "surface": "#f8f9ff",
+            "surface-variant": "#d3e4fe",
+            "outline": "#6d7a77",
+            "surface-dim": "#cbdbf5",
+            "on-primary": "#ffffff",
+            "tertiary": "#8d4b00",
+            "surface-container-highest": "#d3e4fe",
+            "secondary-fixed": "#6ffbbe",
+            "on-primary-container": "#f4fffc",
+            "secondary": "#006c49",
+            "primary-fixed-dim": "#6bd8cb",
+            "on-secondary-fixed": "#002113",
+            "error-container": "#ffdad6",
+            "on-primary-fixed": "#00201d",
+            "surface-bright": "#f8f9ff",
+            "surface-tint": "#006a61",
+            "on-tertiary-fixed": "#2f1500",
+            "inverse-surface": "#213145",
+            "surface-container-high": "#dce9ff",
+            "error": "#ba1a1a",
+            "background": "#f8f9ff",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-fixed-variant": "#005049",
+            "surface-container": "#e5eeff",
+            "on-secondary-fixed-variant": "#005236",
+            "on-tertiary-fixed-variant": "#6e3900",
+            "on-background": "#0b1c30",
+            "surface-container-low": "#eff4ff",
+            "tertiary-container": "#b15f00",
+            "primary": "#00685f",
+            "primary-container": "#008378",
+            "primary-fixed": "#89f5e7"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "0.75rem",
+            "space-xl": "1.5rem",
+            "space-md": "0.75rem",
+            "margin": "1rem"
+          },
+          "fontFamily": {
+            "title-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "title-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "body-md": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "currency-display": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "currency-item": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "display": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "title-lg": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "title-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "currency-display": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "currency-item": ["15px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "display": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="h-full bg-surface text-on-surface flex flex-col font-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Mobile Viewport Container (390px x 844px Frame Constraint) -->
+<div class="mx-auto w-full max-w-[390px] min-h-screen bg-surface flex flex-col relative pb-24 shadow-sm border-x border-outline-variant/30">
+<!-- Top App Bar (Shared Components Specs) -->
+<header class="sticky top-0 z-40 bg-surface/95 backdrop-blur-md px-margin pt-3 pb-2 flex justify-between items-center transition-colors">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center text-primary font-title-md text-title-md border border-outline-variant/40">
+<span class="material-symbols-outlined text-[20px]" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<h1 class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">Expenses</h1>
+<span class="px-1.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-semibold">42</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">October 2024</p>
+</div>
+</div>
+<!-- Action items -->
+<div class="flex items-center gap-1.5">
+<button aria-label="Filter ledger" class="w-9 h-9 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-low active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="tune">tune</span>
+</button>
+<a class="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-primary text-on-primary font-title-md text-title-md hover:bg-primary-container active:scale-95 shadow-sm transition-all" href="add-expense.html">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+<span>Add</span>
+</a>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col px-margin gap-4">
+<!-- Search & Filter Controls -->
+<section class="flex flex-col gap-2.5 pt-1">
+<!-- Search Input -->
+<div class="relative w-full flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant/70 text-[20px] pointer-events-none" data-icon="search">search</span>
+<input class="w-full h-11 pl-10 pr-9 rounded-xl bg-surface-container-lowest border border-outline-variant/50 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-primary focus:ring-0 shadow-sm transition-all" id="ledger-search" placeholder="Search merchant, note, or category..." type="text"/>
+<button class="absolute right-3 text-on-surface-variant/60 hover:text-on-surface active:scale-90 transition-transform" id="clear-search-btn" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="close">close</span>
+</button>
+</div>
+<!-- Filter Chips (Horizontally Scrollable) -->
+<div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 -mx-margin px-margin">
+<!-- Active Pill -->
+<button class="flex-shrink-0 h-8 px-3 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md font-semibold flex items-center gap-1.5 border border-secondary/20 shadow-xs" type="button">
+<span>All</span>
+<span class="w-4 h-4 rounded-full bg-on-secondary-container text-surface-container-lowest text-[10px] flex items-center justify-center">42</span>
+</button>
+<button class="flex-shrink-0 h-8 px-3 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label-md text-label-md border border-outline-variant/40 active:scale-95 transition-all" type="button">
+            Food
+          </button>
+<button class="flex-shrink-0 h-8 px-3 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label-md text-label-md border border-outline-variant/40 active:scale-95 transition-all" type="button">
+            Transport
+          </button>
+<button class="flex-shrink-0 h-8 px-3 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label-md text-label-md border border-outline-variant/40 active:scale-95 transition-all" type="button">
+            College
+          </button>
+<button class="flex-shrink-0 h-8 px-3 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label-md text-label-md border border-outline-variant/40 active:scale-95 transition-all" type="button">
+            UPI
+          </button>
+<button class="flex-shrink-0 h-8 px-3 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label-md text-label-md border border-outline-variant/40 active:scale-95 transition-all" type="button">
+            Cash
+          </button>
+<button class="flex-shrink-0 h-8 px-3 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label-md text-label-md border border-outline-variant/40 active:scale-95 transition-all" type="button">
+            This Month
+          </button>
+</div>
+</section>
+<!-- Summary Strip Card -->
+<section class="bg-surface-container-lowest rounded-xl p-3.5 border border-outline-variant/40 shadow-xs flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1 font-medium">
+<span class="material-symbols-outlined text-[14px] text-primary" data-icon="calendar_month">calendar_month</span>
+            Total Spent This Month
+          </span>
+<div class="flex items-baseline gap-1.5 mt-0.5">
+<span class="font-headline-lg text-headline-lg font-bold text-on-surface tracking-tight tabular-nums">₹3,660</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">(42 txns)</span>
+</div>
+</div>
+<div class="h-10 w-[1px] bg-outline-variant/30"></div>
+<div class="flex flex-col items-end">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Daily Average</span>
+<span class="font-title-lg text-title-lg font-semibold text-on-surface tabular-nums mt-0.5">₹122<span class="font-label-sm text-label-sm text-on-surface-variant font-normal">/day</span></span>
+<div class="flex items-center gap-0.5 text-secondary font-label-sm text-[10px] font-semibold mt-0.5">
+<span class="material-symbols-outlined text-[12px]" data-icon="trending_down">trending_down</span>
+<span>4% below budget</span>
+</div>
+</div>
+</section>
+<!-- Grouped Transaction Ledger -->
+<section class="flex flex-col gap-4 pb-4">
+<!-- SECTION: TODAY -->
+<div class="flex flex-col gap-2">
+<!-- Sticky Section Header -->
+<div class="sticky top-12 z-30 bg-surface/90 backdrop-blur-xs py-1 flex items-center justify-between border-b border-outline-variant/20">
+<span class="font-label-md text-label-md text-on-surface font-bold tracking-wide">TODAY</span>
+<span class="font-label-md text-label-md text-on-surface-variant font-semibold tabular-nums">Total: ₹110</span>
+</div>
+<!-- Transaction 1: Cafeteria Lunch -->
+<article class="bg-surface-container-lowest rounded-xl p-3 border border-outline-variant/40 shadow-xs flex items-center justify-between active:scale-[0.99] transition-transform">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-low text-primary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]" data-icon="restaurant">restaurant</span>
+</div>
+<div class="flex flex-col">
+<h2 class="font-title-md text-title-md text-on-surface leading-tight">Campus Cafeteria Lunch</h2>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="font-body-sm text-body-sm text-on-surface-variant">1:15 PM</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-on-surface-variant font-label-sm text-[10px] font-semibold">UPI</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<span class="font-currency-item text-currency-item text-error font-bold tabular-nums">-₹80</span>
+<button aria-label="Transaction options" class="w-7 h-7 flex items-center justify-center text-on-surface-variant/60 hover:text-on-surface rounded-full" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</article>
+<!-- Transaction 2: City Bus Pass -->
+<article class="bg-surface-container-lowest rounded-xl p-3 border border-outline-variant/40 shadow-xs flex items-center justify-between active:scale-[0.99] transition-transform">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-low text-primary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]" data-icon="directions_bus">directions_bus</span>
+</div>
+<div class="flex flex-col">
+<h2 class="font-title-md text-title-md text-on-surface leading-tight">City Bus Pass</h2>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="font-body-sm text-body-sm text-on-surface-variant">9:10 AM</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-on-surface-variant font-label-sm text-[10px] font-semibold">Cash</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<span class="font-currency-item text-currency-item text-error font-bold tabular-nums">-₹30</span>
+<button aria-label="Transaction options" class="w-7 h-7 flex items-center justify-center text-on-surface-variant/60 hover:text-on-surface rounded-full" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</article>
+</div>
+<!-- SECTION: YESTERDAY -->
+<div class="flex flex-col gap-2">
+<!-- Sticky Section Header -->
+<div class="sticky top-12 z-30 bg-surface/90 backdrop-blur-xs py-1 flex items-center justify-between border-b border-outline-variant/20">
+<span class="font-label-md text-label-md text-on-surface font-bold tracking-wide">YESTERDAY</span>
+<span class="font-label-md text-label-md text-on-surface-variant font-semibold tabular-nums">Total: ₹245</span>
+</div>
+<!-- Transaction 3: Lab Notebook & Pens -->
+<article class="bg-surface-container-lowest rounded-xl p-3 border border-outline-variant/40 shadow-xs flex items-center justify-between active:scale-[0.99] transition-transform">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-low text-primary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]" data-icon="edit_note">edit_note</span>
+</div>
+<div class="flex flex-col">
+<h2 class="font-title-md text-title-md text-on-surface leading-tight">Lab Notebook &amp; Pens</h2>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="font-body-sm text-body-sm text-on-surface-variant">4:20 PM</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-on-surface-variant font-label-sm text-[10px] font-semibold">UPI</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<span class="font-currency-item text-currency-item text-error font-bold tabular-nums">-₹120</span>
+<button aria-label="Transaction options" class="w-7 h-7 flex items-center justify-center text-on-surface-variant/60 hover:text-on-surface rounded-full" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</article>
+<!-- Transaction 4: Evening Tea & Samosa -->
+<article class="bg-surface-container-lowest rounded-xl p-3 border border-outline-variant/40 shadow-xs flex items-center justify-between active:scale-[0.99] transition-transform">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-low text-primary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]" data-icon="local_cafe">local_cafe</span>
+</div>
+<div class="flex flex-col">
+<h2 class="font-title-md text-title-md text-on-surface leading-tight">Evening Tea &amp; Samosa</h2>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="font-body-sm text-body-sm text-on-surface-variant">6:00 PM</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-on-surface-variant font-label-sm text-[10px] font-semibold">Cash</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<span class="font-currency-item text-currency-item text-error font-bold tabular-nums">-₹45</span>
+<button aria-label="Transaction options" class="w-7 h-7 flex items-center justify-center text-on-surface-variant/60 hover:text-on-surface rounded-full" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</article>
+<!-- Transaction 5: Campus Gaming Center -->
+<article class="bg-surface-container-lowest rounded-xl p-3 border border-outline-variant/40 shadow-xs flex items-center justify-between active:scale-[0.99] transition-transform">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-low text-primary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]" data-icon="sports_esports">sports_esports</span>
+</div>
+<div class="flex flex-col">
+<h2 class="font-title-md text-title-md text-on-surface leading-tight">Campus Gaming Center</h2>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="font-body-sm text-body-sm text-on-surface-variant">8:15 PM</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-on-surface-variant font-label-sm text-[10px] font-semibold">UPI</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<span class="font-currency-item text-currency-item text-error font-bold tabular-nums">-₹80</span>
+<button aria-label="Transaction options" class="w-7 h-7 flex items-center justify-center text-on-surface-variant/60 hover:text-on-surface rounded-full" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</article>
+</div>
+<!-- SECTION: THIS WEEK -->
+<div class="flex flex-col gap-2">
+<!-- Sticky Section Header -->
+<div class="sticky top-12 z-30 bg-surface/90 backdrop-blur-xs py-1 flex items-center justify-between border-b border-outline-variant/20">
+<span class="font-label-md text-label-md text-on-surface font-bold tracking-wide">THIS WEEK</span>
+<span class="font-label-md text-label-md text-on-surface-variant font-semibold tabular-nums">Total: ₹1,240</span>
+</div>
+<!-- Transaction 6: Semester Textbook Photocopy -->
+<article class="bg-surface-container-lowest rounded-xl p-3 border border-outline-variant/40 shadow-xs flex items-center justify-between active:scale-[0.99] transition-transform">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-low text-primary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]" data-icon="menu_book">menu_book</span>
+</div>
+<div class="flex flex-col">
+<h2 class="font-title-md text-title-md text-on-surface leading-tight">Semester Textbook Photocopy</h2>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="font-body-sm text-body-sm text-on-surface-variant">18 Oct</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-on-surface-variant font-label-sm text-[10px] font-semibold">Cash</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<span class="font-currency-item text-currency-item text-error font-bold tabular-nums">-₹220</span>
+<button aria-label="Transaction options" class="w-7 h-7 flex items-center justify-center text-on-surface-variant/60 hover:text-on-surface rounded-full" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</article>
+<!-- Transaction 7: Weekend Pizza with Roommates -->
+<article class="bg-surface-container-lowest rounded-xl p-3 border border-outline-variant/40 shadow-xs flex items-center justify-between active:scale-[0.99] transition-transform">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-low text-primary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]" data-icon="local_pizza">local_pizza</span>
+</div>
+<div class="flex flex-col">
+<h2 class="font-title-md text-title-md text-on-surface leading-tight">Weekend Pizza with Roommates</h2>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="font-body-sm text-body-sm text-on-surface-variant">17 Oct</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-on-surface-variant font-label-sm text-[10px] font-semibold">UPI</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<span class="font-currency-item text-currency-item text-error font-bold tabular-nums">-₹350</span>
+<button aria-label="Transaction options" class="w-7 h-7 flex items-center justify-center text-on-surface-variant/60 hover:text-on-surface rounded-full" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</article>
+<!-- Transaction 8: Train Ticket to Hometown -->
+<article class="bg-surface-container-lowest rounded-xl p-3 border border-outline-variant/40 shadow-xs flex items-center justify-between active:scale-[0.99] transition-transform">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-low text-primary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]" data-icon="train">train</span>
+</div>
+<div class="flex flex-col">
+<h2 class="font-title-md text-title-md text-on-surface leading-tight">Train Ticket to Hometown</h2>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="font-body-sm text-body-sm text-on-surface-variant">16 Oct</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-on-surface-variant font-label-sm text-[10px] font-semibold">Card</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<span class="font-currency-item text-currency-item text-error font-bold tabular-nums">-₹480</span>
+<button aria-label="Transaction options" class="w-7 h-7 flex items-center justify-center text-on-surface-variant/60 hover:text-on-surface rounded-full" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</article>
+<!-- Transaction 9: Basic Hostel Supplies -->
+<article class="bg-surface-container-lowest rounded-xl p-3 border border-outline-variant/40 shadow-xs flex items-center justify-between active:scale-[0.99] transition-transform">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-low text-primary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]" data-icon="shopping_bag">shopping_bag</span>
+</div>
+<div class="flex flex-col">
+<h2 class="font-title-md text-title-md text-on-surface leading-tight">Basic Hostel Supplies</h2>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="font-body-sm text-body-sm text-on-surface-variant">15 Oct</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-on-surface-variant font-label-sm text-[10px] font-semibold">UPI</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<span class="font-currency-item text-currency-item text-error font-bold tabular-nums">-₹190</span>
+<button aria-label="Transaction options" class="w-7 h-7 flex items-center justify-center text-on-surface-variant/60 hover:text-on-surface rounded-full" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</article>
+</div>
+<!-- SECTION: EARLIER THIS MONTH -->
+<div class="flex flex-col gap-2">
+<!-- Sticky Section Header -->
+<div class="sticky top-12 z-30 bg-surface/90 backdrop-blur-xs py-1 flex items-center justify-between border-b border-outline-variant/20">
+<span class="font-label-md text-label-md text-on-surface font-bold tracking-wide">EARLIER THIS MONTH</span>
+<span class="font-label-md text-label-md text-on-surface-variant font-semibold tabular-nums">Total: ₹299</span>
+</div>
+<!-- Transaction 10: Mobile 5G Recharge -->
+<article class="bg-surface-container-lowest rounded-xl p-3 border border-outline-variant/40 shadow-xs flex items-center justify-between active:scale-[0.99] transition-transform">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-low text-primary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]" data-icon="bolt">bolt</span>
+</div>
+<div class="flex flex-col">
+<h2 class="font-title-md text-title-md text-on-surface leading-tight">Mobile 5G Recharge</h2>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="font-body-sm text-body-sm text-on-surface-variant">05 Oct</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-on-surface-variant font-label-sm text-[10px] font-semibold">UPI</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<span class="font-currency-item text-currency-item text-error font-bold tabular-nums">-₹299</span>
+<button aria-label="Transaction options" class="w-7 h-7 flex items-center justify-center text-on-surface-variant/60 hover:text-on-surface rounded-full" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</article>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar (Shared Components JSON execution) -->
+<!-- Destination count: 5; Active index: 1 ("Expenses") -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-gutter h-16 pb-safe bg-surface-container-lowest border-t border-outline-variant/30">
+<!-- Nav Item 1: Home -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:text-primary transition-colors duration-150 active:scale-95" href="index.html">
+<span class="material-symbols-outlined text-[22px]" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm mt-0.5">Home</span>
+</a>
+<!-- Nav Item 2: Expenses (ACTIVE) -->
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-3 py-1 font-semibold active:scale-95 transition-transform duration-150 shadow-xs" href="expenses.html">
+<span class="material-symbols-outlined text-[22px]" data-icon="receipt_long" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+<span class="font-label-sm text-label-sm mt-0.5 font-bold">Expenses</span>
+</a>
+<!-- Nav Item 3: Analytics -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:text-primary transition-colors duration-150 active:scale-95" href="analytics.html">
+<span class="material-symbols-outlined text-[22px]" data-icon="bar_chart">bar_chart</span>
+<span class="font-label-sm text-label-sm mt-0.5">Analytics</span>
+</a>
+<!-- Nav Item 4: Budget -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:text-primary transition-colors duration-150 active:scale-95" href="budget.html">
+<span class="material-symbols-outlined text-[22px]" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="font-label-sm text-label-sm mt-0.5">Budget</span>
+</a>
+<!-- Nav Item 5: Profile -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:text-primary transition-colors duration-150 active:scale-95" href="profile.html">
+<span class="material-symbols-outlined text-[22px]" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm mt-0.5">Profile</span>
+</a>
+</nav>
+</div>
+<!-- Lightweight Search Micro-Interaction Script -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const searchInput = document.getElementById('ledger-search');
+      const clearBtn = document.getElementById('clear-search-btn');
+      const ledgerArticles = document.querySelectorAll('article');
+
+      searchInput.addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase().trim();
+        ledgerArticles.forEach(article => {
+          const text = article.textContent.toLowerCase();
+          if (text.includes(query)) {
+            article.style.display = 'flex';
+          } else {
+            article.style.display = 'none';
+          }
+        });
+      });
+
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        ledgerArticles.forEach(article => {
+          article.style.display = 'flex';
+        });
+        searchInput.focus();
+      });
+    });
+  </script>
+</body></html>

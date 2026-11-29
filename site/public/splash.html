@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html class="h-full bg-[#080E18]" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+  <title>SpendMate</title>
+  <link rel="stylesheet" href="theme.css?v=6"/>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#0D9488"
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+    body {
+      background-color: #080E18;
+      overflow: hidden;
+      margin: 0;
+      padding: 0;
+      height: 100%;
+    }
+
+    /* Ambient Aurora Breathing */
+    @keyframes auroraBreathe {
+      0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.45;
+      }
+      50% {
+        transform: translate(-50%, -50%) scale(1.18);
+        opacity: 0.8;
+      }
+    }
+    .animate-aurora {
+      animation: auroraBreathe 4s ease-in-out infinite;
+    }
+
+    /* Logo Pop-In & Smooth Float */
+    @keyframes logoEntry {
+      0% {
+        opacity: 0;
+        transform: scale(0.72) translateY(12px);
+        filter: blur(8px);
+      }
+      60% {
+        opacity: 1;
+        transform: scale(1.04) translateY(-2px);
+        filter: blur(0px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        filter: blur(0px);
+      }
+    }
+    @keyframes logoFloat {
+      0%, 100% {
+        transform: translateY(0px) scale(1);
+      }
+      50% {
+        transform: translateY(-6px) scale(1.015);
+      }
+    }
+    .logo-container {
+      animation: logoEntry 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards,
+                 logoFloat 3.5s ease-in-out 0.9s infinite;
+    }
+
+    /* Diagonal Shimmer Glare Matching Arrow Trajectory (45deg) */
+    @keyframes shimmerSweep {
+      0% {
+        transform: translate(-120%, 120%) rotate(45deg);
+        opacity: 0;
+      }
+      25% {
+        opacity: 0.85;
+      }
+      50% {
+        transform: translate(120%, -120%) rotate(45deg);
+        opacity: 0;
+      }
+      100% {
+        transform: translate(120%, -120%) rotate(45deg);
+        opacity: 0;
+      }
+    }
+    .shimmer-glare {
+      animation: shimmerSweep 2.8s ease-in-out 0.6s infinite;
+    }
+
+    /* Soft Subtle Radial Wave Ring (Concentric from Logo Center) */
+    @keyframes waveRing {
+      0% {
+        transform: scale(0.98);
+        opacity: 0.75;
+      }
+      100% {
+        transform: scale(1.48);
+        opacity: 0;
+      }
+    }
+    .wave-pulse {
+      transform-origin: center center;
+      animation: waveRing 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+    .wave-pulse-2 {
+      transform-origin: center center;
+      animation: waveRing 2.8s cubic-bezier(0.16, 1, 0.3, 1) 1.4s infinite;
+    }
+
+    /* App Transition Exit */
+    .exit-transition {
+      transition: all 0.65s cubic-bezier(0.4, 0, 0.2, 1) !important;
+      transform: scale(1.35) !important;
+      opacity: 0 !important;
+      filter: blur(10px) !important;
+    }
+    .fade-out {
+      transition: opacity 0.65s ease-out !important;
+      opacity: 0 !important;
+    }
+  </style>
+</head>
+<body class="bg-[#080E18] min-h-screen flex items-center justify-center relative cursor-pointer selection:bg-transparent">
+
+  <!-- Mobile Viewport Frame Container -->
+  <main id="splashRoot" class="w-full max-w-[390px] h-screen max-h-[844px] bg-gradient-to-b from-[#0B1320] via-[#080E18] to-[#040810] relative flex items-center justify-center overflow-hidden shadow-2xl border border-slate-800/80">
+
+    <!-- Ambient Aurora Glow Behind Center Logo -->
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-gradient-to-tr from-teal-500/25 via-emerald-400/20 to-sky-400/15 rounded-full blur-3xl pointer-events-none animate-aurora"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-56 h-56 bg-teal-400/20 rounded-full blur-2xl pointer-events-none"></div>
+
+    <!-- Center Stage Logo (No Wordings, Concentric Centered Wave Transition) -->
+    <div id="logoCard" class="relative z-20 logo-container flex items-center justify-center">
+      
+      <!-- Concentric Expanding Wave Rings (Locked Exactly to Logo Center) -->
+      <div class="absolute -inset-2.5 rounded-[32px] border border-teal-400/40 pointer-events-none wave-pulse"></div>
+      <div class="absolute -inset-2.5 rounded-[32px] border border-teal-400/25 pointer-events-none wave-pulse-2"></div>
+
+      <!-- Outer Radiant Glow Halo -->
+      <div class="absolute -inset-2 bg-gradient-to-tr from-teal-500 via-emerald-400 to-teal-300 rounded-[32px] blur-lg opacity-60"></div>
+      
+      <!-- 3D Icon Shell -->
+      <div class="relative w-32 h-32 rounded-[28px] bg-slate-900/90 border-2 border-teal-400/40 p-2.5 flex items-center justify-center shadow-[0_0_40px_rgba(13,148,136,0.45)] backdrop-blur-2xl overflow-hidden">
+        
+        <!-- Logo Image -->
+        <img src="logo.png" alt="" class="w-full h-full object-cover rounded-2xl shadow-inner pointer-events-none"/>
+        
+        <!-- Diagonal 45° Specular Light Sweep (Matching Transaction Growth Arrow) -->
+        <div class="absolute inset-0 pointer-events-none overflow-hidden">
+          <div class="shimmer-glare w-[200%] h-14 bg-gradient-to-b from-transparent via-white/35 to-transparent pointer-events-none"></div>
+        </div>
+
+        <!-- Subtle Inner Glass Highlight Ring -->
+        <div class="absolute inset-0 rounded-[28px] border border-white/15 pointer-events-none"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      let isTransitioning = false;
+
+      function triggerAppTransition() {
+        if (isTransitioning) return;
+        isTransitioning = true;
+
+        const logo = document.getElementById('logoCard');
+        const root = document.getElementById('splashRoot');
+
+        if (logo) logo.classList.add('exit-transition');
+        if (root) root.classList.add('fade-out');
+
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 550);
+      }
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const disableRedirect = urlParams.get('no_redirect') === '1';
+
+      // Auto-transition to main app after smooth intro
+      let timer = null;
+      if (!disableRedirect) {
+        timer = setTimeout(triggerAppTransition, 2600);
+      }
+
+      // Instant tap anywhere transitions immediately
+      document.body.addEventListener('click', () => {
+        if (timer) clearTimeout(timer);
+        triggerAppTransition();
+      });
+      document.body.addEventListener('touchend', () => {
+        if (timer) clearTimeout(timer);
+        triggerAppTransition();
+      });
+    });
+  </script>
+</body>
+</html>

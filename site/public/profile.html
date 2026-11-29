@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>SpendMate · Personal Profile &amp; Settings</title>
+<link rel="stylesheet" href="theme.css?v=5"/>
+<script src="theme.js"></script>
+<script src="store.js"></script>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS v3 -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-error-container": "#93000a",
+            "inverse-on-surface": "#eaf1ff",
+            "outline": "#6d7a77",
+            "surface-bright": "#f8f9ff",
+            "surface-container": "#e5eeff",
+            "surface-container-high": "#dce9ff",
+            "surface-dim": "#cbdbf5",
+            "surface-container-highest": "#d3e4fe",
+            "on-primary": "#ffffff",
+            "secondary": "#006c49",
+            "primary-container": "#008378",
+            "error": "#ba1a1a",
+            "on-tertiary": "#ffffff",
+            "on-surface-variant": "#3d4947",
+            "tertiary-fixed": "#ffdcc3",
+            "secondary-container": "#6cf8bb",
+            "secondary-fixed": "#6ffbbe",
+            "outline-variant": "#bcc9c6",
+            "surface-tint": "#006a61",
+            "surface-container-low": "#eff4ff",
+            "secondary-fixed-dim": "#4edea3",
+            "on-surface": "#0b1c30",
+            "on-tertiary-container": "#fffbff",
+            "inverse-primary": "#6bd8cb",
+            "on-error": "#ffffff",
+            "surface-container-lowest": "#ffffff",
+            "surface": "#f8f9ff",
+            "on-primary-fixed-variant": "#005049",
+            "tertiary": "#8d4b00",
+            "on-background": "#0b1c30",
+            "primary-fixed": "#89f5e7",
+            "on-secondary-fixed-variant": "#005236",
+            "inverse-surface": "#213145",
+            "on-secondary-container": "#00714d",
+            "tertiary-fixed-dim": "#ffb77d",
+            "on-tertiary-fixed": "#2f1500",
+            "primary": "#00685f",
+            "background": "#f8f9ff",
+            "on-primary-container": "#f4fffc",
+            "on-secondary-fixed": "#002113",
+            "error-container": "#ffdad6",
+            "on-primary-fixed": "#00201d",
+            "tertiary-container": "#b15f00",
+            "on-secondary": "#ffffff",
+            "surface-variant": "#d3e4fe",
+            "primary-fixed-dim": "#6bd8cb",
+            "on-tertiary-fixed-variant": "#6e3900"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin": "1rem",
+            "space-xl": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1rem",
+            "gutter": "0.75rem",
+            "space-md": "0.75rem"
+          },
+          "fontFamily": {
+            "body-md": ["Inter"],
+            "label-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "currency-item": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "display": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "currency-display": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "title-lg": ["Plus Jakarta Sans"],
+            "title-md": ["Inter"]
+          },
+          "fontSize": {
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "currency-item": ["15px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "display": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "currency-display": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "title-lg": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "title-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    /* Hide scrollbars while preserving scrolling */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-[#F8FAFC] dark:bg-[#080E18] text-[#0F172A] dark:text-[#F8FAFC] antialiased flex justify-center items-start min-h-screen selection:bg-teal-500/20">
+<!-- Mobile Frame Container (Compact 390px x 844px spec) -->
+<main class="w-full max-w-[390px] min-h-[844px] bg-[#F8FAFC] dark:bg-[#0B1320] flex flex-col relative pb-28 shadow-2xl border-x border-slate-200/80 dark:border-slate-800/80 overflow-x-hidden">
+<!-- Top System / App Bar -->
+<header class="sticky top-0 z-40 bg-white/90 dark:bg-[#0B1320]/90 backdrop-blur-md px-4 py-3 flex items-center justify-between border-b border-slate-200/80 dark:border-slate-800/80 transition-colors">
+<div class="flex items-center gap-2.5">
+<a href="index.html" class="w-9 h-9 rounded-xl overflow-hidden shadow-xs border border-teal-500/30 shrink-0 flex items-center justify-center hover:scale-105 transition-transform" title="SpendMate Home">
+  <img src="logo.png" alt="SpendMate Logo" class="w-full h-full object-cover"/>
+</a>
+<div>
+  <h1 class="font-display font-extrabold text-base tracking-tight text-slate-900 dark:text-white leading-tight">Profile &amp; Settings</h1>
+  <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Account Preferences &middot; <span class="text-primary font-bold">Personal</span></p>
+</div>
+</div>
+<a href="about.html" aria-label="Support &amp; Help" class="w-8 h-8 rounded-full flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors active:scale-95" title="Help Guide">
+<span class="material-symbols-outlined text-[20px]" data-icon="help_outline">help_outline</span>
+</a>
+</header>
+<!-- Scrollable Canvas Content -->
+<div class="px-margin pt-space-md flex flex-col gap-space-lg">
+<!-- 1. Personal Identity Card -->
+<section class="bg-white rounded-xl border border-[#E2E8F0] p-space-lg shadow-[0_1px_3px_rgba(15,23,42,0.04)] relative">
+<div class="flex items-center gap-space-md">
+<!-- SpendMate App Icon / Profile Identity -->
+<div class="w-14 h-14 rounded-2xl overflow-hidden shadow-sm shrink-0 border border-outline-variant/60 bg-surface-container-lowest">
+<img src="logo.png" alt="SpendMate Logo" class="w-full h-full object-cover"/>
+</div>
+<!-- Name & Core Info -->
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5 flex-wrap">
+<h2 id="profile-user-name" class="text-title-lg font-headline-md text-on-surface truncate">Rahul Sharma</h2>
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<p id="profile-user-email" class="text-body-sm font-body-sm text-outline truncate mt-0.5">rahul.sharma@gmail.com</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant font-medium mt-0.5">Personal Account · Active</p>
+</div>
+<button id="editProfileBtn" aria-label="Edit personal profile" class="w-9 h-9 rounded-full hover:bg-[#F1F5F9] text-outline hover:text-primary flex items-center justify-center transition-colors active:scale-95" type="button" title="Edit Profile">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</div>
+</section>
+<!-- 2. Appearance & Theme Settings -->
+<section class="flex flex-col gap-2">
+<h3 class="text-label-md font-label-md uppercase tracking-wider text-outline px-1">Appearance</h3>
+<div class="bg-white rounded-xl border border-[#E2E8F0] p-1.5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] grid grid-cols-3 gap-1">
+<!-- Light -->
+<button id="theme-light-btn" class="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-lg text-body-sm transition-all" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="light_mode">light_mode</span>
+<span>Light</span>
+</button>
+<!-- Dark -->
+<button id="theme-dark-btn" class="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-lg text-body-sm transition-all" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="dark_mode">dark_mode</span>
+<span>Dark</span>
+</button>
+<!-- System -->
+<button id="theme-system-btn" class="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-lg text-body-sm transition-all" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="settings_brightness">settings_brightness</span>
+<span>System</span>
+</button>
+</div>
+</section>
+<!-- 3. Finance & Budget Preferences -->
+<section class="flex flex-col gap-2">
+<h3 class="text-label-md font-label-md uppercase tracking-wider text-outline px-1">Budget &amp; Alerts</h3>
+<div class="bg-white rounded-xl border border-[#E2E8F0] divide-y divide-[#F1F5F9] shadow-[0_1px_3px_rgba(15,23,42,0.04)] overflow-hidden">
+<!-- Monthly Allowance Row -->
+<div class="p-space-lg flex items-center justify-between">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-full bg-[#F1F5F9] flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+<div>
+<p class="text-title-md font-title-md text-on-surface">Monthly Budget Target</p>
+<p class="text-body-sm font-body-sm text-outline">Personal monthly allocation</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span id="profile-budget-target" class="text-currency-item font-currency-item text-primary">₹6,000</span>
+<button id="editBudgetBtn" class="px-2.5 py-1 text-label-sm font-label-sm font-semibold rounded-md bg-[#F1F5F9] text-on-surface hover:bg-[#E2E8F0] transition-colors">Edit</button>
+</div>
+</div>
+<!-- Daily Spending Alert -->
+<div class="p-space-lg flex items-center justify-between">
+<div class="flex items-center gap-space-md pr-3">
+<div class="w-10 h-10 rounded-full bg-[#F1F5F9] flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]" data-icon="notifications_active">notifications_active</span>
+</div>
+<div>
+<p class="text-title-md font-title-md text-on-surface">Daily Spending Alert</p>
+<p class="text-body-sm font-body-sm text-outline">Alert when crossing ₹78/day limit</p>
+</div>
+</div>
+<!-- Android Toggle ON -->
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input id="dailyAlertToggle" checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-[#CBD5E1] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-[#CBD5E1] after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Budget Overrun Warning -->
+<div class="p-space-lg flex items-center justify-between">
+<div class="flex items-center gap-space-md pr-3">
+<div class="w-10 h-10 rounded-full bg-[#F1F5F9] flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]" data-icon="trending_up">trending_up</span>
+</div>
+<div>
+<p class="text-title-md font-title-md text-on-surface">Approaching 80% Limit</p>
+<p class="text-body-sm font-body-sm text-outline">Pushes mid-month throttle nudge</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input id="overrunAlertToggle" checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-[#CBD5E1] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-[#CBD5E1] after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Personal Split Ledger -->
+<div class="p-space-lg flex items-center justify-between">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-full bg-[#F1F5F9] flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]" data-icon="groups">groups</span>
+</div>
+<div>
+<p class="text-title-md font-title-md text-on-surface">Personal Split Ledger</p>
+<p class="text-body-sm font-body-sm text-outline">Flatmates &amp; friends auto-settlements</p>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-secondary-container text-on-secondary-container">
+              Enabled
+            </span>
+</div>
+</div>
+</section>
+<!-- 4. Security & Privacy -->
+<section class="flex flex-col gap-2">
+<h3 class="text-label-md font-label-md uppercase tracking-wider text-outline px-1">Security &amp; Privacy</h3>
+<div class="bg-white rounded-xl border border-[#E2E8F0] divide-y divide-[#F1F5F9] shadow-[0_1px_3px_rgba(15,23,42,0.04)] overflow-hidden">
+<!-- Biometric Unlock -->
+<div class="p-space-lg flex items-center justify-between">
+<div class="flex items-center gap-space-md pr-3">
+<div class="w-10 h-10 rounded-full bg-[#F1F5F9] flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]" data-icon="fingerprint">fingerprint</span>
+</div>
+<div>
+<p class="text-title-md font-title-md text-on-surface">Biometric Unlock</p>
+<p class="text-body-sm font-body-sm text-outline">Fingerprint / Face ID for payments</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-[#CBD5E1] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-[#CBD5E1] after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- App PIN Lock -->
+<div class="p-space-lg flex items-center justify-between cursor-pointer hover:bg-[#F8FAFC] transition-colors">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-full bg-[#F1F5F9] flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]" data-icon="pin">pin</span>
+</div>
+<div>
+<p class="text-title-md font-title-md text-on-surface">Change 4-Digit Security PIN</p>
+<p class="text-body-sm font-body-sm text-outline">Active and enforced</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px]" data-icon="chevron_right">chevron_right</span>
+</div>
+<!-- Hide Balances -->
+<div class="p-space-lg flex items-center justify-between">
+<div class="flex items-center gap-space-md pr-3">
+<div class="w-10 h-10 rounded-full bg-[#F1F5F9] flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]" data-icon="visibility_off">visibility_off</span>
+</div>
+<div>
+<p class="text-title-md font-title-md text-on-surface">Hide Balances on Launch</p>
+<p class="text-body-sm font-body-sm text-outline">Privacy in public places &amp; transit</p>
+</div>
+</div>
+<!-- Android Toggle OFF -->
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-[#CBD5E1] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-[#CBD5E1] after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</section>
+<!-- 5. Data & Backup -->
+<section class="flex flex-col gap-2">
+<h3 class="text-label-md font-label-md uppercase tracking-wider text-outline px-1">Data &amp; Backup</h3>
+<div class="bg-white rounded-xl border border-[#E2E8F0] divide-y divide-[#F1F5F9] shadow-[0_1px_3px_rgba(15,23,42,0.04)] overflow-hidden">
+<!-- Google Drive Sync -->
+<div class="p-space-lg flex items-center justify-between">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-full bg-[#F1F5F9] flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]" data-icon="cloud_sync">cloud_sync</span>
+</div>
+<div>
+<p class="text-title-md font-title-md text-on-surface">Google Drive Backup</p>
+<p class="text-body-sm font-body-sm text-outline">Last synced today, 11:42 AM</p>
+</div>
+</div>
+<button class="px-3 py-1.5 rounded-lg border border-[#CBD5E1] text-label-sm font-label-sm font-semibold text-on-surface hover:bg-[#F1F5F9] active:scale-95 transition-all">
+              Sync Now
+            </button>
+</div>
+<!-- Export All Expense Data -->
+<div id="exportAllDataRow" class="p-space-lg flex items-center justify-between cursor-pointer hover:bg-[#F8FAFC] dark:hover:bg-slate-800/50 transition-colors" role="button" tabindex="0" aria-label="Export All Expense Data as PDF">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-full bg-[#F1F5F9] dark:bg-slate-800 flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]" data-icon="picture_as_pdf">picture_as_pdf</span>
+</div>
+<div>
+<p class="text-title-md font-title-md text-on-surface">Export All Expense Data</p>
+<p class="text-body-sm font-body-sm text-outline">PDF &amp; CSV statements for personal accounting</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px]" data-icon="download">download</span>
+</div>
+<!-- Reset Personal Ledger -->
+<div class="p-space-lg flex items-center justify-between cursor-pointer hover:bg-error-container/30 transition-colors">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-full bg-[#FEE2E2] flex items-center justify-center text-error shrink-0">
+<span class="material-symbols-outlined text-[20px]" data-icon="delete_forever">delete_forever</span>
+</div>
+<div>
+<p class="text-title-md font-title-md text-error">Reset Monthly / Annual Ledger</p>
+<p class="text-body-sm font-body-sm text-outline">Archive past logs and restart fresh</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-error text-[20px]" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+</section>
+<!-- 6. About & Personal Support -->
+<section class="flex flex-col gap-2">
+<h3 class="text-label-md font-label-md uppercase tracking-wider text-outline px-1">About</h3>
+<div class="bg-white rounded-xl border border-[#E2E8F0] p-space-lg shadow-[0_1px_3px_rgba(15,23,42,0.04)] flex flex-col gap-4">
+<!-- App Info Badge -->
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-xl overflow-hidden border border-outline-variant/60 shadow-xs">
+<img src="logo.png" alt="SpendMate Logo" class="w-full h-full object-cover"/>
+</div>
+<div>
+<h4 class="text-title-md font-headline-sm text-on-surface font-bold">SpendMate</h4>
+<p class="text-body-sm font-body-sm text-primary font-medium">Track. Plan. Save.</p>
+<p class="text-[11px] font-body-sm text-outline">Version 1.4.2 (Personal Edition)</p>
+</div>
+</div>
+<div class="h-px bg-[#F1F5F9] -mx-4"></div>
+<!-- Quick Links -->
+<div class="flex flex-col gap-3">
+<a class="flex items-center justify-between text-body-sm font-body-sm text-on-surface hover:text-primary transition-colors" href="instructions.html">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary" data-icon="help_outline">help_outline</span>
+<span class="font-semibold text-primary">App Instructions &amp; Walkthrough</span>
+</div>
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="chevron_right">chevron_right</span>
+</a>
+<a class="flex items-center justify-between text-body-sm font-body-sm text-on-surface hover:text-primary transition-colors" href="splash.html">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-outline" data-icon="bolt">bolt</span>
+<span>Replay Flash / Splash Screen</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[18px]" data-icon="chevron_right">chevron_right</span>
+</a>
+<a class="flex items-center justify-between text-body-sm font-body-sm text-on-surface hover:text-primary transition-colors" href="about.html">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-outline" data-icon="policy">policy</span>
+<span>Privacy Policy &amp; Terms of Service</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[18px]" data-icon="chevron_right">chevron_right</span>
+</a>
+<a class="flex items-center justify-between text-body-sm font-body-sm text-on-surface hover:text-primary transition-colors" href="https://play.google.com" target="_blank">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-outline" data-icon="star">star</span>
+<span>Rate on Play Store</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[18px]" data-icon="open_in_new">open_in_new</span>
+</a>
+<a id="logoutBtn" href="login.html" class="flex items-center justify-between text-body-sm font-body-sm text-error hover:bg-error-container/20 p-2 rounded-lg transition-colors" title="Log Out">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-error" data-icon="logout">logout</span>
+<span class="font-semibold">Log Out of SpendMate</span>
+</div>
+<span class="material-symbols-outlined text-error text-[18px]" data-icon="chevron_right">chevron_right</span>
+</a>
+</div>
+</div>
+</section>
+</div>
+<!-- 7. Shared Component: BottomNavBar (Active: Profile) -->
+<!-- Executing Shared Components JSON tokens precisely -->
+<nav aria-label="Bottom Navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 max-w-[390px] w-full z-40 flex justify-around items-center px-3 h-16 bg-white/95 dark:bg-[#0B1320]/95 backdrop-blur-md border-t border-slate-200/80 dark:border-slate-800/80 shadow-lg">
+  <!-- 1. Home -->
+  <a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-primary transition-colors px-3 py-1" href="index.html">
+    <span class="material-symbols-outlined text-[22px]">home</span>
+    <span class="text-[11px] font-medium mt-0.5">Home</span>
+  </a>
+  <!-- 2. Expenses -->
+  <a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-primary transition-colors px-3 py-1" href="expenses.html">
+    <span class="material-symbols-outlined text-[22px]">receipt_long</span>
+    <span class="text-[11px] font-medium mt-0.5">Expenses</span>
+  </a>
+  <!-- 3. Analytics -->
+  <a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-primary transition-colors px-3 py-1" href="analytics.html">
+    <span class="material-symbols-outlined text-[22px]">bar_chart</span>
+    <span class="text-[11px] font-medium mt-0.5">Analytics</span>
+  </a>
+  <!-- 4. Budget -->
+  <a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-primary transition-colors px-3 py-1" href="budget.html">
+    <span class="material-symbols-outlined text-[22px]">account_balance_wallet</span>
+    <span class="text-[11px] font-medium mt-0.5">Budget</span>
+  </a>
+  <!-- 5. Profile (ACTIVE) -->
+  <a class="flex flex-col items-center justify-center text-primary px-3 py-1 font-bold" href="profile.html">
+    <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">person</span>
+    <span class="text-[11px] font-bold mt-0.5">Profile</span>
+  </a>
+</nav>
+</main>
+
+  <!-- Interactive Profile Settings Script Engine -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      function renderProfile() {
+        if (!window.SpendMateStore) return;
+        const data = window.SpendMateStore.getData();
+        const user = data.user || {};
+
+        const nameEl = document.getElementById('profile-user-name');
+        const emailEl = document.getElementById('profile-user-email');
+        const budgetEl = document.getElementById('profile-budget-target');
+        const dailyToggle = document.getElementById('dailyAlertToggle');
+        const overrunToggle = document.getElementById('overrunAlertToggle');
+
+        if (nameEl) nameEl.textContent = user.name || 'Rahul Sharma';
+        if (emailEl) emailEl.textContent = user.email || 'rahul.sharma@gmail.com';
+        if (budgetEl) budgetEl.textContent = '₹' + (user.monthlyBudget || 6000).toLocaleString();
+        if (dailyToggle) dailyToggle.checked = user.dailyAlert !== false;
+        if (overrunToggle) overrunToggle.checked = user.budgetLimitAlert !== false;
+      }
+
+      renderProfile();
+
+      // Edit profile
+      document.getElementById('editProfileBtn')?.addEventListener('click', () => {
+        if (!window.SpendMateStore) return;
+        const user = window.SpendMateStore.getData().user || {};
+        const newName = prompt('Enter your full name:', user.name || 'Rahul Sharma');
+        if (newName === null) return;
+        const newEmail = prompt('Enter your email address:', user.email || 'rahul.sharma@gmail.com');
+        if (newEmail === null) return;
+
+        window.SpendMateStore.updateUserProfile({
+          name: newName.trim() || user.name,
+          email: newEmail.trim() || user.email
+        });
+
+        window.SpendMateStore.showToast('Profile updated successfully!');
+        renderProfile();
+      });
+
+      // Edit budget
+      document.getElementById('editBudgetBtn')?.addEventListener('click', () => {
+        if (!window.SpendMateStore) return;
+        const currentBudget = window.SpendMateStore.getData().user.monthlyBudget || 6000;
+        const input = prompt('Enter your monthly budget target (₹):', currentBudget);
+        if (input === null) return;
+        const newBudget = parseFloat(input);
+        if (isNaN(newBudget) || newBudget <= 0) {
+          alert('Please enter a valid positive number.');
+          return;
+        }
+
+        window.SpendMateStore.updateUserProfile({ monthlyBudget: newBudget });
+        window.SpendMateStore.showToast(`Monthly budget set to ₹${newBudget.toLocaleString()}!`);
+        renderProfile();
+      });
+
+      // Alert toggles
+      document.getElementById('dailyAlertToggle')?.addEventListener('change', (e) => {
+        if (window.SpendMateStore) {
+          window.SpendMateStore.updateUserProfile({ dailyAlert: e.target.checked });
+          window.SpendMateStore.showToast(e.target.checked ? 'Daily limit alerts enabled' : 'Daily limit alerts muted');
+        }
+      });
+
+      document.getElementById('overrunAlertToggle')?.addEventListener('change', (e) => {
+        if (window.SpendMateStore) {
+          window.SpendMateStore.updateUserProfile({ budgetLimitAlert: e.target.checked });
+          window.SpendMateStore.showToast(e.target.checked ? '80% budget warning enabled' : '80% budget warning muted');
+        }
+      });
+
+      // Export data as PDF
+      document.getElementById('exportAllDataRow')?.addEventListener('click', () => {
+        if (window.SpendMateStore) {
+          window.SpendMateStore.exportPDF();
+        }
+      });
+
+      // Logout handler
+      document.getElementById('logoutBtn')?.addEventListener('click', (e) => {
+        if (!confirm('Are you sure you want to log out of SpendMate?')) {
+          e.preventDefault();
+        }
+      });
+    });
+  </script>
+</body></html>

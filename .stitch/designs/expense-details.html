@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Expense Details - CampusCash</title>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Plus Jakarta Sans & Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS with custom configuration -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "inverse-on-surface": "#eaf1ff",
+            "on-tertiary-fixed-variant": "#6e3900",
+            "surface-container-lowest": "#ffffff",
+            "secondary": "#006c49",
+            "on-secondary-container": "#00714d",
+            "surface-dim": "#cbdbf5",
+            "inverse-surface": "#213145",
+            "on-surface-variant": "#3d4947",
+            "error-container": "#ffdad6",
+            "on-secondary": "#ffffff",
+            "surface-container-high": "#dce9ff",
+            "on-tertiary-fixed": "#2f1500",
+            "outline-variant": "#bcc9c6",
+            "primary-fixed": "#89f5e7",
+            "on-tertiary-container": "#fffbff",
+            "secondary-fixed-dim": "#4edea3",
+            "on-background": "#0b1c30",
+            "tertiary-fixed": "#ffdcc3",
+            "on-tertiary": "#ffffff",
+            "on-surface": "#0b1c30",
+            "surface-container-highest": "#d3e4fe",
+            "on-primary-fixed": "#00201d",
+            "on-error-container": "#93000a",
+            "tertiary": "#8d4b00",
+            "surface-bright": "#f8f9ff",
+            "primary-fixed-dim": "#6bd8cb",
+            "on-primary-container": "#f4fffc",
+            "tertiary-container": "#b15f00",
+            "surface-tint": "#006a61",
+            "surface-container-low": "#eff4ff",
+            "on-secondary-fixed-variant": "#005236",
+            "background": "#f8f9ff",
+            "surface-variant": "#d3e4fe",
+            "surface": "#f8f9ff",
+            "on-secondary-fixed": "#002113",
+            "surface-container": "#e5eeff",
+            "primary-container": "#008378",
+            "tertiary-fixed-dim": "#ffb77d",
+            "on-error": "#ffffff",
+            "on-primary-fixed-variant": "#005049",
+            "primary": "#00685f",
+            "error": "#ba1a1a",
+            "secondary-fixed": "#6ffbbe",
+            "inverse-primary": "#6bd8cb",
+            "on-primary": "#ffffff",
+            "secondary-container": "#6cf8bb",
+            "outline": "#6d7a77"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "margin": "1rem",
+            "space-sm": "0.5rem",
+            "gutter": "0.75rem",
+            "space-md": "0.75rem",
+            "space-lg": "1rem",
+            "space-xl": "1.5rem"
+          },
+          "fontFamily": {
+            "title-md": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "display": ["Plus Jakarta Sans"],
+            "title-lg": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "body-sm": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "currency-display": ["Plus Jakarta Sans"],
+            "currency-item": ["Inter"]
+          },
+          "fontSize": {
+            "title-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "title-lg": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "currency-display": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "currency-item": ["15px", { "lineHeight": "20px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    /* Tabular figures for pristine financial scannability */
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 20px;
+      line-height: 1;
+      display: inline-block;
+      text-transform: none;
+      letter-spacing: normal;
+      word-wrap: normal;
+      white-space: nowrap;
+      direction: ltr;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Discrete mobile view container framing */
+    body {
+      background-color: #f1f5f9;
+      display: flex;
+      justify-content: center;
+      margin: 0;
+      padding: 0;
+      color: #0b1c30;
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen text-on-surface antialiased select-none">
+<!-- Mobile Device Simulation Frame (390px x 844px style) -->
+<div class="relative w-full max-w-[390px] min-h-screen bg-background flex flex-col justify-between overflow-x-hidden shadow-2xl">
+<!-- Top System Safe Area & Custom Navigation Header -->
+<header class="sticky top-0 z-40 bg-surface/95 backdrop-blur-md px-margin pt-3 pb-2 transition-colors duration-150">
+<!-- Status bar visual spacer for compact native viewport -->
+<div class="h-6 flex justify-between items-center text-xs text-on-surface-variant mb-1 font-label-md">
+<span class="font-semibold tracking-tight">9:41</span>
+<div class="flex items-center space-x-1.5">
+<span class="material-symbols-outlined" style="font-size: 14px;">signal_cellular_alt</span>
+<span class="material-symbols-outlined" style="font-size: 14px;">wifi</span>
+<span class="material-symbols-outlined" style="font-size: 16px;">battery_full</span>
+</div>
+</div>
+<!-- App Bar Content -->
+<div class="flex items-center justify-between h-11">
+<a aria-label="Go back to expenses" class="flex items-center justify-center w-10 h-10 -ml-2 rounded-full text-on-surface hover:bg-surface-container-low active:scale-95 transition-all" href="expenses.html">
+<span class="material-symbols-outlined">arrow_back</span>
+</a>
+<h1 class="text-headline-sm font-headline-sm font-bold text-on-surface tracking-tight">
+          Expense Details
+        </h1>
+<div class="flex items-center space-x-1">
+<button aria-label="Share receipt" class="flex items-center justify-center w-10 h-10 -mr-2 rounded-full text-on-surface-variant hover:bg-surface-container-low active:scale-95 transition-all" id="shareBtn" title="Share receipt">
+<span class="material-symbols-outlined">share</span>
+</button>
+<button aria-label="Download receipt" class="flex items-center justify-center w-10 h-10 rounded-full text-on-surface-variant hover:bg-surface-container-low active:scale-95 transition-all" id="downloadBtn" title="Download PDF">
+<span class="material-symbols-outlined">download</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Scrollable Content Area -->
+<main class="flex-1 px-margin pt-2 pb-24 space-y-space-lg overflow-y-auto">
+<!-- 1. HERO TRANSACTION CARD -->
+<section class="bg-surface-container-lowest rounded-2xl p-5 border border-outline-variant/40 shadow-sm relative overflow-hidden">
+<!-- Accent top aura -->
+<div class="absolute -top-12 -right-12 w-32 h-32 bg-primary/5 rounded-full pointer-events-none"></div>
+<div class="flex flex-col items-center text-center">
+<!-- Category Badge Pill -->
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#CCFBF1] text-[#0F766E] font-label-md text-label-md font-semibold mb-3">
+<span class="material-symbols-outlined" style="font-size: 16px;">restaurant</span>
+<span>Food &amp; Canteen</span>
+</div>
+<!-- Merchant Title -->
+<h2 class="text-headline-md font-headline-md text-on-surface font-bold tracking-tight">
+            Campus Cafeteria Lunch
+          </h2>
+<!-- Prominent Amount Display -->
+<div class="mt-2 text-display font-currency-display font-extrabold text-[#DC2626] tabular-nums tracking-tight">
+            -₹80.00
+          </div>
+<!-- Status Pill with Checkmark -->
+<div class="mt-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] text-[#047857] font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined" data-weight="fill" style="font-size: 15px;">check_circle</span>
+<span>Paid via UPI · Completed</span>
+</div>
+<!-- Timestamp Meta -->
+<p class="mt-2 text-body-sm font-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined" style="font-size: 14px;">calendar_today</span>
+            19 Oct 2024, 1:15 PM
+          </p>
+</div>
+</section>
+<!-- 2. TRANSACTION BREAKDOWN CARD (Structured Key-Value Ledger) -->
+<section class="bg-surface-container-lowest rounded-2xl border border-outline-variant/40 shadow-sm overflow-hidden">
+<div class="px-5 py-3.5 bg-surface-container-low/40 border-b border-outline-variant/20 flex items-center justify-between">
+<span class="text-label-sm font-label-sm uppercase tracking-wider font-bold text-on-surface-variant">Payment Information</span>
+<span class="text-label-sm font-label-sm text-primary font-semibold">Verified Ledger</span>
+</div>
+<div class="divide-y divide-outline-variant/20 px-5 text-body-md font-body-md">
+<!-- Category Row -->
+<div class="py-3 flex items-center justify-between">
+<span class="text-on-surface-variant text-body-sm font-body-sm">Category</span>
+<div class="flex items-center gap-1.5 font-semibold text-on-surface">
+<span class="material-symbols-outlined text-primary" style="font-size: 18px;">lunch_dining</span>
+<span>Food &amp; Dining</span>
+</div>
+</div>
+<!-- Note / Description Row -->
+<div class="py-3 flex flex-col gap-1">
+<span class="text-on-surface-variant text-body-sm font-body-sm">Expense Note</span>
+<div class="p-2.5 rounded-lg bg-surface-container-low text-on-surface text-body-sm font-body-sm italic border border-outline-variant/20">
+              “Thali lunch with roommates after CS lecture”
+            </div>
+</div>
+<!-- Payment Mode -->
+<div class="py-3 flex items-center justify-between">
+<span class="text-on-surface-variant text-body-sm font-body-sm">Payment Method</span>
+<div class="text-right">
+<div class="flex items-center gap-1.5 font-semibold text-on-surface">
+<span class="material-symbols-outlined text-secondary" style="font-size: 18px;">account_balance</span>
+<span>State Bank of India</span>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">UPI ID •••• 4210</span>
+</div>
+</div>
+<!-- Reference / Transaction ID with Copy Button -->
+<div class="py-3 flex items-center justify-between">
+<span class="text-on-surface-variant text-body-sm font-body-sm">Transaction ID</span>
+<div class="flex items-center gap-1">
+<span class="font-mono text-label-sm font-semibold text-on-surface" id="txnIdText">#CC-20241019-9402</span>
+<button class="p-1 hover:bg-surface-container-low active:scale-90 text-primary transition-all rounded" onclick="copyTxnId()" title="Copy ID">
+<span class="material-symbols-outlined" id="copyIcon" style="font-size: 17px;">content_copy</span>
+</button>
+</div>
+</div>
+<!-- Category Budget Impact -->
+<div class="py-3.5 space-y-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-tertiary" style="font-size: 18px;">pie_chart</span>
+<span class="text-title-md font-title-md text-on-surface">Food Budget Impact</span>
+</div>
+<span class="text-label-md font-label-md font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">
+                80% Used
+              </span>
+</div>
+<!-- Dynamic Progress Bar -->
+<div class="space-y-1">
+<div class="w-full h-2 rounded-full bg-outline-variant/30 overflow-hidden">
+<div class="h-full bg-amber-500 rounded-full transition-all duration-500" style="width: 80%;"></div>
+</div>
+<div class="flex justify-between text-label-sm font-label-sm text-on-surface-variant pt-0.5">
+<span class="tabular-nums font-semibold text-on-surface">₹2,000 spent</span>
+<span class="tabular-nums">Limit: ₹2,500</span>
+</div>
+</div>
+<!-- Contextual note -->
+<p class="text-label-sm font-label-sm text-on-surface-variant flex items-center gap-1 text-slate-500 pt-1">
+<span class="material-symbols-outlined text-amber-500" style="font-size: 15px;">info</span>
+              ₹500 remaining in your monthly dining quota.
+            </p>
+</div>
+</div>
+</section>
+<!-- 3. SPLIT EXPENSE CARD (Collegiate Roommate Action) -->
+<section class="bg-surface-container-lowest rounded-2xl border border-outline-variant/40 shadow-sm p-4.5 relative overflow-hidden">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-xl bg-secondary-container/40 flex items-center justify-center text-secondary shrink-0">
+<span class="material-symbols-outlined" style="font-size: 22px;">group_add</span>
+</div>
+<div class="flex-1">
+<h3 class="text-title-lg font-title-lg text-on-surface font-bold">
+              Split with Roommates / Friends
+            </h3>
+<p class="mt-0.5 text-body-sm font-body-sm text-on-surface-variant">
+              Easily divide this ₹80 bill among hostel mates or group study friends with instant UPI links.
+            </p>
+<button class="mt-3.5 w-full h-11 inline-flex items-center justify-center gap-2 rounded-xl border border-outline/40 bg-surface-container-lowest text-on-surface font-title-md text-title-md font-semibold hover:bg-surface-container-low active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined text-primary" style="font-size: 18px;">splitscreen</span>
+<span>Split Expense</span>
+</button>
+</div>
+</div>
+</section>
+<!-- 4. QUICK ACTIONS BUTTONS -->
+<section class="space-y-2.5 pt-1">
+<!-- Primary Action: Edit Expense -->
+<button class="w-full h-12 inline-flex items-center justify-center gap-2 rounded-xl bg-primary text-on-primary font-title-lg text-title-lg font-semibold hover:bg-primary-container active:scale-[0.98] shadow-sm transition-all">
+<span class="material-symbols-outlined" style="font-size: 20px;">edit</span>
+<span>Edit Expense</span>
+</button>
+<!-- Destructive Action: Delete Expense -->
+<button class="w-full h-12 inline-flex items-center justify-center gap-2 rounded-xl bg-[#FEE2E2] text-[#DC2626] font-title-lg text-title-lg font-semibold border border-red-200 hover:bg-red-100 active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined" style="font-size: 20px;">delete_outline</span>
+<span>Delete Expense</span>
+</button>
+</section>
+</main>
+<!-- 5. SHARED BOTTOM NAVIGATION BAR -->
+<!-- Active Tab: "Expenses" as strictly mapped to the current context -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-gutter h-16 pb-safe bg-surface-container-lowest border-t border-outline-variant/30 max-w-[390px] mx-auto right-0">
+<!-- Tab 1: Home -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:text-primary transition-colors duration-150 active:scale-95" href="index.html">
+<span class="material-symbols-outlined">home</span>
+<span class="text-label-sm font-label-sm">Home</span>
+</a>
+<!-- Tab 2: Expenses (ACTIVE) -->
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-3 py-1 font-semibold active:scale-95 transition-transform duration-150" href="expenses.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+<span class="text-label-sm font-label-sm">Expenses</span>
+</a>
+<!-- Tab 3: Analytics -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:text-primary transition-colors duration-150 active:scale-95" href="analytics.html">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="text-label-sm font-label-sm">Analytics</span>
+</a>
+<!-- Tab 4: Budget -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:text-primary transition-colors duration-150 active:scale-95" href="budget.html">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="text-label-sm font-label-sm">Budget</span>
+</a>
+<!-- Tab 5: Profile -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:text-primary transition-colors duration-150 active:scale-95" href="profile.html">
+<span class="material-symbols-outlined">person</span>
+<span class="text-label-sm font-label-sm">Profile</span>
+</a>
+</nav>
+</div>
+<!-- Micro-interactions Script -->
+<script>
+    function copyTxnId() {
+      const txnText = document.getElementById('txnIdText').innerText;
+      navigator.clipboard.writeText(txnText).then(() => {
+        const icon = document.getElementById('copyIcon');
+        icon.innerText = 'check';
+        icon.classList.add('text-secondary');
+        setTimeout(() => {
+          icon.innerText = 'content_copy';
+          icon.classList.remove('text-secondary');
+        }, 1800);
+      }).catch(err => {
+        console.error('Copy failed', err);
+      });
+    }
+
+    document.getElementById('shareBtn')?.addEventListener('click', () => {
+      if (navigator.share) {
+        navigator.share({
+          title: 'CampusCash Expense Receipt',
+          text: 'Campus Cafeteria Lunch - ₹80.00 (Paid via UPI)',
+          url: window.location.href,
+        }).catch(() => {});
+      } else {
+        alert('Sharing receipt link copied to clipboard!');
+      }
+    });
+
+    document.getElementById('downloadBtn')?.addEventListener('click', () => {
+      alert('Generating PDF Tax & Mess Ledger Receipt...');
+    });
+  </script>
+</body></html>

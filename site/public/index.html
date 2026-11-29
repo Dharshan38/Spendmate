@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html class="h-full bg-[#F8FAFC] dark:bg-[#080E18]" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+  <title>SpendMate - Personal Finance Dashboard</title>
+  <link rel="stylesheet" href="theme.css?v=5"/>
+  <script src="theme.js"></script>
+  <script src="store.js"></script>
+  <!-- Material Symbols Outlined -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <!-- Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#0D9488",
+            "primary-container": "#008378",
+            secondary: "#10B981",
+            "secondary-container": "#D1FAE5",
+            surface: "#F8FAFC",
+            "surface-container-lowest": "#FFFFFF",
+            "surface-container-low": "#F1F5F9",
+            "surface-container": "#E2E8F0",
+            "surface-container-high": "#CBD5E1",
+            "on-surface": "#0F172A",
+            "on-surface-variant": "#475569",
+            outline: "#64748B",
+            "outline-variant": "#E2E8F0",
+            error: "#DC2626",
+            warning: "#D97706"
+          },
+          fontFamily: {
+            sans: ["Inter", "sans-serif"],
+            display: ["Plus Jakarta Sans", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .material-symbols-fill {
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes pulseAura {
+      0%, 100% { opacity: 0.35; transform: scale(1); }
+      50% { opacity: 0.7; transform: scale(1.05); }
+    }
+    .animate-aura {
+      animation: pulseAura 3s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-[#F8FAFC] dark:bg-[#080E18] text-[#0F172A] dark:text-[#F8FAFC] antialiased flex justify-center min-h-screen selection:bg-teal-500/20">
+
+  <!-- Mobile Viewport Frame (390px x 844px target) -->
+  <main class="w-full max-w-[390px] min-h-screen bg-[#F8FAFC] dark:bg-[#0B1320] flex flex-col pb-28 relative shadow-2xl border-x border-slate-200/80 dark:border-slate-800/80">
+
+
+
+    <!-- Top App Bar (Luxury Glass Header) -->
+    <header class="sticky top-0 z-40 bg-white/90 dark:bg-[#0B1320]/90 backdrop-blur-md px-4 py-3 border-b border-slate-200/80 dark:border-slate-800/80 flex justify-between items-center transition-colors">
+      <div class="flex items-center gap-2.5">
+        <a href="index.html" class="w-9 h-9 rounded-xl overflow-hidden shadow-xs border border-teal-500/30 shrink-0 flex items-center justify-center hover:scale-105 transition-transform" title="SpendMate Home">
+          <img src="logo.png" alt="SpendMate Logo" class="w-full h-full object-cover"/>
+        </a>
+        <div>
+          <h1 class="font-display font-extrabold text-base tracking-tight text-slate-900 dark:text-white leading-tight">
+            Spend<span class="text-primary">Mate</span>
+          </h1>
+          <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Track &middot; Plan &middot; Save</p>
+        </div>
+      </div>
+
+      <!-- Action Items: Notifications -->
+      <div class="flex items-center gap-1.5">
+        <a href="notifications.html" aria-label="Notifications" class="relative p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors active:scale-95" title="Notifications">
+          <span class="material-symbols-outlined text-[20px]">notifications</span>
+          <span id="notif-badge" class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error ring-2 ring-white dark:ring-slate-900"></span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Welcome Greeting Bar -->
+    <section class="px-4 pt-3 pb-1">
+      <div>
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-primary">Personal Finance &middot; October 2024</span>
+        <h2 id="user-greeting" class="text-lg font-display font-black text-slate-900 dark:text-white tracking-tight">Good morning, Rahul</h2>
+      </div>
+    </section>
+
+    <!-- Main Content Stream -->
+    <div class="px-4 flex flex-col gap-4 mt-2">
+
+      <!-- Simple Balance Card -->
+      <section class="bg-white dark:bg-slate-900 text-slate-900 dark:text-white rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="mb-3">
+          <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 block uppercase tracking-wider">Remaining Available Balance</span>
+          <div class="flex items-baseline gap-1 mt-1.5">
+            <span class="text-2xl font-display font-bold text-primary">₹</span>
+            <span id="dash-remaining-balance" class="text-3xl font-display font-black tracking-tight text-slate-900 dark:text-white tabular-nums">2,340</span>
+          </div>
+        </div>
+
+        <!-- Monthly Budget Progress Bar -->
+        <div class="space-y-1.5 mt-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+          <div class="flex justify-between items-center text-xs">
+            <span class="text-slate-500 dark:text-slate-400 font-medium">Monthly budget utilized</span>
+            <span id="dash-util-pct" class="text-slate-900 dark:text-white font-bold tabular-nums">61%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+            <div id="dash-progress-bar" class="h-full rounded-full bg-primary transition-all duration-700 ease-out" style="width: 61%;"></div>
+          </div>
+        </div>
+
+        <!-- Supporting Stats Row -->
+        <div class="grid grid-cols-2 gap-2 pt-3 mt-3 border-t border-slate-100 dark:border-slate-800 text-xs">
+          <div>
+            <span class="text-[11px] text-slate-500 dark:text-slate-400 block font-medium">Monthly Budget</span>
+            <span id="dash-monthly-budget" class="font-display font-bold text-slate-900 dark:text-white text-sm mt-0.5 block tabular-nums">₹6,000</span>
+          </div>
+          <div class="border-l border-slate-100 dark:border-slate-800 pl-3">
+            <span class="text-[11px] text-slate-500 dark:text-slate-400 block font-medium">Total Spent</span>
+            <span id="dash-total-spent" class="font-display font-bold text-rose-600 dark:text-rose-400 text-sm mt-0.5 block tabular-nums">₹3,660</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SMART DAILY PACE GUIDE CARD -->
+      <section class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-teal-50 dark:bg-teal-950/50 text-primary flex items-center justify-center shrink-0 border border-teal-100 dark:border-teal-900">
+            <span class="material-symbols-outlined text-[22px]">speed</span>
+          </div>
+          <div>
+            <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 block">Today's Recommended Pace</span>
+            <div class="flex items-center gap-1.5 mt-0.5">
+              <span id="dash-daily-limit" class="font-display font-extrabold text-base text-slate-900 dark:text-white tabular-nums">₹78 <span class="text-xs font-normal text-slate-500">/ day</span></span>
+              <span id="dash-days-left" class="text-[11px] font-semibold text-slate-400">(24 days left)</span>
+            </div>
+          </div>
+        </div>
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+          <span class="material-symbols-outlined text-[13px] text-emerald-500">check_circle</span>
+          <span>On Track</span>
+        </span>
+      </section>
+
+      <!-- 3-ACTION QUICK BENTO DOCK -->
+      <section class="grid grid-cols-3 gap-2">
+        <!-- 1. Add Expense -->
+        <a href="add-expense.html" class="flex flex-col items-center justify-center p-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 shadow-xs hover:border-teal-500/40 active:scale-95 transition-all group cursor-pointer" title="Add Expense">
+          <span class="material-symbols-outlined text-[24px] mb-1 text-teal-600 dark:text-teal-400 group-hover:scale-110 transition-transform">add_circle</span>
+          <span class="font-display font-bold text-xs">Add</span>
+        </a>
+        <!-- 2. Scan QR / Receipt -->
+        <button id="open-scan-btn" type="button" class="flex flex-col items-center justify-center p-2.5 rounded-2xl bg-gradient-to-br from-teal-500 to-emerald-600 text-white shadow-md shadow-teal-500/20 active:scale-95 transition-all group cursor-pointer" title="Scan QR Code or Bill">
+          <span class="material-symbols-outlined text-[24px] mb-1 group-hover:scale-110 transition-transform">qr_code_scanner</span>
+          <span class="font-display font-bold text-xs">Scan</span>
+        </button>
+        <!-- 3. Analytics -->
+        <a href="analytics.html" class="flex flex-col items-center justify-center p-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 shadow-xs hover:border-teal-500/40 active:scale-95 transition-all group cursor-pointer" title="Analytics">
+          <span class="material-symbols-outlined text-[22px] mb-1 text-sky-500 group-hover:scale-110 transition-transform">bar_chart</span>
+          <span class="font-display font-semibold text-xs">Analytics</span>
+        </a>
+      </section>
+
+      <!-- 2-COLUMN OVERVIEW METRICS BENTO -->
+      <section class="grid grid-cols-2 gap-2.5">
+        <!-- Bento 1: Recurring Subscriptions -->
+        <a href="recurring.html" class="bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs hover:border-teal-500/40 transition-colors flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Fixed Bills</span>
+              <span class="w-6 h-6 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-warning flex items-center justify-center text-xs">
+                <span class="material-symbols-outlined text-[15px]">event_repeat</span>
+              </span>
+            </div>
+            <span class="font-display font-bold text-base text-slate-900 dark:text-white block tabular-nums">4 Active</span>
+          </div>
+          <span class="text-[11px] text-amber-600 dark:text-amber-400 font-semibold mt-2 flex items-center gap-1">
+            <span>Rent due in 4d</span> &rarr;
+          </span>
+        </a>
+
+        <!-- Bento 2: Savings Goals -->
+        <a href="goals.html" class="bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs hover:border-teal-500/40 transition-colors flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Savings Goals</span>
+              <span class="w-6 h-6 rounded-lg bg-purple-50 dark:bg-purple-950/40 text-purple-600 flex items-center justify-center text-xs">
+                <span class="material-symbols-outlined text-[15px]">savings</span>
+              </span>
+            </div>
+            <span class="font-display font-bold text-base text-slate-900 dark:text-white block tabular-nums">₹3,500</span>
+          </div>
+          <span class="text-[11px] text-purple-600 dark:text-purple-400 font-semibold mt-2 flex items-center gap-1">
+            <span>Emergency Fund</span> &rarr;
+          </span>
+        </a>
+      </section>
+
+
+
+      <!-- RECENT TRANSACTIONS LEDGER FEED -->
+      <section class="flex flex-col gap-2.5">
+        <div class="flex justify-between items-center px-1">
+          <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white">Recent Transactions</h3>
+          <a class="text-xs font-bold text-primary hover:underline flex items-center gap-0.5" href="expenses.html">
+            <span>View All</span>
+            <span class="material-symbols-outlined text-xs">arrow_forward</span>
+          </a>
+        </div>
+        <div id="dash-recent-feed" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 divide-y divide-slate-100 dark:divide-slate-800 shadow-xs overflow-hidden">
+          <!-- Dynamic recent feed rendered via JavaScript -->
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Pinned Bottom Navigation Bar -->
+    <nav aria-label="Bottom Navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 max-w-[390px] w-full z-40 flex justify-around items-center px-3 h-16 bg-white/95 dark:bg-[#0B1320]/95 backdrop-blur-md border-t border-slate-200/80 dark:border-slate-800/80 shadow-lg">
+      <!-- 1. Home (ACTIVE) -->
+      <a class="flex flex-col items-center justify-center text-primary px-3 py-1 font-bold" href="index.html">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">home</span>
+        <span class="text-[11px] font-bold mt-0.5">Home</span>
+      </a>
+      <!-- 2. Expenses -->
+      <a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-primary transition-colors px-3 py-1" href="expenses.html">
+        <span class="material-symbols-outlined text-[22px]">receipt_long</span>
+        <span class="text-[11px] font-medium mt-0.5">Expenses</span>
+      </a>
+      <!-- 3. Analytics -->
+      <a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-primary transition-colors px-3 py-1" href="analytics.html">
+        <span class="material-symbols-outlined text-[22px]">bar_chart</span>
+        <span class="text-[11px] font-medium mt-0.5">Analytics</span>
+      </a>
+      <!-- 4. Budget -->
+      <a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-primary transition-colors px-3 py-1" href="budget.html">
+        <span class="material-symbols-outlined text-[22px]">account_balance_wallet</span>
+        <span class="text-[11px] font-medium mt-0.5">Budget</span>
+      </a>
+      <!-- 5. Profile -->
+      <a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-primary transition-colors px-3 py-1" href="profile.html">
+        <span class="material-symbols-outlined text-[22px]">person</span>
+        <span class="text-[11px] font-medium mt-0.5">Profile</span>
+      </a>
+    </nav>
+
+    <!-- SCAN QR & RECEIPT MODAL -->
+    <div id="scan-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-sm overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
+        <!-- Header -->
+        <div class="p-4 border-b border-slate-100 dark:border-slate-800/80 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-teal-500/10 text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]">qr_code_scanner</span>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">Scan UPI QR</h3>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Scan any UPI QR code to pay & track instantly</p>
+            </div>
+          </div>
+          <button id="close-scan-btn" type="button" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition-colors">
+            <span class="material-symbols-outlined text-[18px]">close</span>
+          </button>
+        </div>
+
+        <div class="p-4 overflow-y-auto space-y-4">
+          <!-- Viewfinder Frame with Animated Laser -->
+          <div class="relative w-full h-44 bg-slate-950 rounded-2xl overflow-hidden border border-slate-800 flex items-center justify-center shadow-inner">
+            <!-- Corner Brackets -->
+            <div class="absolute inset-4 pointer-events-none">
+              <div class="absolute top-0 left-0 w-5 h-5 border-t-2 border-l-2 border-teal-400 rounded-tl"></div>
+              <div class="absolute top-0 right-0 w-5 h-5 border-t-2 border-r-2 border-teal-400 rounded-tr"></div>
+              <div class="absolute bottom-0 left-0 w-5 h-5 border-b-2 border-l-2 border-teal-400 rounded-bl"></div>
+              <div class="absolute bottom-0 right-0 w-5 h-5 border-b-2 border-r-2 border-teal-400 rounded-br"></div>
+            </div>
+            <!-- Center Watermark Icon -->
+            <span id="scan-viewfinder-icon" class="material-symbols-outlined text-[64px] text-teal-500/20">qr_code_2</span>
+            <!-- Laser Scan Line -->
+            <div class="absolute left-6 right-6 h-0.5 bg-gradient-to-r from-transparent via-teal-400 to-transparent shadow-[0_0_12px_#2dd4bf] animate-[bounce_2s_infinite]"></div>
+            <!-- Status Badge -->
+            <div class="absolute bottom-2.5 px-3 py-1 rounded-full bg-slate-900/80 border border-slate-700/60 text-[10px] text-slate-300 font-semibold tracking-wide">
+              <span id="scan-status-text">Align UPI QR code within reticle</span>
+            </div>
+          </div>
+
+          <!-- Preset Demo Scanner Pills -->
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Simulate Live UPI QR Scan</label>
+            <div id="scan-presets-container" class="flex flex-wrap gap-1.5">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+          <!-- Scanned Preview Card -->
+          <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 space-y-3">
+            <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+              <span class="flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-bold">
+                <span class="material-symbols-outlined text-[14px]">check_circle</span>
+                <span id="scan-result-badge">Verified QR</span>
+              </span>
+              <span id="scan-category-badge" class="px-2 py-0.5 rounded-md bg-teal-500/10 text-primary text-[10px] font-bold">Food & Dining</span>
+            </div>
+            
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-teal-500/10 text-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]">storefront</span>
+              </div>
+              <div class="min-w-0">
+                <h4 id="scan-payee-name" class="font-display font-bold text-sm text-slate-900 dark:text-white truncate">Campus Canteen</h4>
+                <p id="scan-payee-sub" class="text-xs text-slate-500 dark:text-slate-400 truncate">canteen@upi</p>
+              </div>
+            </div>
+
+            <!-- Amount Input -->
+            <div>
+              <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Amount to Send (₹)</label>
+              <div class="relative flex items-center">
+                <span class="absolute left-3 text-sm font-bold text-teal-600 dark:text-teal-400">₹</span>
+                <input id="scan-amount-input" type="number" min="1" step="1" value="120" class="w-full pl-7 pr-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/30" />
+              </div>
+            </div>
+
+            <!-- Purpose of Amount Send -->
+            <div>
+              <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Purpose of Amount Send</label>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined absolute left-3 text-slate-400 text-[18px]">edit_note</span>
+                <input id="scan-purpose-input" type="text" value="Lunch Combo" placeholder="e.g. Lunch, Groceries, Chai, Printing" class="w-full pl-9 pr-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/30" />
+              </div>
+              <!-- Quick Purpose Chips -->
+              <div class="flex flex-wrap gap-1 mt-2">
+                <button type="button" class="quick-purpose-chip px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[10px] font-medium text-slate-600 dark:text-slate-300 hover:bg-teal-500/10 hover:text-primary transition-colors" data-note="Lunch / Food" data-cat="Food & Dining">🍽️ Lunch</button>
+                <button type="button" class="quick-purpose-chip px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[10px] font-medium text-slate-600 dark:text-slate-300 hover:bg-teal-500/10 hover:text-primary transition-colors" data-note="Chai & Snacks" data-cat="Food & Dining">☕ Chai</button>
+                <button type="button" class="quick-purpose-chip px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[10px] font-medium text-slate-600 dark:text-slate-300 hover:bg-teal-500/10 hover:text-primary transition-colors" data-note="Daily Groceries" data-cat="Grocery">🛒 Groceries</button>
+                <button type="button" class="quick-purpose-chip px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[10px] font-medium text-slate-600 dark:text-slate-300 hover:bg-teal-500/10 hover:text-primary transition-colors" data-note="Assignment Prints" data-cat="Stationery">🖨️ Prints</button>
+                <button type="button" class="quick-purpose-chip px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[10px] font-medium text-slate-600 dark:text-slate-300 hover:bg-teal-500/10 hover:text-primary transition-colors" data-note="Travel Fare" data-cat="Transit">🚕 Travel</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action CTA -->
+          <button id="confirm-scan-expense-btn" type="button" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-600 text-white font-bold text-xs shadow-md shadow-teal-500/20 active:scale-95 transition-all flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-[18px]">bolt</span>
+            <span id="confirm-scan-btn-text">Proceed & Record UPI Payment</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Dynamic Dashboard State Engine & Scanner Controller -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!window.SpendMateStore) return;
+
+      function refreshDashboard() {
+        const data = window.SpendMateStore.getData();
+        const stats = window.SpendMateStore.getStats();
+
+        // 1. User greeting
+        const greetingEl = document.getElementById('user-greeting');
+        if (greetingEl && data.user && data.user.name) {
+          const firstName = data.user.name.split(' ')[0] || 'Rahul';
+          const hour = new Date().getHours();
+          const timeGreeting = hour < 12 ? 'Good morning' : (hour < 17 ? 'Good afternoon' : 'Good evening');
+          greetingEl.textContent = `${timeGreeting}, ${firstName}`;
+        }
+
+        // 2. Unread notification badge
+        const notifBadge = document.getElementById('notif-badge');
+        if (notifBadge) {
+          const unreadCount = window.SpendMateStore.getUnreadNotificationCount();
+          notifBadge.style.display = unreadCount > 0 ? 'block' : 'none';
+        }
+
+        // 3. Balance & Budget Metrics
+        const remBalEl = document.getElementById('dash-remaining-balance');
+        if (remBalEl) remBalEl.textContent = stats.remainingBalance.toLocaleString();
+
+        const utilPctEl = document.getElementById('dash-util-pct');
+        if (utilPctEl) utilPctEl.textContent = `${stats.utilizationPct}%`;
+
+        const progressBar = document.getElementById('dash-progress-bar');
+        if (progressBar) progressBar.style.width = `${stats.utilizationPct}%`;
+
+        const monthlyBudgetEl = document.getElementById('dash-monthly-budget');
+        if (monthlyBudgetEl) monthlyBudgetEl.textContent = '₹' + stats.monthlyBudget.toLocaleString();
+
+        const totalSpentEl = document.getElementById('dash-total-spent');
+        if (totalSpentEl) totalSpentEl.textContent = '₹' + stats.totalSpent.toLocaleString();
+
+        // 4. Daily limit & pace
+        const dailyLimitEl = document.getElementById('dash-daily-limit');
+        if (dailyLimitEl) {
+          dailyLimitEl.innerHTML = `₹${stats.dailyPace} <span class="text-xs font-normal text-slate-500">/ day</span>`;
+        }
+        const daysLeftEl = document.getElementById('dash-days-left');
+        if (daysLeftEl) {
+          daysLeftEl.textContent = `(${stats.daysLeft} days left)`;
+        }
+
+        // 5. Recent transactions feed
+        const feedEl = document.getElementById('dash-recent-feed');
+        if (feedEl) {
+          const recent = data.expenses.slice(0, 4);
+          if (recent.length === 0) {
+            feedEl.innerHTML = `
+              <div class="p-6 text-center text-xs text-slate-500 font-medium">
+                No transactions yet. Tap <strong>Add</strong> or <strong>Scan</strong> above to record your first expense!
+              </div>
+            `;
+          } else {
+            feedEl.innerHTML = recent.map(item => `
+              <a href="expense-details.html?id=${encodeURIComponent(item.id)}" class="p-3 flex items-center justify-between hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors cursor-pointer group" title="View details for ${item.title}">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-primary flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform border border-slate-200/50 dark:border-slate-700/50">
+                    <span class="material-symbols-outlined text-[20px]">${item.icon || 'receipt_long'}</span>
+                  </div>
+                  <div class="flex flex-col min-w-0">
+                    <span class="text-xs font-bold text-slate-900 dark:text-white truncate group-hover:text-primary transition-colors">${item.title}</span>
+                    <div class="flex items-center gap-1.5 mt-0.5">
+                      <span class="text-[11px] text-slate-500 dark:text-slate-400">${item.date || 'Recently'}</span>
+                      <span class="w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-700"></span>
+                      <span class="text-[10px] font-semibold px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${item.method || 'UPI'}</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="text-sm font-bold text-rose-600 dark:text-rose-400 tracking-tight shrink-0 ml-2 tabular-nums">
+                  -₹${Number(item.amount).toLocaleString()}
+                </div>
+              </a>
+            `).join('');
+          }
+        }
+      }
+
+      refreshDashboard();
+
+      // ================= Scan Modal Logic =================
+      const scanModal = document.getElementById('scan-modal');
+      const openScanBtn = document.getElementById('open-scan-btn');
+      const closeScanBtn = document.getElementById('close-scan-btn');
+      const scanPresetsContainer = document.getElementById('scan-presets-container');
+      const scanPayeeName = document.getElementById('scan-payee-name');
+      const scanPayeeSub = document.getElementById('scan-payee-sub');
+      const scanAmountVal = document.getElementById('scan-amount-val');
+      const scanCategoryBadge = document.getElementById('scan-category-badge');
+      const scanResultBadge = document.getElementById('scan-result-badge');
+      const scanStatusText = document.getElementById('scan-status-text');
+      const scanViewfinderIcon = document.getElementById('scan-viewfinder-icon');
+      const scanAmountInput = document.getElementById('scan-amount-input');
+      const scanPurposeInput = document.getElementById('scan-purpose-input');
+      const confirmScanBtnText = document.getElementById('confirm-scan-btn-text');
+      const confirmScanExpenseBtn = document.getElementById('confirm-scan-expense-btn');
+
+      let activeItem = null;
+
+      const upiSamples = [
+        { name: 'Campus Canteen', sub: 'canteen@upi', amount: 120, category: 'Food & Dining', note: 'Lunch Combo', icon: 'restaurant', method: 'UPI' },
+        { name: 'Swiggy Food', sub: 'swiggy@icici', amount: 349, category: 'Food & Dining', note: 'Dinner Order', icon: 'lunch_dining', method: 'UPI' },
+        { name: 'Starbucks Cafe', sub: 'starbucks@axis', amount: 285, category: 'Food & Dining', note: 'Cappuccino', icon: 'coffee', method: 'UPI' },
+        { name: 'Metro Recharge', sub: 'metro@dmrc', amount: 100, category: 'Transit', note: 'Card Recharge', icon: 'directions_subway', method: 'UPI' },
+        { name: 'Campus Prints', sub: 'xerox@upi', amount: 45, category: 'Stationery', note: 'Assignment Prints', icon: 'print', method: 'UPI' }
+      ];
+
+      function renderPresets() {
+        scanPresetsContainer.innerHTML = upiSamples.map((item, idx) => `
+          <button type="button" data-idx="${idx}" class="preset-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all ${activeItem && activeItem.name === item.name ? 'bg-teal-500/20 text-teal-600 dark:text-teal-400 border-teal-500' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-teal-500/50'}">
+            ${item.name} (₹${item.amount})
+          </button>
+        `).join('');
+
+        scanPresetsContainer.querySelectorAll('.preset-pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = parseInt(btn.dataset.idx, 10);
+            selectItem(upiSamples[idx]);
+          });
+        });
+      }
+
+      function selectItem(item) {
+        activeItem = item;
+        scanPayeeName.textContent = item.name;
+        scanPayeeSub.textContent = item.sub;
+        if (scanAmountInput) scanAmountInput.value = item.amount;
+        if (scanPurposeInput) scanPurposeInput.value = item.note || 'UPI Payment';
+        scanCategoryBadge.textContent = item.category;
+        updateCtaButton();
+        renderPresets();
+      }
+
+      function updateCtaButton() {
+        const amt = scanAmountInput ? (parseFloat(scanAmountInput.value) || 0) : (activeItem ? activeItem.amount : 0);
+        confirmScanBtnText.textContent = `Proceed & Pay ₹${amt} via UPI`;
+      }
+
+      if (scanAmountInput) {
+        scanAmountInput.addEventListener('input', updateCtaButton);
+      }
+
+      // Quick purpose pills
+      document.querySelectorAll('.quick-purpose-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          if (scanPurposeInput) scanPurposeInput.value = chip.dataset.note;
+          if (scanCategoryBadge) scanCategoryBadge.textContent = chip.dataset.cat;
+          if (activeItem) activeItem.category = chip.dataset.cat;
+        });
+      });
+
+      function initScanner() {
+        if (scanViewfinderIcon) scanViewfinderIcon.textContent = 'qr_code_2';
+        if (scanStatusText) scanStatusText.textContent = 'Align UPI QR code within reticle';
+        if (scanResultBadge) scanResultBadge.textContent = 'Verified QR';
+        selectItem(upiSamples[0]);
+      }
+
+      if (openScanBtn && scanModal) {
+        openScanBtn.addEventListener('click', () => {
+          scanModal.classList.remove('hidden');
+          initScanner();
+        });
+      }
+
+      if (closeScanBtn && scanModal) {
+        closeScanBtn.addEventListener('click', () => scanModal.classList.add('hidden'));
+      }
+
+      if (scanModal) {
+        scanModal.addEventListener('click', (e) => {
+          if (e.target === scanModal) scanModal.classList.add('hidden');
+        });
+      }
+
+      if (confirmScanExpenseBtn) {
+        confirmScanExpenseBtn.addEventListener('click', () => {
+          if (!activeItem) return;
+          const finalAmount = scanAmountInput ? (parseFloat(scanAmountInput.value) || activeItem.amount) : activeItem.amount;
+          const finalPurpose = scanPurposeInput ? (scanPurposeInput.value.trim() || 'UPI Payment') : 'UPI Payment';
+          const finalCategory = (scanCategoryBadge ? scanCategoryBadge.textContent.trim() : null) || activeItem.category;
+
+          window.SpendMateStore.addExpense({
+            title: activeItem.name,
+            amount: finalAmount,
+            category: finalCategory,
+            method: 'UPI',
+            icon: activeItem.icon || 'receipt_long',
+            bank: 'Scan & Pay UPI',
+            note: finalPurpose
+          });
+          scanModal.classList.add('hidden');
+          refreshDashboard();
+          alert(`✓ Successfully recorded ₹${finalAmount} for "${finalPurpose}" to ${activeItem.name}!`);
+        });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Recurring Expenses - SpendMate</title>
+<link rel="stylesheet" href="theme.css?v=5"/>
+<script src="theme.js"></script>
+<script src="store.js"></script>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config Verbatim -->
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-low": "#eff4ff",
+            "secondary": "#006c49",
+            "secondary-fixed": "#6ffbbe",
+            "surface": "#f8f9ff",
+            "on-secondary-container": "#00714d",
+            "on-background": "#0b1c30",
+            "outline": "#6d7a77",
+            "tertiary-fixed-dim": "#ffb77d",
+            "on-tertiary-container": "#fffbff",
+            "surface-container-highest": "#d3e4fe",
+            "background": "#f8f9ff",
+            "on-tertiary-fixed-variant": "#6e3900",
+            "error": "#ba1a1a",
+            "surface-container-high": "#dce9ff",
+            "on-error": "#ffffff",
+            "primary-fixed-dim": "#6bd8cb",
+            "surface-dim": "#cbdbf5",
+            "primary-fixed": "#89f5e7",
+            "outline-variant": "#bcc9c6",
+            "surface-tint": "#006a61",
+            "on-tertiary-fixed": "#2f1500",
+            "on-primary-container": "#f4fffc",
+            "on-tertiary": "#ffffff",
+            "on-surface-variant": "#3d4947",
+            "inverse-primary": "#6bd8cb",
+            "on-primary-fixed": "#00201d",
+            "surface-container": "#e5eeff",
+            "secondary-fixed-dim": "#4edea3",
+            "primary": "#00685f",
+            "on-primary": "#ffffff",
+            "on-secondary": "#ffffff",
+            "inverse-surface": "#213145",
+            "primary-container": "#008378",
+            "tertiary-container": "#b15f00",
+            "tertiary-fixed": "#ffdcc3",
+            "error-container": "#ffdad6",
+            "inverse-on-surface": "#eaf1ff",
+            "on-secondary-fixed": "#002113",
+            "tertiary": "#8d4b00",
+            "surface-variant": "#d3e4fe",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-fixed-variant": "#005049",
+            "surface-bright": "#f8f9ff",
+            "on-secondary-fixed-variant": "#005236",
+            "secondary-container": "#6cf8bb",
+            "on-error-container": "#93000a",
+            "on-surface": "#0b1c30"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-xl": "1.5rem",
+            "space-lg": "1rem",
+            "margin": "1rem",
+            "space-sm": "0.5rem",
+            "space-md": "0.75rem",
+            "gutter": "0.75rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "title-md": ["Inter"],
+            "body-md": ["Inter"],
+            "title-lg": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "display": ["Plus Jakarta Sans"],
+            "currency-item": ["Inter"],
+            "label-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "currency-display": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "title-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "title-lg": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "display": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "currency-item": ["15px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "currency-display": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    /* Physical tap states and micro-interactions */
+    .tap-press {
+      transition: transform 0.12s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .tap-press:active {
+      transform: scale(0.97);
+    }
+    /* Hide horizontal scrollbar */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-[#F8FAFC] dark:bg-[#080E18] text-[#0F172A] dark:text-[#F8FAFC] font-body-md antialiased min-h-screen flex flex-col justify-between items-center selection:bg-teal-500/20">
+<!-- Mobile Viewport Container (390px simulated/constrained) -->
+<div class="w-full max-w-[390px] min-h-screen flex flex-col bg-[#F8FAFC] dark:bg-[#0B1320] relative shadow-2xl border-x border-slate-200/80 dark:border-slate-800/80 pb-28">
+<!-- Top App Bar Component -->
+<header class="sticky top-0 z-40 bg-white/90 dark:bg-[#0B1320]/90 backdrop-blur-md px-4 py-3 flex items-center justify-between border-b border-slate-200/80 dark:border-slate-800/80 transition-colors">
+<div class="flex items-center gap-2.5">
+  <a href="index.html" class="w-9 h-9 rounded-xl overflow-hidden shadow-xs border border-teal-500/30 shrink-0 flex items-center justify-center hover:scale-105 transition-transform" title="SpendMate Home">
+    <img src="logo.png" alt="SpendMate Logo" class="w-full h-full object-cover"/>
+  </a>
+  <div>
+    <h1 class="font-display font-extrabold text-base tracking-tight text-slate-900 dark:text-white leading-tight">Recurring Bills</h1>
+    <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Fixed Subscriptions &middot; <span class="text-primary font-bold">4 Active</span></p>
+  </div>
+</div>
+<button id="addBillBtn" class="tap-press bg-primary hover:bg-teal-600 text-white font-title-md text-[13px] px-3.5 py-1.5 rounded-xl flex items-center gap-1 shadow-sm font-semibold transition-all active:scale-95" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Add Bill</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 px-margin pt-4 flex flex-col gap-4">
+<!-- Sub Navigation Pills (Made Small & Compact) -->
+<div class="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
+<a href="budget.html" class="px-2.5 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white text-[11px] font-semibold whitespace-nowrap shadow-2xs transition-colors">Category Limits</a>
+<a href="goals.html" class="px-2.5 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white text-[11px] font-semibold whitespace-nowrap shadow-2xs transition-colors">Savings Goals (3)</a>
+<a href="recurring.html" class="px-2.5 py-1 rounded-full bg-teal-600 text-white text-[11px] font-bold whitespace-nowrap shadow-xs">Recurring Bills (4)</a>
+</div>
+<!-- Monthly Commitments Summary Card (Bento Style) -->
+<section class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-space-lg shadow-[0px_1px_3px_rgba(15,23,42,0.04)]">
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-md text-label-md text-on-surface-variant font-medium">Total Committed</span>
+<div class="flex items-baseline gap-1.5 mt-0.5">
+<span id="rec-total-committed" class="font-currency-display text-currency-display text-on-surface tracking-tight">₹6,998</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">/ month</span>
+</div>
+</div>
+<span id="rec-count-pill" class="inline-flex items-center gap-1 bg-surface-container-low text-primary px-2.5 py-1 rounded-full text-label-sm font-label-sm font-semibold border border-outline-variant/20">
+<span class="material-symbols-outlined text-[14px]">event_repeat</span>
+<span>4 Active Bills</span>
+</span>
+</div>
+<div class="mt-3.5 pt-3 border-t border-outline-variant/20 flex flex-col gap-2">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-primary">info</span>
+              Included in monthly budget
+            </span>
+<span class="font-semibold text-on-surface">₹6,998 / ₹12,000</span>
+</div>
+<!-- Progress Bar for Committed Share of Budget -->
+<div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full transition-all duration-300" style="width: 58.3%;"></div>
+</div>
+<span class="font-body-sm text-[11px] text-on-surface-variant">58% of ₹12,000 monthly allowance reserved for fixed commitments</span>
+</div>
+</section>
+<!-- Upcoming Due Alert Card -->
+<section class="bg-[#FFFBEB] border border-[#FDE68A] rounded-xl p-3.5 shadow-sm flex items-start gap-3">
+<div class="w-9 h-9 rounded-full bg-[#FEF3C7] flex items-center justify-center shrink-0 text-[#B45309]">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">notifications_active</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<h2 class="font-title-md text-[13px] text-[#92400E] font-semibold">Payment Due Tomorrow</h2>
+<span class="text-[11px] font-bold text-[#B45309] bg-[#FEF3C7] px-2 py-0.5 rounded-full">20 Oct</span>
+</div>
+<p class="font-body-sm text-body-sm text-[#78350F] mt-1 leading-snug">
+            Meal subscription payment of <span class="font-semibold text-on-surface">₹2,500</span> is due tomorrow. Ensure sufficient balance in your primary UPI bank account.
+          </p>
+<div class="flex items-center gap-2 mt-2.5">
+<button id="payDueBillBtn" class="tap-press bg-[#D97706] hover:bg-[#B45309] text-white font-label-md text-label-md px-3 py-1.5 rounded-lg font-semibold shadow-xs" type="button">Pay via UPI</button>
+<button id="snoozeDueBillBtn" class="tap-press bg-transparent hover:bg-[#FEF3C7] text-[#92400E] font-label-md text-label-md px-2.5 py-1.5 rounded-lg font-medium transition-colors" type="button">Snooze</button>
+</div>
+</div>
+</section>
+<!-- Frequency Filter Tabs (Horizontal Scrollable Pills) -->
+<section class="overflow-x-auto no-scrollbar -mx-margin px-margin py-1">
+<div class="flex items-center gap-2 min-w-max">
+<!-- Active Tab -->
+<button class="rec-filter-pill tap-press px-3.5 py-1.5 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md font-semibold shadow-xs border border-secondary/20 flex items-center gap-1.5" data-filter="All" type="button">
+<span>All</span>
+<span class="w-4 h-4 rounded-full bg-on-secondary-container/10 flex items-center justify-center text-[10px]">4</span>
+</button>
+<!-- Inactive Tabs -->
+<button class="rec-filter-pill tap-press px-3.5 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-label-md text-label-md font-medium border border-outline-variant/30 flex items-center gap-1.5" data-filter="Monthly" type="button">
+<span>Monthly</span>
+<span class="text-on-surface-variant/70 text-[11px]">3</span>
+</button>
+<button class="rec-filter-pill tap-press px-3.5 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-label-md text-label-md font-medium border border-outline-variant/30 flex items-center gap-1.5" data-filter="Daily" type="button">
+<span>Daily / Weekly</span>
+<span class="text-on-surface-variant/70 text-[11px]">0</span>
+</button>
+<button class="rec-filter-pill tap-press px-3.5 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-label-md text-label-md font-medium border border-outline-variant/30 flex items-center gap-1.5" data-filter="Annual" type="button">
+<span>Annual</span>
+<span class="text-on-surface-variant/70 text-[11px]">1</span>
+</button>
+</div>
+</section>
+<!-- Recurring Subscriptions & Fixed Bills List -->
+<section class="flex flex-col gap-2.5">
+<div class="flex items-center justify-between px-0.5">
+<span class="font-title-md text-title-md text-on-surface font-semibold">Active Subscriptions</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Sorted by due date</span>
+</div>
+<div id="recurring-list-container" class="flex flex-col gap-2.5">
+      <!-- Dynamic recurring bills list -->
+    </div>
+  </section>
+  <!-- Student Tip / Split Action Banner -->
+<section class="bg-surface-container-low border border-outline-variant/30 rounded-xl p-3.5 flex items-center gap-3 mt-1">
+<div class="w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">share</span>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="font-title-md text-[13px] text-on-surface font-semibold">Splitting a flat bill?</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-tight mt-0.5">
+            Divide Wi-Fi or electricity with your roommates in one click.
+          </p>
+</div>
+<button id="splitFlatBillBtn" class="tap-press bg-surface-container-lowest border border-outline-variant/40 hover:bg-surface-container-highest text-on-surface text-label-md font-label-md px-3 py-1.5 rounded-lg font-semibold shrink-0" type="button">Split</button>
+</section>
+</main>
+<!-- Bottom Navigation Bar (Matching Home Page) -->
+<nav aria-label="Bottom Navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 max-w-[390px] w-full z-40 flex justify-around items-center px-3 h-16 bg-white/95 dark:bg-[#0B1320]/95 backdrop-blur-md border-t border-slate-200/80 dark:border-slate-800/80 shadow-lg">
+  <!-- 1. Home -->
+  <a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-primary transition-colors px-3 py-1" href="index.html">
+    <span class="material-symbols-outlined text-[22px]">home</span>
+    <span class="text-[11px] font-medium mt-0.5">Home</span>
+  </a>
+  <!-- 2. Expenses -->
+  <a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-primary transition-colors px-3 py-1" href="expenses.html">
+    <span class="material-symbols-outlined text-[22px]">receipt_long</span>
+    <span class="text-[11px] font-medium mt-0.5">Expenses</span>
+  </a>
+  <!-- 3. Analytics -->
+  <a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-primary transition-colors px-3 py-1" href="analytics.html">
+    <span class="material-symbols-outlined text-[22px]">bar_chart</span>
+    <span class="text-[11px] font-medium mt-0.5">Analytics</span>
+  </a>
+  <!-- 4. Budget (ACTIVE for Recurring) -->
+  <a class="flex flex-col items-center justify-center text-primary px-3 py-1 font-bold" href="budget.html">
+    <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+    <span class="text-[11px] font-bold mt-0.5">Budget</span>
+  </a>
+  <!-- 5. Profile -->
+  <a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-primary transition-colors px-3 py-1" href="profile.html">
+    <span class="material-symbols-outlined text-[22px]">person</span>
+    <span class="text-[11px] font-medium mt-0.5">Profile</span>
+  </a>
+</nav>
+</div>
+
+  <!-- Interactive Recurring Bills Script Engine -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      let activeFilter = 'All';
+
+      function renderRecurring() {
+        if (!window.SpendMateStore) return;
+        const data = window.SpendMateStore.getData();
+        const bills = data.recurring || [];
+
+        // 1. Total committed
+        const total = bills.reduce((s, b) => s + (Number(b.amount) || 0), 0);
+        const totalEl = document.getElementById('rec-total-committed');
+        const countPillEl = document.getElementById('rec-count-pill');
+
+        if (totalEl) totalEl.textContent = '₹' + total.toLocaleString();
+        if (countPillEl) {
+          countPillEl.innerHTML = `<span class="material-symbols-outlined text-[14px]">event_repeat</span><span>${bills.length} Active Bills</span>`;
+        }
+
+        // 2. Render cards
+        const container = document.getElementById('recurring-list-container');
+        if (!container) return;
+
+        let filtered = bills;
+        if (activeFilter !== 'All') {
+          filtered = bills.filter(b => b.cycle && b.cycle.toLowerCase() === activeFilter.toLowerCase());
+        }
+
+        if (filtered.length === 0) {
+          container.innerHTML = `
+            <div class="bg-surface-container-lowest rounded-xl p-8 border border-outline-variant/30 text-center text-xs text-outline font-medium">
+              No bills found under ${activeFilter} schedule. Tap "Add Bill" to create one.
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = filtered.map(bill => {
+          const isPaid = bill.status === 'Paid';
+          const icon = bill.icon || 'receipt';
+
+          return `
+            <article class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-3.5 shadow-xs flex flex-col gap-2.5">
+              <div class="flex items-start justify-between">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-primary shrink-0">
+                    <span class="material-symbols-outlined text-[20px]">${icon}</span>
+                  </div>
+                  <div class="min-w-0">
+                    <h3 class="font-title-md text-title-md text-on-surface font-semibold truncate">${bill.title}</h3>
+                    <div class="flex items-center gap-1.5 text-body-sm text-outline mt-0.5">
+                      <span>${bill.cycle}</span>
+                      <span>•</span>
+                      <span>Due ${bill.dueDate}</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="text-right shrink-0">
+                  <span class="font-currency-item text-currency-item text-on-surface font-bold tracking-tight">₹${Number(bill.amount).toLocaleString()}</span>
+                  <span class="block text-[11px] ${isPaid ? 'text-secondary font-bold' : 'text-outline font-medium'}>${bill.status}</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-outline-variant/20 font-label-sm text-label-sm">
+                <span class="inline-flex items-center gap-1 text-on-surface-variant bg-surface-container-low px-2 py-0.5 rounded-full font-medium">
+                  <span class="material-symbols-outlined text-[13px]">label</span>
+                  <span>${bill.category || 'General'}</span>
+                </span>
+                ${isPaid ? `
+                  <span class="text-secondary font-semibold text-xs flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[14px]">check_circle</span> Paid
+                  </span>
+                ` : `
+                  <button class="pay-bill-btn text-primary hover:underline font-semibold text-xs" data-id="${bill.id}" data-title="${bill.title}" data-amount="${bill.amount}">
+                    Pay Now
+                  </button>
+                `}
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        // Attach listeners to Pay Now
+        document.querySelectorAll('.pay-bill-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.id;
+            const title = btn.dataset.title;
+            const amt = btn.dataset.amount;
+            window.SpendMateStore.payRecurringBill(id);
+            window.SpendMateStore.showToast(`Payment of ₹${amt} for "${title}" completed via UPI! 🎉`);
+            renderRecurring();
+          });
+        });
+      }
+
+      // Filter tabs click
+      document.querySelectorAll('.rec-filter-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          document.querySelectorAll('.rec-filter-pill').forEach(p => {
+            p.className = 'rec-filter-pill tap-press px-3.5 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-label-md text-label-md font-medium border border-outline-variant/30 flex items-center gap-1.5';
+          });
+          pill.className = 'rec-filter-pill tap-press px-3.5 py-1.5 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md font-semibold shadow-xs border border-secondary/20 flex items-center gap-1.5';
+          activeFilter = pill.dataset.filter || 'All';
+          renderRecurring();
+        });
+      });
+
+      // Pay Due Bill Button
+      document.getElementById('payDueBillBtn')?.addEventListener('click', () => {
+        if (window.SpendMateStore) {
+          window.SpendMateStore.payRecurringBill('rec-2');
+          window.SpendMateStore.showToast('Payment of ₹2,500 for Meal Subscription completed via UPI! 🎉');
+          const btn = document.getElementById('payDueBillBtn');
+          if (btn) {
+            btn.textContent = 'Paid ✓';
+            btn.className = 'tap-press bg-secondary text-white font-label-md text-label-md px-3 py-1.5 rounded-lg font-semibold shadow-xs';
+          }
+          renderRecurring();
+        }
+      });
+
+      // Snooze button
+      document.getElementById('snoozeDueBillBtn')?.addEventListener('click', () => {
+        if (window.SpendMateStore) {
+          window.SpendMateStore.showToast('Reminder snoozed for 24 hours.');
+        }
+      });
+
+      // Add Bill button
+      document.getElementById('addBillBtn')?.addEventListener('click', () => {
+        const title = prompt('Enter recurring bill name (e.g. Broadband Wi-Fi, Gym):');
+        if (!title || !title.trim()) return;
+        const amtStr = prompt(`Enter billing amount for "${title.trim()}" (₹):`, '999');
+        if (!amtStr) return;
+        const amt = parseFloat(amtStr);
+        if (isNaN(amt) || amt <= 0) {
+          alert('Please enter a valid amount.');
+          return;
+        }
+        const cycle = prompt('Billing cycle (Monthly, Annual):', 'Monthly') || 'Monthly';
+
+        window.SpendMateStore.createRecurringBill({
+          title: title.trim(),
+          amount: amt,
+          cycle: cycle,
+          dueDate: 'Next Month',
+          category: 'Utilities'
+        });
+
+        window.SpendMateStore.showToast(`Added recurring bill "${title.trim()}" (₹${amt})!`);
+        renderRecurring();
+      });
+
+      // Split button
+      document.getElementById('splitFlatBillBtn')?.addEventListener('click', () => {
+        const billStr = prompt('Enter bill amount to split among flatmates (₹):', '1200');
+        if (!billStr) return;
+        const bill = parseFloat(billStr);
+        const people = parseInt(prompt('How many flatmates to split with?', '3') || '3');
+        if (bill > 0 && people > 0) {
+          const share = (bill / people).toFixed(2);
+          const msg = `Flat Bill Split: Total ₹${bill} divided among ${people} flatmates = ₹${share} each. Please pay via UPI.`;
+          navigator.clipboard.writeText(msg).then(() => {
+            window.SpendMateStore.showToast(`Copied split request: ₹${share} each!`);
+          });
+        }
+      });
+
+      // Initial render
+      renderRecurring();
+    });
+  </script>
+</body></html>

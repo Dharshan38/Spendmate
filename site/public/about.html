@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>About & Guide - SpendMate</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg"/>
+  <link rel="stylesheet" href="theme.css?v=5"/>
+  <script src="theme.js"></script>
+  <script src="store.js"></script>
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"/>
+  <!-- Material Symbols Outlined -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#0D9488",
+            "primary-container": "#008378",
+            secondary: "#10B981",
+            "secondary-container": "#D1FAE5",
+            surface: "#F8FAFC",
+            "surface-container-lowest": "#FFFFFF",
+            "surface-container": "#E5EEFF",
+            "surface-container-high": "#DCE9FF",
+            "on-surface": "#0F172A",
+            "on-surface-variant": "#475569",
+            outline: "#64748B",
+            "outline-variant": "#E2E8F0",
+            error: "#DC2626",
+            warning: "#D97706"
+          },
+          fontFamily: {
+            sans: ["Inter", "sans-serif"],
+            display: ["Plus Jakarta Sans", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-[#F8FAFC] dark:bg-[#080E18] text-[#0F172A] dark:text-[#F8FAFC] antialiased min-h-screen flex justify-center selection:bg-teal-500/20">
+  <main class="w-full max-w-[390px] min-h-screen bg-[#F8FAFC] dark:bg-[#0B1320] flex flex-col relative pb-28 shadow-2xl border-x border-slate-200/80 dark:border-slate-800/80">
+    
+    <!-- Top App Bar -->
+    <header class="sticky top-0 z-40 bg-white/90 dark:bg-[#0B1320]/90 backdrop-blur-md px-4 py-3 flex items-center justify-between border-b border-slate-200/80 dark:border-slate-800/80 transition-colors">
+      <div class="flex items-center gap-2.5">
+        <a href="index.html" class="w-9 h-9 rounded-xl overflow-hidden shadow-xs border border-teal-500/30 shrink-0 flex items-center justify-center hover:scale-105 transition-transform" title="SpendMate Home">
+          <img src="logo.png" alt="SpendMate Logo" class="w-full h-full object-cover"/>
+        </a>
+        <div class="flex flex-col">
+          <h1 class="text-base font-bold font-display text-slate-900 dark:text-white leading-tight">About &amp; Instructions</h1>
+          <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Guide &middot; <span class="text-primary font-bold">Personal Edition</span></p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">v1.4.2</span>
+        <a href="profile.html" class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 transition-colors" title="Back to Profile">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </a>
+    </header>
+
+    <!-- Content Body -->
+    <div class="p-4 flex flex-col gap-5">
+      
+      <!-- Brand Hero Card -->
+      <section class="bg-surface-container-lowest rounded-2xl p-5 border border-outline-variant shadow-sm flex flex-col items-center text-center">
+        <div class="w-20 h-20 rounded-2xl overflow-hidden shadow-sm mb-3 border border-outline-variant/60">
+          <img src="logo.png" alt="SpendMate Logo" class="w-full h-full object-cover"/>
+        </div>
+        <h2 class="text-2xl font-extrabold font-display text-on-surface tracking-tight">SpendMate</h2>
+        <p class="text-sm font-semibold text-primary mt-0.5">Track. Plan. Save.</p>
+        <p class="text-xs text-on-surface-variant mt-2 leading-relaxed max-w-[280px]">
+          Your focused personal expense companion for daily financial clarity, smart budget pacing, and debt-free living.
+        </p>
+        <div class="mt-4 flex items-center gap-2 text-[11px] font-medium text-outline bg-slate-50 px-3 py-1.5 rounded-full border border-slate-200">
+          <span class="material-symbols-outlined text-sm text-secondary">verified_user</span>
+          <span>100% Private · Offline-First · Zero Ads</span>
+        </div>
+      </section>
+
+      <!-- App Instructions & User Guide -->
+      <section class="flex flex-col gap-3">
+        <div class="flex items-center justify-between px-1">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-outline">How to Use SpendMate</h3>
+          <span class="text-xs text-primary font-semibold">5 Step Guide</span>
+        </div>
+
+        <!-- Step 1 -->
+        <article class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant shadow-xs flex items-start gap-3">
+          <div class="w-9 h-9 rounded-xl bg-teal-50 text-primary flex items-center justify-center shrink-0 mt-0.5 border border-teal-100">
+            <span class="material-symbols-outlined text-[20px]">add_circle</span>
+          </div>
+          <div>
+            <h4 class="text-sm font-bold text-on-surface">1. Fast 3-Second Expense Logging</h4>
+            <p class="text-xs text-on-surface-variant mt-1 leading-relaxed">
+              Tap the <strong class="text-on-surface">+ Add</strong> button on the home screen or navigation bar. Type the amount on the numeric keypad, pick a category (Dining, Transit, Groceries, Bills), and select your payment method (UPI, Cash, or Card).
+            </p>
+          </div>
+        </article>
+
+        <!-- Step 2 -->
+        <article class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant shadow-xs flex items-start gap-3">
+          <div class="w-9 h-9 rounded-xl bg-emerald-50 text-secondary flex items-center justify-center shrink-0 mt-0.5 border border-emerald-100">
+            <span class="material-symbols-outlined text-[20px]">speed</span>
+          </div>
+          <div>
+            <h4 class="text-sm font-bold text-on-surface">2. Follow Your Daily Spending Limit</h4>
+            <p class="text-xs text-on-surface-variant mt-1 leading-relaxed">
+              Based on your monthly budget (e.g. ₹6,000) and remaining days, SpendMate automatically computes a safe daily pace (e.g. <strong>₹78/day</strong>). Staying under this pace guarantees you never run out of money before month-end.
+            </p>
+          </div>
+        </article>
+
+        <!-- Step 3 -->
+        <article class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant shadow-xs flex items-start gap-3">
+          <div class="w-9 h-9 rounded-xl bg-amber-50 text-warning flex items-center justify-center shrink-0 mt-0.5 border border-amber-100">
+            <span class="material-symbols-outlined text-[20px]">event_repeat</span>
+          </div>
+          <div>
+            <h4 class="text-sm font-bold text-on-surface">3. Monitor Recurring Subscriptions & Rent</h4>
+            <p class="text-xs text-on-surface-variant mt-1 leading-relaxed">
+              Visit <a href="recurring.html" class="text-primary font-semibold underline">Recurring Expenses</a> to manage fixed commitments (Rent, Mobile 5G, Wi-Fi, Spotify). SpendMate alerts you 24 hours before any due date.
+            </p>
+          </div>
+        </article>
+
+        <!-- Step 4 -->
+        <article class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant shadow-xs flex items-start gap-3">
+          <div class="w-9 h-9 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center shrink-0 mt-0.5 border border-purple-100">
+            <span class="material-symbols-outlined text-[20px]">savings</span>
+          </div>
+          <div>
+            <h4 class="text-sm font-bold text-on-surface">4. Build Dedicated Savings Goals</h4>
+            <p class="text-xs text-on-surface-variant mt-1 leading-relaxed">
+              Open <a href="goals.html" class="text-primary font-semibold underline">Savings Goals</a> to set target pots for headphones, vacations, or an emergency reserve. Deposit spare change anytime with 1-tap boosters.
+            </p>
+          </div>
+        </article>
+
+        <!-- Step 5 -->
+        <article class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant shadow-xs flex items-start gap-3">
+          <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 mt-0.5 border border-blue-100">
+            <span class="material-symbols-outlined text-[20px]">call_split</span>
+          </div>
+          <div>
+            <h4 class="text-sm font-bold text-on-surface">5. Instant Bill Split with Friends</h4>
+            <p class="text-xs text-on-surface-variant mt-1 leading-relaxed">
+              Tap any transaction in your ledger to view <a href="expense-details.html" class="text-primary font-semibold underline">Expense Details</a>. Tap "Split with Friends" to calculate each person's exact share.
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <!-- 5 Golden Rules of Personal Finance -->
+      <section class="bg-slate-900 text-white rounded-2xl p-4 border border-slate-800 shadow-md">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="material-symbols-outlined text-secondary text-lg">workspace_premium</span>
+          <h3 class="text-sm font-bold font-display">5 Golden Rules for Personal Budgeting</h3>
+        </div>
+        <ul class="flex flex-col gap-2.5 text-xs text-slate-300">
+          <li class="flex items-start gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-secondary mt-1.5 shrink-0"></span>
+            <span><strong>Log cash immediately:</strong> Auto-rickshaws, coffee, and petty cash are where unmonitored money leaks occur.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-secondary mt-1.5 shrink-0"></span>
+            <span><strong>Check your daily limit every morning:</strong> Know your spending ceiling before leaving home.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-secondary mt-1.5 shrink-0"></span>
+            <span><strong>Aim for a 15% Emergency Buffer:</strong> Keep an untouched buffer for unexpected medical or travel costs.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-secondary mt-1.5 shrink-0"></span>
+            <span><strong>Review weekly analytics every Sunday:</strong> Identify categories exceeding your target threshold.</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Privacy & Data Safety -->
+      <section class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant shadow-xs flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-emerald-50 text-secondary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-2xl">shield</span>
+        </div>
+        <div>
+          <h4 class="text-sm font-bold text-on-surface">Data Privacy & Security</h4>
+          <p class="text-xs text-on-surface-variant mt-0.5">
+            SpendMate does not connect to your bank accounts or store PINs. All records are encrypted locally on your device with complete CSV export freedom.
+          </p>
+        </div>
+      </section>
+
+      <!-- Support & Links -->
+      <section class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-xs divide-y divide-outline-variant/60 overflow-hidden text-xs">
+        <a href="https://play.google.com" target="_blank" class="p-3.5 flex items-center justify-between hover:bg-slate-50 transition-colors">
+          <div class="flex items-center gap-2.5 text-on-surface font-medium">
+            <span class="material-symbols-outlined text-amber-500 text-lg">star</span>
+            <span>Rate SpendMate on Google Play</span>
+          </div>
+          <span class="material-symbols-outlined text-outline text-base">open_in_new</span>
+        </a>
+        <a href="mailto:support@spendmate.app" class="p-3.5 flex items-center justify-between hover:bg-slate-50 transition-colors">
+          <div class="flex items-center gap-2.5 text-on-surface font-medium">
+            <span class="material-symbols-outlined text-primary text-lg">mail</span>
+            <span>Contact Support: support@spendmate.app</span>
+          </div>
+          <span class="material-symbols-outlined text-outline text-base">arrow_forward</span>
+        </a>
+      </section>
+
+    </div>
+
+    <!-- Pinned Bottom Navigation -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-50 flex justify-around items-center px-3 h-16 bg-surface-container-lowest border-t border-outline-variant shadow-lg">
+      <a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:text-primary transition-colors" href="index.html">
+        <span class="material-symbols-outlined text-xl">home</span>
+        <span class="text-[11px] font-medium mt-0.5">Home</span>
+      </a>
+      <a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:text-primary transition-colors" href="expenses.html">
+        <span class="material-symbols-outlined text-xl">receipt_long</span>
+        <span class="text-[11px] font-medium mt-0.5">Expenses</span>
+      </a>
+      <a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:text-primary transition-colors" href="analytics.html">
+        <span class="material-symbols-outlined text-xl">bar_chart</span>
+        <span class="text-[11px] font-medium mt-0.5">Analytics</span>
+      </a>
+      <a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:text-primary transition-colors" href="budget.html">
+        <span class="material-symbols-outlined text-xl">account_balance_wallet</span>
+        <span class="text-[11px] font-medium mt-0.5">Budget</span>
+      </a>
+      <a class="flex flex-col items-center justify-center text-primary px-3 py-1 font-semibold" href="profile.html">
+        <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">person</span>
+        <span class="text-[11px] font-semibold mt-0.5">Profile</span>
+      </a>
+    </nav>
+  </main>
+</body>
+</html>

@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Analytics - CampusCash</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS with Forms & Container Queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-fixed-dim": "#ffb77d",
+            "surface-container-high": "#dce9ff",
+            "on-surface": "#0b1c30",
+            "tertiary": "#8d4b00",
+            "primary-container": "#008378",
+            "on-secondary-fixed": "#002113",
+            "on-secondary-container": "#00714d",
+            "on-tertiary-container": "#fffbff",
+            "error-container": "#ffdad6",
+            "primary-fixed-dim": "#6bd8cb",
+            "inverse-on-surface": "#eaf1ff",
+            "secondary-fixed-dim": "#4edea3",
+            "surface-variant": "#d3e4fe",
+            "surface": "#f8f9ff",
+            "primary": "#00685f",
+            "surface-container-low": "#eff4ff",
+            "on-tertiary": "#ffffff",
+            "inverse-primary": "#6bd8cb",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-fixed": "#00201d",
+            "outline": "#6d7a77",
+            "secondary": "#006c49",
+            "on-tertiary-fixed-variant": "#6e3900",
+            "surface-container-highest": "#d3e4fe",
+            "tertiary-container": "#b15f00",
+            "on-secondary": "#ffffff",
+            "secondary-fixed": "#6ffbbe",
+            "on-secondary-fixed-variant": "#005236",
+            "inverse-surface": "#213145",
+            "on-primary-fixed-variant": "#005049",
+            "surface-container": "#e5eeff",
+            "surface-bright": "#f8f9ff",
+            "secondary-container": "#6cf8bb",
+            "on-background": "#0b1c30",
+            "on-primary-container": "#f4fffc",
+            "surface-dim": "#cbdbf5",
+            "primary-fixed": "#89f5e7",
+            "on-tertiary-fixed": "#2f1500",
+            "on-primary": "#ffffff",
+            "on-error-container": "#93000a",
+            "background": "#f8f9ff",
+            "on-error": "#ffffff",
+            "on-surface-variant": "#3d4947",
+            "surface-tint": "#006a61",
+            "error": "#ba1a1a",
+            "outline-variant": "#bcc9c6",
+            "tertiary-fixed": "#ffdcc3"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1rem",
+            "gutter": "0.75rem",
+            "space-xs": "0.25rem",
+            "space-md": "0.75rem",
+            "space-xl": "1.5rem",
+            "margin": "1rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "display": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "currency-display": ["Plus Jakarta Sans"],
+            "currency-item": ["Inter"],
+            "title-lg": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "title-md": ["Inter"],
+            "label-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"]
+          },
+          "fontSize": {
+            "display": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "currency-display": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "currency-item": ["15px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "title-lg": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "title-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    /* Android Material Scrollbar & Precision Touch */
+    body {
+      -webkit-font-smoothing: antialiased;
+      background-color: #F8FAFC;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .material-symbols-fill {
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-[#F8FAFC] text-on-surface flex justify-center min-h-screen antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Mobile Viewport Frame (390px fixed container for strict fidelity) -->
+<div class="w-full max-w-[390px] min-h-screen bg-[#F8FAFC] flex flex-col relative pb-28 border-x border-[#E2E8F0]">
+<!-- Top App Bar (Unified Header matching Shared Components System) -->
+<header class="sticky top-0 z-40 bg-surface-container-lowest/95 backdrop-blur-md px-margin py-3 border-b border-[#E2E8F0] flex justify-between items-center transition-all">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-full bg-surface-container-low border border-outline-variant/30 flex items-center justify-center text-primary font-headline-sm text-headline-sm overflow-hidden">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="school">school</span>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<h1 class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">Analytics</h1>
+<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-label-sm font-semibold bg-surface-container text-on-surface-variant">INR (₹)</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span>October 2024</span>
+<span class="material-symbols-outlined text-xs text-outline" data-icon="expand_more">expand_more</span>
+</p>
+</div>
+</div>
+<button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-outline-variant/50 hover:bg-surface-container-low active:scale-95 transition-all text-primary font-label-md text-label-md font-semibold" type="button">
+<span class="material-symbols-outlined text-sm text-primary" data-icon="file_download">file_download</span>
+<span>Export</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 px-margin pt-4 space-y-space-xl">
+<!-- Segmented Filter Pills -->
+<section aria-label="Timeframe Filters">
+<div class="flex items-center bg-[#F1F5F9] p-1 rounded-full border border-[#E2E8F0]/70 text-center">
+<button class="flex-1 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors">
+            This Week
+          </button>
+<button class="flex-1 py-1.5 rounded-full font-label-md text-label-md bg-[#0D9488] text-white font-semibold shadow-sm transition-all">
+            This Month
+          </button>
+<button class="flex-1 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors">
+            Semester
+          </button>
+</div>
+</section>
+<!-- Core Metric Cards (2x2 Grid) -->
+<section aria-label="Core Metrics">
+<div class="grid grid-cols-2 gap-space-md">
+<!-- Total Spending -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md border border-[#E2E8F0] shadow-[0px_1px_3px_rgba(15,23,42,0.04)] flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Total Spend</span>
+<span class="material-symbols-outlined text-sm text-[#0D9488]" data-icon="payments">payments</span>
+</div>
+<div class="font-currency-display text-2xl font-bold tracking-tight text-on-surface">₹3,660</div>
+</div>
+<div class="mt-2 pt-2 border-t border-[#F1F5F9] font-body-sm text-body-sm text-on-surface-variant flex items-center justify-between">
+<span>Oct 2024</span>
+<span class="text-[11px] font-medium text-outline">42 txns</span>
+</div>
+</div>
+<!-- Daily Average -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md border border-[#E2E8F0] shadow-[0px_1px_3px_rgba(15,23,42,0.04)] flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Daily Average</span>
+<span class="material-symbols-outlined text-sm text-[#006c49]" data-icon="calendar_today">calendar_today</span>
+</div>
+<div class="font-currency-display text-2xl font-bold tracking-tight text-on-surface">₹122<span class="text-xs font-normal text-on-surface-variant">/day</span></div>
+</div>
+<div class="mt-2 pt-2 border-t border-[#F1F5F9] flex items-center">
+<span class="inline-flex items-center gap-0.5 text-[11px] font-semibold text-[#006c49] bg-secondary-fixed/40 px-1.5 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[12px]" data-icon="trending_down">trending_down</span>
+                -4% target
+              </span>
+</div>
+</div>
+<!-- Top Category -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md border border-[#E2E8F0] shadow-[0px_1px_3px_rgba(15,23,42,0.04)] flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Top Category</span>
+<span class="material-symbols-outlined text-sm text-[#0D9488]" data-icon="restaurant">restaurant</span>
+</div>
+<div class="font-title-md text-title-md font-bold text-on-surface truncate">Food &amp; Dining</div>
+<div class="font-currency-item text-currency-item text-[#0D9488] font-bold mt-0.5">₹1,450</div>
+</div>
+<div class="mt-2 pt-2 border-t border-[#F1F5F9] font-body-sm text-body-sm text-on-surface-variant">
+<span class="font-semibold text-on-surface">40%</span> of monthly total
+            </div>
+</div>
+<!-- Transactions -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md border border-[#E2E8F0] shadow-[0px_1px_3px_rgba(15,23,42,0.04)] flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Transactions</span>
+<span class="material-symbols-outlined text-sm text-outline" data-icon="receipt_long">receipt_long</span>
+</div>
+<div class="font-currency-display text-2xl font-bold tracking-tight text-on-surface">42 <span class="text-xs font-normal text-on-surface-variant">total</span></div>
+</div>
+<div class="mt-2 pt-2 border-t border-[#F1F5F9] font-body-sm text-body-sm text-on-surface-variant">
+<span>Avg </span><span class="font-semibold text-on-surface">₹87</span><span> / txn</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Monthly Comparison Banner Card -->
+<section aria-label="Monthly Comparison">
+<div class="bg-surface-container-lowest rounded-xl p-space-lg border border-[#E2E8F0] shadow-[0px_1px_3px_rgba(15,23,42,0.04)]">
+<div class="flex items-center justify-between mb-2">
+<span class="font-title-md text-title-md font-semibold text-on-surface">Compared to Last Month</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-[#E8F8F5] text-[#006c49] border border-[#A7F3D0]/60">
+<span class="material-symbols-outlined text-[13px] text-[#006c49]" data-icon="check_circle">check_circle</span>
+              ₹460 Saved
+            </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-3">
+            Your spending is <span class="font-semibold text-[#006c49]">11.2% lower</span> than September's ₹4,120 bill cycle.
+          </p>
+<!-- Dual Visual Bar comparison -->
+<div class="space-y-2">
+<div>
+<div class="flex justify-between font-label-sm text-label-sm mb-1">
+<span class="text-on-surface font-medium flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-[#0D9488]"></span> October (Current)
+                </span>
+<span class="font-currency-item text-on-surface font-semibold">₹3,660</span>
+</div>
+<div class="w-full bg-[#F1F5F9] h-2.5 rounded-full overflow-hidden">
+<div class="bg-[#0D9488] h-full rounded-full transition-all duration-500" style="width: 88.8%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-label-sm text-label-sm mb-1">
+<span class="text-on-surface-variant font-medium flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-[#94A3B8]"></span> September
+                </span>
+<span class="font-currency-item text-on-surface-variant font-medium">₹4,120</span>
+</div>
+<div class="w-full bg-[#F1F5F9] h-2.5 rounded-full overflow-hidden">
+<div class="bg-[#94A3B8] h-full rounded-full transition-all duration-500" style="width: 100%"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Weekly Spending Trend (Bar Chart Visual) -->
+<section aria-label="Weekly Trend">
+<div class="bg-surface-container-lowest rounded-xl p-space-lg border border-[#E2E8F0] shadow-[0px_1px_3px_rgba(15,23,42,0.04)]">
+<div class="flex items-center justify-between mb-4">
+<div>
+<h2 class="font-title-md text-title-md font-bold text-on-surface">Weekly Spending Trend</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Expense velocity by campus week</p>
+</div>
+<div class="text-right">
+<span class="text-[11px] font-label-sm text-outline block">Peak Velocity</span>
+<span class="font-label-md text-label-md font-semibold text-[#B45309]">Week 3</span>
+</div>
+</div>
+<!-- Bar Chart Visual Frame -->
+<div class="h-44 w-full flex items-end justify-between gap-3 pt-6 pb-2 px-2 border-b border-[#E2E8F0]">
+<!-- W1 -->
+<div class="flex-1 flex flex-col items-center h-full justify-end group">
+<span class="text-[11px] font-currency-item text-on-surface-variant font-medium mb-1.5">₹820</span>
+<div class="w-full max-w-[42px] bg-[#CCFBF1] border border-[#0D9488]/40 rounded-t-md hover:bg-[#0D9488]/70 transition-all" style="height: 60%"></div>
+<span class="mt-2 font-label-sm text-label-sm text-on-surface-variant font-medium">W1</span>
+</div>
+<!-- W2 -->
+<div class="flex-1 flex flex-col items-center h-full justify-end group">
+<span class="text-[11px] font-currency-item text-on-surface-variant font-medium mb-1.5">₹980</span>
+<div class="w-full max-w-[42px] bg-[#CCFBF1] border border-[#0D9488]/40 rounded-t-md hover:bg-[#0D9488]/70 transition-all" style="height: 72%"></div>
+<span class="mt-2 font-label-sm text-label-sm text-on-surface-variant font-medium">W2</span>
+</div>
+<!-- W3 (Peak Highlight) -->
+<div class="flex-1 flex flex-col items-center h-full justify-end relative">
+<span class="absolute -top-1 bg-[#FEF3C7] text-[#92400E] border border-[#FDE68A] text-[9px] font-bold px-1 rounded-sm uppercase tracking-wide">Mid-sem</span>
+<span class="text-[11px] font-currency-item text-[#0D9488] font-bold mb-1.5">₹1,120</span>
+<div class="w-full max-w-[42px] bg-[#0D9488] rounded-t-md shadow-sm transition-all" style="height: 88%"></div>
+<span class="mt-2 font-label-sm text-label-sm text-on-surface font-bold">W3</span>
+</div>
+<!-- W4 -->
+<div class="flex-1 flex flex-col items-center h-full justify-end group">
+<span class="text-[11px] font-currency-item text-on-surface-variant font-medium mb-1.5">₹740</span>
+<div class="w-full max-w-[42px] bg-[#CCFBF1] border border-[#0D9488]/40 rounded-t-md hover:bg-[#0D9488]/70 transition-all" style="height: 52%"></div>
+<span class="mt-2 font-label-sm text-label-sm text-on-surface-variant font-medium">W4</span>
+</div>
+</div>
+<div class="flex justify-between items-center pt-3 text-on-surface-variant font-body-sm text-body-sm">
+<span class="flex items-center gap-1.5 text-xs">
+<span class="w-2.5 h-2.5 rounded-sm bg-[#0D9488]"></span> Regular Spend
+            </span>
+<span class="text-xs text-outline">Target: &lt; ₹1,000 / week</span>
+</div>
+</div>
+</section>
+<!-- Category Breakdown Section -->
+<section aria-label="Category Breakdown">
+<div class="bg-surface-container-lowest rounded-xl p-space-lg border border-[#E2E8F0] shadow-[0px_1px_3px_rgba(15,23,42,0.04)]">
+<div class="flex items-center justify-between mb-4">
+<div>
+<h2 class="font-title-md text-title-md font-bold text-on-surface">Category Breakdown</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">6 tracked campus expenditure areas</p>
+</div>
+<span class="text-xs font-semibold text-[#0D9488] bg-[#CCFBF1] px-2 py-0.5 rounded-full">
+              6 Categories
+            </span>
+</div>
+<!-- Donut Graphic Representation (SVG with responsive centered metric) -->
+<div class="flex items-center justify-center my-2 relative">
+<svg aria-label="Expenses category allocation donut chart" class="w-44 h-44 -rotate-90 transform" role="img" viewbox="0 0 100 100">
+<!-- Background Ring -->
+<circle cx="50" cy="50" fill="transparent" r="38" stroke="#F1F5F9" stroke-width="14"></circle>
+<!-- Food & Canteen: 40% (dasharray 95.5, offset 0) -->
+<circle cx="50" cy="50" fill="transparent" r="38" stroke="#0D9488" stroke-dasharray="95.5 143.2" stroke-dashoffset="0" stroke-width="14"></circle>
+<!-- Transport: 18% (dasharray 43, offset -95.5) -->
+<circle cx="50" cy="50" fill="transparent" r="38" stroke="#0284C7" stroke-dasharray="43 195.7" stroke-dashoffset="-95.5" stroke-width="14"></circle>
+<!-- College & Books: 15% (dasharray 35.8, offset -138.5) -->
+<circle cx="50" cy="50" fill="transparent" r="38" stroke="#6366F1" stroke-dasharray="35.8 202.9" stroke-dashoffset="-138.5" stroke-width="14"></circle>
+<!-- Shopping: 11% (dasharray 26.2, offset -174.3) -->
+<circle cx="50" cy="50" fill="transparent" r="38" stroke="#F59E0B" stroke-dasharray="26.2 212.5" stroke-dashoffset="-174.3" stroke-width="14"></circle>
+<!-- Entertainment: 10% (dasharray 23.8, offset -200.5) -->
+<circle cx="50" cy="50" fill="transparent" r="38" stroke="#64748B" stroke-dasharray="23.8 214.9" stroke-dashoffset="-200.5" stroke-width="14"></circle>
+<!-- Other: 6% (dasharray 14.3, offset -224.3) -->
+<circle cx="50" cy="50" fill="transparent" r="38" stroke="#94A3B8" stroke-dasharray="14.3 224.4" stroke-dashoffset="-224.3" stroke-width="14"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+<span class="font-body-sm text-[11px] text-outline font-medium">TOTAL OCT</span>
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">₹3,660</span>
+<span class="font-label-sm text-[10px] text-[#006c49] font-semibold">In Budget</span>
+</div>
+</div>
+<!-- Detailed Legend List Items -->
+<div class="mt-4 space-y-2.5">
+<!-- Item 1: Food & Canteen -->
+<div class="flex items-center justify-between py-1.5 px-2 rounded-lg hover:bg-[#F8FAFC] transition-colors">
+<div class="flex items-center gap-space-sm">
+<span class="w-8 h-8 rounded-full bg-[#0D9488]/10 text-[#0D9488] flex items-center justify-center">
+<span class="material-symbols-outlined text-base" data-icon="lunch_dining">lunch_dining</span>
+</span>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface leading-tight font-semibold">Food &amp; Canteen</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant">40% share · Mess &amp; Cafes</span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-currency-item text-currency-item text-on-surface font-semibold block">₹1,450</span>
+<span class="font-label-sm text-[10px] text-outline">18 transactions</span>
+</div>
+</div>
+<!-- Item 2: Transport -->
+<div class="flex items-center justify-between py-1.5 px-2 rounded-lg hover:bg-[#F8FAFC] transition-colors">
+<div class="flex items-center gap-space-sm">
+<span class="w-8 h-8 rounded-full bg-sky-100 text-sky-600 flex items-center justify-center">
+<span class="material-symbols-outlined text-base" data-icon="directions_bus">directions_bus</span>
+</span>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface leading-tight font-semibold">Transport</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant">18% share · Metro &amp; Auto</span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-currency-item text-currency-item text-on-surface font-semibold block">₹680</span>
+<span class="font-label-sm text-[10px] text-outline">8 transactions</span>
+</div>
+</div>
+<!-- Item 3: College & Books -->
+<div class="flex items-center justify-between py-1.5 px-2 rounded-lg hover:bg-[#F8FAFC] transition-colors">
+<div class="flex items-center gap-space-sm">
+<span class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center">
+<span class="material-symbols-outlined text-base" data-icon="menu_book">menu_book</span>
+</span>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface leading-tight font-semibold">College &amp; Books</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant">15% share · Prints &amp; Notes</span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-currency-item text-currency-item text-on-surface font-semibold block">₹540</span>
+<span class="font-label-sm text-[10px] text-outline">6 transactions</span>
+</div>
+</div>
+<!-- Item 4: Shopping -->
+<div class="flex items-center justify-between py-1.5 px-2 rounded-lg hover:bg-[#F8FAFC] transition-colors">
+<div class="flex items-center gap-space-sm">
+<span class="w-8 h-8 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center">
+<span class="material-symbols-outlined text-base" data-icon="shopping_bag">shopping_bag</span>
+</span>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface leading-tight font-semibold">Shopping</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant">11% share · Campus Needs</span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-currency-item text-currency-item text-on-surface font-semibold block">₹420</span>
+<span class="font-label-sm text-[10px] text-outline">4 transactions</span>
+</div>
+</div>
+<!-- Item 5: Entertainment -->
+<div class="flex items-center justify-between py-1.5 px-2 rounded-lg hover:bg-[#F8FAFC] transition-colors">
+<div class="flex items-center gap-space-sm">
+<span class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center">
+<span class="material-symbols-outlined text-base" data-icon="movie">movie</span>
+</span>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface leading-tight font-semibold">Entertainment</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant">10% share · Outings</span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-currency-item text-currency-item text-on-surface font-semibold block">₹350</span>
+<span class="font-label-sm text-[10px] text-outline">3 transactions</span>
+</div>
+</div>
+<!-- Item 6: Other -->
+<div class="flex items-center justify-between py-1.5 px-2 rounded-lg hover:bg-[#F8FAFC] transition-colors">
+<div class="flex items-center gap-space-sm">
+<span class="w-8 h-8 rounded-full bg-gray-100 text-gray-500 flex items-center justify-center">
+<span class="material-symbols-outlined text-base" data-icon="more_horiz">more_horiz</span>
+</span>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface leading-tight font-semibold">Other</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant">6% share · Misc charges</span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-currency-item text-currency-item text-on-surface font-semibold block">₹220</span>
+<span class="font-label-sm text-[10px] text-outline">3 transactions</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Actionable Student Financial Insights -->
+<section aria-label="Student Insights">
+<div class="space-y-3">
+<div class="flex items-center justify-between px-1">
+<h2 class="font-title-lg text-title-lg font-bold text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-amber-500 material-symbols-fill" data-icon="lightbulb">lightbulb</span>
+              Campus Insights
+            </h2>
+<span class="text-[11px] font-label-sm text-[#0D9488] font-semibold">AI Generated</span>
+</div>
+<!-- Insight Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md border border-[#E2E8F0] shadow-[0px_1px_3px_rgba(15,23,42,0.04)] flex gap-3">
+<div class="w-8 h-8 rounded-full bg-teal-50 text-[#0D9488] flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-lg" data-icon="restaurant_menu">restaurant_menu</span>
+</div>
+<div>
+<p class="font-title-md text-title-md text-on-surface font-semibold">High Dining Ratio</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                You spent <span class="font-semibold text-on-surface">40% of allowance</span> on Food &amp; Dining. Packing 2 hostel meals a week could save <span class="font-semibold text-[#006c49]">~₹350/mo</span>.
+              </p>
+</div>
+</div>
+<!-- Insight Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md border border-[#E2E8F0] shadow-[0px_1px_3px_rgba(15,23,42,0.04)] flex gap-3">
+<div class="w-8 h-8 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-lg" data-icon="event_busy">event_busy</span>
+</div>
+<div>
+<p class="font-title-md text-title-md text-on-surface font-semibold">Weekend Spike Pattern</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                Weekend spending accounts for <span class="font-semibold text-on-surface">44% of expenses</span>. Most transaction clusters occur Friday evenings after 6 PM.
+              </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Quick Action / Download Report Banner -->
+<section aria-label="Monthly Report Download" class="pt-1">
+<div class="bg-[#F1F5F9] border border-[#CBD5E1] rounded-xl p-space-md flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-surface-container-lowest border border-[#CBD5E1] flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-lg" data-icon="picture_as_pdf">picture_as_pdf</span>
+</div>
+<div>
+<div class="font-label-md text-label-md font-semibold text-on-surface">Parent / Warden Report</div>
+<div class="font-body-sm text-[11px] text-outline">Verified PDF statement with GST tags</div>
+</div>
+</div>
+<button class="bg-[#0D9488] hover:bg-primary text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors active:scale-95 shadow-sm">
+            Generate
+          </button>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar (Docked full-width bottom matching Shared Components JSON) -->
+<!-- Destination count: 5 | Active item: Analytics (bar_chart) -->
+<nav aria-label="Bottom Navigation" class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-gutter h-16 pb-safe bg-surface-container-lowest border-t border-outline-variant/30 shadow-[0px_-2px_10px_rgba(0,0,0,0.03)]">
+<div class="w-full max-w-[390px] mx-auto flex justify-around items-center">
+<!-- 1. Home -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:text-primary transition-colors duration-150 active:scale-95" href="index.html">
+<span class="material-symbols-outlined text-[22px]" data-icon="home">home</span>
+<span class="text-label-sm font-label-sm mt-0.5">Home</span>
+</a>
+<!-- 2. Expenses -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:text-primary transition-colors duration-150 active:scale-95" href="expenses.html">
+<span class="material-symbols-outlined text-[22px]" data-icon="receipt_long">receipt_long</span>
+<span class="text-label-sm font-label-sm mt-0.5">Expenses</span>
+</a>
+<!-- 3. Analytics (ACTIVE STATE AS DEFINED IN SHARED JSON) -->
+<a aria-current="page" class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-3 py-1 font-semibold transition-transform duration-150 active:scale-95 shadow-sm" href="analytics.html">
+<span class="material-symbols-outlined text-[22px] material-symbols-fill" data-icon="bar_chart">bar_chart</span>
+<span class="text-label-sm font-label-sm mt-0.5">Analytics</span>
+</a>
+<!-- 4. Budget -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:text-primary transition-colors duration-150 active:scale-95" href="budget.html">
+<span class="material-symbols-outlined text-[22px]" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="text-label-sm font-label-sm mt-0.5">Budget</span>
+</a>
+<!-- 5. Profile -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:text-primary transition-colors duration-150 active:scale-95" href="profile.html">
+<span class="material-symbols-outlined text-[22px]" data-icon="person">person</span>
+<span class="text-label-sm font-label-sm mt-0.5">Profile</span>
+</a>
+</div>
+</nav>
+</div>
+</body></html>

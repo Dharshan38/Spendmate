@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+
+<html class="h-full bg-surface" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>Add Expense - SpendMate</title>
+<link rel="stylesheet" href="theme.css?v=5"/>
+<script src="theme.js"></script>
+<script src="store.js"></script>
+<!-- Google Fonts & Material Symbols -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-fixed-dim": "#ffb77d",
+            "on-tertiary-fixed": "#2f1500",
+            "on-tertiary-fixed-variant": "#6e3900",
+            "tertiary-container": "#b15f00",
+            "surface-container-high": "#dce9ff",
+            "outline": "#6d7a77",
+            "on-surface": "#0b1c30",
+            "on-primary-fixed": "#00201d",
+            "error-container": "#ffdad6",
+            "surface-container-highest": "#d3e4fe",
+            "surface-container": "#e5eeff",
+            "surface": "#f8f9ff",
+            "on-secondary-fixed": "#002113",
+            "tertiary": "#8d4b00",
+            "secondary": "#006c49",
+            "inverse-primary": "#6bd8cb",
+            "error": "#ba1a1a",
+            "secondary-fixed-dim": "#4edea3",
+            "tertiary-fixed": "#ffdcc3",
+            "on-background": "#0b1c30",
+            "surface-container-low": "#eff4ff",
+            "on-tertiary": "#ffffff",
+            "on-error-container": "#93000a",
+            "on-surface-variant": "#3d4947",
+            "on-secondary-container": "#00714d",
+            "on-primary-fixed-variant": "#005049",
+            "inverse-on-surface": "#eaf1ff",
+            "surface-dim": "#cbdbf5",
+            "on-primary-container": "#f4fffc",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-fixed-variant": "#005236",
+            "secondary-container": "#6cf8bb",
+            "surface-tint": "#006a61",
+            "primary": "#00685f",
+            "on-primary": "#ffffff",
+            "on-tertiary-container": "#fffbff",
+            "primary-fixed": "#89f5e7",
+            "primary-fixed-dim": "#6bd8cb",
+            "surface-variant": "#d3e4fe",
+            "on-secondary": "#ffffff",
+            "background": "#f8f9ff",
+            "surface-bright": "#f8f9ff",
+            "primary-container": "#008378",
+            "outline-variant": "#bcc9c6",
+            "on-error": "#ffffff",
+            "inverse-surface": "#213145",
+            "secondary-fixed": "#6ffbbe"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin": "1rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1rem",
+            "gutter": "0.75rem",
+            "space-sm": "0.5rem",
+            "space-xl": "1.5rem",
+            "space-md": "0.75rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "currency-display": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "display": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "currency-item": ["Inter"],
+            "title-md": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "title-lg": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"]
+          },
+          "fontSize": {
+            "headline-md": ["22px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "label-sm": ["11px", {"lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500"}],
+            "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+            "currency-display": ["32px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "headline-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+            "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+            "display": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+            "currency-item": ["15px", {"lineHeight": "20px", "fontWeight": "600"}],
+            "title-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+            "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700"}],
+            "title-lg": ["16px", {"lineHeight": "22px", "fontWeight": "600"}],
+            "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .material-symbols-fill {
+      font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 24;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+    .cursor-caret {
+      animation: blink 1s infinite cubic-bezier(0.4, 0, 0.6, 1);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-[#F8FAFC] dark:bg-[#080E18] text-[#0F172A] dark:text-[#F8FAFC] antialiased select-none font-body-md flex justify-center min-h-screen selection:bg-teal-500/20">
+<!-- Mobile Container (390px frame matching all SpendMate screens) -->
+<div class="w-full max-w-[390px] bg-[#F8FAFC] dark:bg-[#0B1320] flex flex-col min-h-screen shadow-2xl relative border-x border-slate-200/80 dark:border-slate-800/80">
+<!-- 1. Top App Bar -->
+<header class="sticky top-0 z-40 bg-white/90 dark:bg-[#0B1320]/90 backdrop-blur-md px-4 py-3 flex items-center justify-between border-b border-slate-200/80 dark:border-slate-800/80 transition-colors">
+<div class="flex items-center gap-2.5">
+  <a href="index.html" class="w-9 h-9 rounded-xl overflow-hidden shadow-xs border border-teal-500/30 shrink-0 flex items-center justify-center hover:scale-105 transition-transform" title="SpendMate Home">
+    <img src="logo.png" alt="SpendMate Logo" class="w-full h-full object-cover"/>
+  </a>
+  <div>
+    <h1 class="font-display font-extrabold text-base tracking-tight text-slate-900 dark:text-white leading-tight">Add Expense</h1>
+    <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Quick Entry &middot; <span class="text-primary font-bold">Personal Ledger</span></p>
+  </div>
+</div>
+<div class="flex items-center gap-1.5">
+  <button class="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-primary transition-colors px-2 py-1 active:scale-95" id="reset-btn" type="button">
+    Reset
+  </button>
+  <a aria-label="Close modal" class="w-8 h-8 rounded-full flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors active:scale-95" href="expenses.html" title="Cancel">
+    <span class="material-symbols-outlined text-[20px]">close</span>
+  </a>
+</div>
+</header>
+<!-- Scrollable Content Canvas -->
+<main class="flex-1 overflow-y-auto px-margin pt-3 pb-6 space-y-4 no-scrollbar">
+<!-- 2. Hero Amount Input Display Card -->
+<section class="bg-surface-container-lowest border border-outline-variant/40 rounded-xl p-space-lg text-center shadow-sm">
+<span class="text-label-sm font-label-sm text-on-surface-variant block uppercase tracking-wider mb-1 font-semibold">Expense Amount</span>
+<!-- Big Number Display -->
+<div class="flex items-center justify-center space-x-1 py-1">
+<span class="font-currency-display text-currency-display text-on-surface-variant tabular-nums font-semibold">₹</span>
+<div class="font-display text-display text-on-surface tracking-tight tabular-nums font-bold min-w-[28px]" id="amount-display">150</div>
+<span class="w-[3px] h-8 bg-primary rounded-full cursor-caret ml-0.5"></span>
+</div>
+<!-- Fast Increment Chips -->
+<div class="flex items-center justify-center gap-1.5 mt-3 pt-3 border-t border-outline-variant/20">
+<button class="increment-chip px-3 py-1.5 rounded-full bg-surface-container text-primary font-currency-item text-currency-item border border-outline-variant/30 hover:border-primary active:scale-95 transition-all text-xs" data-add="50" type="button">
+            +₹50
+          </button>
+<button class="increment-chip px-3 py-1.5 rounded-full bg-surface-container text-primary font-currency-item text-currency-item border border-outline-variant/30 hover:border-primary active:scale-95 transition-all text-xs" data-add="100" type="button">
+            +₹100
+          </button>
+<button class="increment-chip px-3 py-1.5 rounded-full bg-surface-container text-primary font-currency-item text-currency-item border border-outline-variant/30 hover:border-primary active:scale-95 transition-all text-xs" data-add="500" type="button">
+            +₹500
+          </button>
+<button class="increment-chip px-3 py-1.5 rounded-full bg-surface-container text-primary font-currency-item text-currency-item border border-outline-variant/30 hover:border-primary active:scale-95 transition-all text-xs" data-add="1000" type="button">
+            +₹1k
+          </button>
+</div>
+</section>
+<!-- 3. Category Selector Grid (Student Life Essentials 4x2 Bento Grid) -->
+<section class="space-y-2">
+<div class="flex items-center justify-between">
+<label class="font-title-md text-title-md text-on-surface font-semibold">Category</label>
+<span class="text-label-sm font-label-sm text-primary font-semibold" id="active-cat-label">Food &amp; Canteen</span>
+</div>
+<div class="grid grid-cols-4 gap-2" id="category-grid">
+<!-- Food (Selected by default) -->
+<button class="cat-pill active flex flex-col items-center justify-center p-2 rounded-xl bg-surface-container-lowest border-2 border-primary text-primary transition-all active:scale-95 shadow-xs" data-cat="Food &amp; Canteen" type="button">
+<div class="w-11 h-11 rounded-full bg-primary-fixed-dim/40 flex items-center justify-center mb-1 text-primary">
+<span class="material-symbols-outlined material-symbols-fill text-[22px]">restaurant</span>
+</div>
+<span class="font-label-sm text-label-sm font-semibold truncate w-full text-center">Food</span>
+</button>
+<!-- Transport -->
+<button class="cat-pill flex flex-col items-center justify-center p-2 rounded-xl bg-surface-container-lowest border border-outline-variant/30 text-on-surface hover:border-outline transition-all active:scale-95" data-cat="Transit &amp; Metro" type="button">
+<div class="w-11 h-11 rounded-full bg-surface-container flex items-center justify-center mb-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[22px]">directions_subway</span>
+</div>
+<span class="font-label-sm text-label-sm font-medium truncate w-full text-center">Transit</span>
+</button>
+<!-- College -->
+<button class="cat-pill flex flex-col items-center justify-center p-2 rounded-xl bg-surface-container-lowest border border-outline-variant/30 text-on-surface hover:border-outline transition-all active:scale-95" data-cat="College &amp; Prints" type="button">
+<div class="w-11 h-11 rounded-full bg-surface-container flex items-center justify-center mb-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[22px]">menu_book</span>
+</div>
+<span class="font-label-sm text-label-sm font-medium truncate w-full text-center">College</span>
+</button>
+<!-- Shopping -->
+<button class="cat-pill flex flex-col items-center justify-center p-2 rounded-xl bg-surface-container-lowest border border-outline-variant/30 text-on-surface hover:border-outline transition-all active:scale-95" data-cat="Shopping" type="button">
+<div class="w-11 h-11 rounded-full bg-surface-container flex items-center justify-center mb-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[22px]">shopping_bag</span>
+</div>
+<span class="font-label-sm text-label-sm font-medium truncate w-full text-center">Shopping</span>
+</button>
+<!-- Entertainment -->
+<button class="cat-pill flex flex-col items-center justify-center p-2 rounded-xl bg-surface-container-lowest border border-outline-variant/30 text-on-surface hover:border-outline transition-all active:scale-95" data-cat="Entertainment" type="button">
+<div class="w-11 h-11 rounded-full bg-surface-container flex items-center justify-center mb-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[22px]">movie</span>
+</div>
+<span class="font-label-sm text-label-sm font-medium truncate w-full text-center">Movies</span>
+</button>
+<!-- Health -->
+<button class="cat-pill flex flex-col items-center justify-center p-2 rounded-xl bg-surface-container-lowest border border-outline-variant/30 text-on-surface hover:border-outline transition-all active:scale-95" data-cat="Medical &amp; Fitness" type="button">
+<div class="w-11 h-11 rounded-full bg-surface-container flex items-center justify-center mb-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[22px]">medical_services</span>
+</div>
+<span class="font-label-sm text-label-sm font-medium truncate w-full text-center">Health</span>
+</button>
+<!-- Bills & Recharge -->
+<button class="cat-pill flex flex-col items-center justify-center p-2 rounded-xl bg-surface-container-lowest border border-outline-variant/30 text-on-surface hover:border-outline transition-all active:scale-95" data-cat="Bills &amp; Recharge" type="button">
+<div class="w-11 h-11 rounded-full bg-surface-container flex items-center justify-center mb-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[22px]">bolt</span>
+</div>
+<span class="font-label-sm text-label-sm font-medium truncate w-full text-center">Recharge</span>
+</button>
+<!-- Other -->
+<button class="cat-pill flex flex-col items-center justify-center p-2 rounded-xl bg-surface-container-lowest border border-outline-variant/30 text-on-surface hover:border-outline transition-all active:scale-95" data-cat="Miscellaneous" type="button">
+<div class="w-11 h-11 rounded-full bg-surface-container flex items-center justify-center mb-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[22px]">more_horiz</span>
+</div>
+<span class="font-label-sm text-label-sm font-medium truncate w-full text-center">Other</span>
+</button>
+</div>
+</section>
+<!-- 4. Payment Method Segmented Control -->
+<section class="space-y-1.5">
+<label class="font-title-md text-title-md text-on-surface font-semibold block">Paid Via</label>
+<div class="grid grid-cols-4 gap-1.5 p-1 bg-surface-container rounded-xl border border-outline-variant/30" id="payment-selector">
+<button class="pay-btn active py-2 text-center rounded-lg font-label-md text-label-md font-semibold bg-surface-container-lowest text-primary shadow-xs transition-all active:scale-95" type="button">UPI</button>
+<button class="pay-btn py-2 text-center rounded-lg font-label-md text-label-md font-medium text-on-surface-variant hover:text-on-surface transition-all active:scale-95" type="button">Cash</button>
+<button class="pay-btn py-2 text-center rounded-lg font-label-md text-label-md font-medium text-on-surface-variant hover:text-on-surface transition-all active:scale-95" type="button">Card</button>
+<button class="pay-btn py-2 text-center rounded-lg font-label-md text-label-md font-medium text-on-surface-variant hover:text-on-surface transition-all active:scale-95" type="button">Split</button>
+</div>
+</section>
+<!-- 5. Metadata Row: Date, Time & Optional Note -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant/40 p-3 space-y-3">
+<div class="flex items-center gap-2">
+<!-- Date Pill -->
+<div class="flex-1 flex items-center gap-2 bg-surface-container-low px-3 py-2 rounded-lg border border-outline-variant/20">
+<span class="material-symbols-outlined text-[18px] text-primary">calendar_today</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate">Today, 24 Oct</span>
+</div>
+<!-- Time Pill -->
+<div class="flex-1 flex items-center gap-2 bg-surface-container-low px-3 py-2 rounded-lg border border-outline-variant/20">
+<span class="material-symbols-outlined text-[18px] text-primary">schedule</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">07:15 PM</span>
+</div>
+</div>
+<!-- Note Input Field -->
+<div class="flex items-center gap-2.5 px-3 py-2 bg-surface rounded-lg border border-outline-variant/40 focus-within:border-primary transition-colors">
+<span class="material-symbols-outlined text-[20px] text-outline">edit_note</span>
+<input class="bg-transparent border-none p-0 text-body-sm font-body-sm text-on-surface placeholder:text-outline/70 focus:ring-0 focus:outline-none w-full" id="expense-note" placeholder="e.g. Canteen samosa with Rahul" type="text"/>
+</div>
+</section>
+<!-- 6. Mobile Numeric Keypad (Ergonomic 3x4 Thumb Matrix) -->
+<section class="pt-1">
+<div class="grid grid-cols-3 gap-2" id="keypad">
+<button class="key-btn h-12 rounded-xl bg-surface-container-lowest border border-outline-variant/30 text-headline-sm font-headline-sm font-semibold text-on-surface shadow-xs active:bg-surface-container-highest transition-colors flex items-center justify-center" data-val="1" type="button">1</button>
+<button class="key-btn h-12 rounded-xl bg-surface-container-lowest border border-outline-variant/30 text-headline-sm font-headline-sm font-semibold text-on-surface shadow-xs active:bg-surface-container-highest transition-colors flex items-center justify-center" data-val="2" type="button">2</button>
+<button class="key-btn h-12 rounded-xl bg-surface-container-lowest border border-outline-variant/30 text-headline-sm font-headline-sm font-semibold text-on-surface shadow-xs active:bg-surface-container-highest transition-colors flex items-center justify-center" data-val="3" type="button">3</button>
+<button class="key-btn h-12 rounded-xl bg-surface-container-lowest border border-outline-variant/30 text-headline-sm font-headline-sm font-semibold text-on-surface shadow-xs active:bg-surface-container-highest transition-colors flex items-center justify-center" data-val="4" type="button">4</button>
+<button class="key-btn h-12 rounded-xl bg-surface-container-lowest border border-outline-variant/30 text-headline-sm font-headline-sm font-semibold text-on-surface shadow-xs active:bg-surface-container-highest transition-colors flex items-center justify-center" data-val="5" type="button">5</button>
+<button class="key-btn h-12 rounded-xl bg-surface-container-lowest border border-outline-variant/30 text-headline-sm font-headline-sm font-semibold text-on-surface shadow-xs active:bg-surface-container-highest transition-colors flex items-center justify-center" data-val="6" type="button">6</button>
+<button class="key-btn h-12 rounded-xl bg-surface-container-lowest border border-outline-variant/30 text-headline-sm font-headline-sm font-semibold text-on-surface shadow-xs active:bg-surface-container-highest transition-colors flex items-center justify-center" data-val="7" type="button">7</button>
+<button class="key-btn h-12 rounded-xl bg-surface-container-lowest border border-outline-variant/30 text-headline-sm font-headline-sm font-semibold text-on-surface shadow-xs active:bg-surface-container-highest transition-colors flex items-center justify-center" data-val="8" type="button">8</button>
+<button class="key-btn h-12 rounded-xl bg-surface-container-lowest border border-outline-variant/30 text-headline-sm font-headline-sm font-semibold text-on-surface shadow-xs active:bg-surface-container-highest transition-colors flex items-center justify-center" data-val="9" type="button">9</button>
+<button class="key-btn h-12 rounded-xl bg-surface-container-lowest border border-outline-variant/30 text-headline-sm font-headline-sm font-semibold text-on-surface shadow-xs active:bg-surface-container-highest transition-colors flex items-center justify-center" data-val="." type="button">.</button>
+<button class="key-btn h-12 rounded-xl bg-surface-container-lowest border border-outline-variant/30 text-headline-sm font-headline-sm font-semibold text-on-surface shadow-xs active:bg-surface-container-highest transition-colors flex items-center justify-center" data-val="0" type="button">0</button>
+<button aria-label="Delete last digit" class="h-12 rounded-xl bg-surface-container-high border border-outline-variant/30 text-on-surface shadow-xs active:bg-error-container active:text-error transition-colors flex items-center justify-center" id="backspace-btn" type="button">
+<span class="material-symbols-outlined text-[24px]">backspace</span>
+</button>
+</div>
+</section>
+</main>
+<!-- 7. Sticky Bottom Confirmation Drawer / Action Button -->
+<footer class="sticky bottom-0 z-40 bg-surface-container-lowest/95 backdrop-blur-md px-margin py-3 border-t border-outline-variant/30">
+<button class="w-full h-12 rounded-xl bg-primary text-on-primary font-headline-sm text-headline-sm font-semibold flex items-center justify-center gap-2 shadow-md hover:bg-primary-container active:scale-[0.98] transition-all" id="submit-expense" type="button">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+<span id="submit-label">Save Expense (₹150)</span>
+</button>
+</footer>
+</div>
+<!-- Lightweight Micro-Interactions Script -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      let currentVal = '150';
+      const displayEl = document.getElementById('amount-display');
+      const submitLabel = document.getElementById('submit-label');
+      const resetBtn = document.getElementById('reset-btn');
+      const backspaceBtn = document.getElementById('backspace-btn');
+      const keypad = document.getElementById('keypad');
+      const incrementChips = document.querySelectorAll('.increment-chip');
+      const catPills = document.querySelectorAll('.cat-pill');
+      const activeCatLabel = document.getElementById('active-cat-label');
+      const payButtons = document.querySelectorAll('.pay-btn');
+      const submitBtn = document.getElementById('submit-expense');
+
+      function formatDisplay(val) {
+        if (!val || val === '0') return '0';
+        return val;
+      }
+
+      function updateDisplays() {
+        const clean = formatDisplay(currentVal);
+        displayEl.textContent = clean;
+        submitLabel.textContent = `Save Expense (₹${clean})`;
+      }
+
+      // Keypad input
+      keypad.addEventListener('click', (e) => {
+        const btn = e.target.closest('.key-btn');
+        if (!btn) return;
+        const val = btn.dataset.val;
+
+        if (val === '.') {
+          if (!currentVal.includes('.')) {
+            currentVal += '.';
+          }
+        } else {
+          if (currentVal === '0') {
+            currentVal = val;
+          } else if (currentVal.length < 7) {
+            // Check decimal precision to max 2 places
+            if (currentVal.includes('.')) {
+              const parts = currentVal.split('.');
+              if (parts[1].length < 2) currentVal += val;
+            } else {
+              currentVal += val;
+            }
+          }
+        }
+        updateDisplays();
+      });
+
+      // Backspace
+      backspaceBtn.addEventListener('click', () => {
+        if (currentVal.length > 1) {
+          currentVal = currentVal.slice(0, -1);
+        } else {
+          currentVal = '0';
+        }
+        updateDisplays();
+      });
+
+      // Reset
+      resetBtn.addEventListener('click', () => {
+        currentVal = '0';
+        updateDisplays();
+      });
+
+      // Quick Add Increments
+      incrementChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          const add = parseFloat(chip.dataset.add);
+          let cur = parseFloat(currentVal) || 0;
+          cur = Math.round((cur + add) * 100) / 100;
+          currentVal = cur.toString();
+          updateDisplays();
+        });
+      });
+
+      // Category Switching
+      catPills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          catPills.forEach(p => {
+            p.classList.remove('border-2', 'border-primary', 'text-primary', 'active');
+            p.classList.add('border', 'border-outline-variant/30', 'text-on-surface');
+            const iconWrap = p.querySelector('div');
+            if (iconWrap) {
+              iconWrap.className = 'w-11 h-11 rounded-full bg-surface-container flex items-center justify-center mb-1 text-on-surface-variant';
+            }
+            const icon = p.querySelector('.material-symbols-outlined');
+            if (icon) {
+              icon.classList.remove('material-symbols-fill');
+            }
+            const label = p.querySelector(':scope > span');
+            if (label) {
+              label.classList.remove('font-semibold');
+              label.classList.add('font-medium');
+            }
+          });
+
+          pill.classList.remove('border', 'border-outline-variant/30', 'text-on-surface');
+          pill.classList.add('border-2', 'border-primary', 'text-primary', 'active');
+          const iconWrap = pill.querySelector('div');
+          if (iconWrap) {
+            iconWrap.className = 'w-11 h-11 rounded-full bg-primary-fixed-dim/40 flex items-center justify-center mb-1 text-primary';
+          }
+          const icon = pill.querySelector('.material-symbols-outlined');
+          if (icon) {
+            icon.classList.add('material-symbols-fill');
+          }
+          const label = pill.querySelector(':scope > span');
+          if (label) {
+            label.classList.remove('font-medium');
+            label.classList.add('font-semibold');
+          }
+
+          if (activeCatLabel) {
+            activeCatLabel.textContent = pill.dataset.cat;
+          }
+        });
+      });
+
+      // Payment Selector Switching
+      payButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          payButtons.forEach(b => {
+            b.classList.remove('bg-surface-container-lowest', 'text-primary', 'shadow-xs', 'font-semibold');
+            b.classList.add('text-on-surface-variant', 'font-medium');
+          });
+          btn.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-xs', 'font-semibold');
+          btn.classList.remove('text-on-surface-variant', 'font-medium');
+        });
+      });
+
+      // Category icon lookup
+      const catIcons = {
+        'Food & Canteen': 'restaurant',
+        'Transit & Metro': 'directions_subway',
+        'College & Prints': 'menu_book',
+        'Shopping': 'shopping_bag',
+        'Entertainment': 'movie',
+        'Medical & Fitness': 'medical_services',
+        'Bills & Recharge': 'bolt',
+        'Miscellaneous': 'more_horiz'
+      };
+
+      // Submit handler
+      submitBtn.addEventListener('click', () => {
+        const amt = parseFloat(currentVal);
+        if (isNaN(amt) || amt <= 0) {
+          if (window.SpendMateStore) {
+            window.SpendMateStore.showToast('Please enter an amount greater than ₹0', 'error');
+          }
+          return;
+        }
+
+        const category = activeCatLabel.textContent.trim();
+        const activePayBtn = document.querySelector('.pay-btn.bg-surface-container-lowest') || document.querySelector('.pay-btn.active');
+        const paymentMethod = activePayBtn ? activePayBtn.textContent.trim() : 'UPI';
+        const noteInput = document.getElementById('expense-note');
+        const note = noteInput ? noteInput.value.trim() : '';
+        const icon = catIcons[category] || 'receipt_long';
+
+        if (window.SpendMateStore) {
+          window.SpendMateStore.addExpense({
+            title: note || category,
+            amount: amt,
+            category: category,
+            method: paymentMethod,
+            note: note,
+            icon: icon
+          });
+
+          submitBtn.classList.replace('bg-primary', 'bg-secondary');
+          submitLabel.textContent = 'Saved Successfully!';
+          window.SpendMateStore.showToast(`Saved ₹${amt} under ${category}!`);
+
+          setTimeout(() => {
+            window.location.href = 'expenses.html';
+          }, 600);
+        } else {
+          window.location.href = 'expenses.html';
+        }
+      });
+    });
+  </script>
+</body></html>

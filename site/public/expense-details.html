@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html class="h-full bg-[#F8FAFC] dark:bg-[#080E18]" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+  <title>Expense Details - SpendMate</title>
+  <link rel="stylesheet" href="theme.css?v=5"/>
+  <script src="theme.js"></script>
+  <script src="store.js"></script>
+  <!-- Material Symbols Outlined -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <!-- Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#0D9488",
+            "primary-container": "#008378",
+            secondary: "#10B981",
+            "secondary-container": "#D1FAE5",
+            surface: "#F8FAFC",
+            "surface-container-lowest": "#FFFFFF",
+            "surface-container-low": "#F1F5F9",
+            "surface-container": "#E2E8F0",
+            "surface-container-high": "#CBD5E1",
+            "on-surface": "#0F172A",
+            "on-surface-variant": "#475569",
+            outline: "#64748B",
+            "outline-variant": "#E2E8F0",
+            error: "#DC2626",
+            warning: "#D97706"
+          },
+          fontFamily: {
+            sans: ["Inter", "sans-serif"],
+            display: ["Plus Jakarta Sans", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .material-symbols-fill {
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-[#F8FAFC] dark:bg-[#080E18] text-[#0F172A] dark:text-[#F8FAFC] antialiased flex justify-center min-h-screen">
+
+  <!-- Mobile Viewport Frame (390px target) -->
+  <main class="w-full max-w-[390px] min-h-screen bg-[#F8FAFC] dark:bg-[#0B1320] flex flex-col justify-between shadow-2xl border-x border-slate-200/80 dark:border-slate-800/80 relative">
+
+    <header class="sticky top-0 z-40 bg-white/90 dark:bg-[#0B1320]/90 backdrop-blur-md px-4 py-3 border-b border-slate-200/80 dark:border-slate-800/80 flex justify-between items-center transition-colors">
+      <div class="flex items-center gap-2.5">
+        <a href="index.html" class="w-9 h-9 rounded-xl overflow-hidden shadow-xs border border-teal-500/30 shrink-0 flex items-center justify-center hover:scale-105 transition-transform" title="SpendMate Home">
+          <img src="logo.png" alt="SpendMate Logo" class="w-full h-full object-cover"/>
+        </a>
+        <div class="flex flex-col">
+          <h1 class="font-display font-extrabold text-base tracking-tight text-slate-900 dark:text-white leading-tight">
+            Expense Details
+          </h1>
+          <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Digital Receipt &middot; Verified</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1">
+        <a href="expenses.html" id="backBtn" class="p-2 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-all" title="Back to Expenses">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </a>
+        <button id="shareBtn" class="p-2 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-all" title="Share Receipt">
+          <span class="material-symbols-outlined text-[20px]">share</span>
+        </button>
+        <button id="downloadBtn" class="p-2 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-all" title="Download Receipt">
+          <span class="material-symbols-outlined text-[20px]">download</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Scrollable Content Area -->
+    <div class="flex-1 px-4 py-4 space-y-4 overflow-y-auto">
+
+      <!-- UNIFIED DIGITAL RECEIPT CARD -->
+      <section class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm relative overflow-hidden">
+        
+        <!-- Header: Category Icon + Title + Status -->
+        <div class="flex flex-col items-center text-center pb-4 border-b border-dashed border-slate-200 dark:border-slate-800">
+          <div id="detail-icon-wrap" class="w-14 h-14 rounded-2xl bg-teal-50 dark:bg-teal-950/50 text-primary flex items-center justify-center mb-2.5 border border-teal-100 dark:border-teal-900 shadow-xs">
+            <span id="detail-category-icon" class="material-symbols-outlined text-[28px]">receipt_long</span>
+          </div>
+
+          <h2 id="detail-title" class="font-display font-extrabold text-lg text-slate-900 dark:text-white tracking-tight">
+            Medical &amp; Fitness
+          </h2>
+          <span id="detail-category-name" class="text-xs font-semibold text-primary mt-0.5">
+            Medical &amp; Fitness
+          </span>
+
+          <!-- Prominent Clean Amount -->
+          <div class="flex items-baseline justify-center gap-1 mt-3">
+            <span id="detail-amount" class="text-3xl font-display font-black text-rose-600 dark:text-rose-400 tabular-nums tracking-tight">
+              -₹150.00
+            </span>
+          </div>
+
+          <!-- Status Pill -->
+          <div class="mt-2.5 flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+            <span class="material-symbols-outlined text-[14px] text-emerald-500 material-symbols-fill">check_circle</span>
+            <span id="detail-status-pill">Paid via UPI &middot; Completed</span>
+          </div>
+
+          <p id="detail-timestamp" class="text-xs text-slate-500 dark:text-slate-400 mt-2 flex items-center gap-1">
+            <span class="material-symbols-outlined text-[14px]">calendar_today</span>
+            <span>Today, 05:59 PM</span>
+          </p>
+        </div>
+
+        <!-- Receipt Line Items / Metadata -->
+        <div class="pt-4 divide-y divide-slate-100 dark:divide-slate-800/80 text-xs">
+          
+          <!-- Payment Method Row -->
+          <div class="py-2.5 flex items-center justify-between">
+            <span class="text-slate-500 dark:text-slate-400 font-medium">Payment Method</span>
+            <div class="text-right">
+              <span id="detail-bank-name" class="font-semibold text-slate-900 dark:text-white block">State Bank of India</span>
+              <span id="detail-upi-id" class="text-[11px] text-slate-500 dark:text-slate-400">UPI ID •••• 4210</span>
+            </div>
+          </div>
+
+          <!-- Transaction ID Row with 1-Tap Copy -->
+          <div class="py-2.5 flex items-center justify-between">
+            <span class="text-slate-500 dark:text-slate-400 font-medium">Transaction ID</span>
+            <button onclick="copyTxnId()" type="button" class="flex items-center gap-1 text-slate-900 dark:text-white hover:text-primary transition-colors font-mono font-semibold cursor-pointer" title="Copy Transaction ID">
+              <span id="txnIdText">#SM-20261021-8213</span>
+              <span id="copyIcon" class="material-symbols-outlined text-[16px] text-slate-400 hover:text-primary">content_copy</span>
+            </button>
+          </div>
+
+          <!-- Expense Note (Clean Row) -->
+          <div id="detail-note-row" class="py-2.5 flex items-center justify-between">
+            <span class="text-slate-500 dark:text-slate-400 font-medium">Expense Note</span>
+            <span id="detail-note" class="font-semibold text-slate-900 dark:text-white text-right max-w-[200px] truncate">None</span>
+          </div>
+
+          <!-- Monthly Budget Impact (Accurate and Dynamic for Any Category!) -->
+          <div class="pt-3 pb-1">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-slate-500 dark:text-slate-400 font-medium flex items-center gap-1">
+                <span class="material-symbols-outlined text-[15px] text-primary">pie_chart</span>
+                <span>Monthly Budget Impact</span>
+              </span>
+              <span id="detail-budget-pct" class="font-bold text-teal-700 dark:text-teal-400 bg-teal-50 dark:bg-teal-950/40 px-2 py-0.5 rounded-md text-[11px] border border-teal-200/60 dark:border-teal-800">
+                2.5% of Budget
+              </span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+              <div id="detail-budget-bar" class="h-full bg-primary rounded-full transition-all duration-500" style="width: 2.5%;"></div>
+            </div>
+            <p id="detail-budget-context" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+              ₹150 of ₹6,000 monthly spending limit.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Pinned Bottom Action Buttons (Side by Side, No Scrolling Cutoff!) -->
+    <div class="p-4 bg-white/95 dark:bg-[#0B1320]/95 backdrop-blur-md border-t border-slate-200/80 dark:border-slate-800/80 flex items-center gap-3 shrink-0">
+      <button id="editBtn" type="button" class="flex-1 h-11 inline-flex items-center justify-center gap-1.5 rounded-xl bg-primary hover:bg-primary-container text-white font-semibold text-xs active:scale-95 transition-all shadow-xs cursor-pointer">
+        <span class="material-symbols-outlined text-[18px]">edit</span>
+        <span>Edit Expense</span>
+      </button>
+
+      <button id="deleteBtn" type="button" class="flex-1 h-11 inline-flex items-center justify-center gap-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 dark:hover:bg-rose-950/60 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-900/60 font-semibold text-xs active:scale-95 transition-all cursor-pointer">
+        <span class="material-symbols-outlined text-[18px]">delete</span>
+        <span>Delete Expense</span>
+      </button>
+    </div>
+
+  </main>
+
+  <!-- Interactive JavaScript Engine -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Load active expense from URL param or latest
+      const urlParams = new URLSearchParams(window.location.search);
+      const expenseId = urlParams.get('id');
+
+      let currentExpense = null;
+      if (window.SpendMateStore) {
+        currentExpense = window.SpendMateStore.getExpenseById(expenseId);
+      }
+
+      // Fallback object if store is empty
+      if (!currentExpense) {
+        currentExpense = {
+          id: 'SM-20241019-9402',
+          title: 'Lunch & Dining',
+          amount: 80,
+          category: 'Food & Canteen',
+          date: '19 Oct 2024, 1:15 PM',
+          method: 'UPI',
+          bank: 'State Bank of India',
+          upiId: '•••• 4210',
+          note: '',
+          icon: 'restaurant'
+        };
+      }
+
+      // Populate DOM with expense details
+      function renderExpenseDetails() {
+        const titleEl = document.getElementById('detail-title');
+        const amountEl = document.getElementById('detail-amount');
+        const categoryIconEl = document.getElementById('detail-category-icon');
+        const categoryNameEl = document.getElementById('detail-category-name');
+        const statusEl = document.getElementById('detail-status-pill');
+        const timestampEl = document.getElementById('detail-timestamp');
+        const noteEl = document.getElementById('detail-note');
+        const bankNameEl = document.getElementById('detail-bank-name');
+        const upiIdEl = document.getElementById('detail-upi-id');
+        const txnIdTextEl = document.getElementById('txnIdText');
+        const budgetPctEl = document.getElementById('detail-budget-pct');
+        const budgetBarEl = document.getElementById('detail-budget-bar');
+        const budgetContextEl = document.getElementById('detail-budget-context');
+
+        const amount = Number(currentExpense.amount) || 0;
+        const monthlyBudget = (window.SpendMateStore && window.SpendMateStore.getData().user.monthlyBudget) || 6000;
+        const budgetPct = Math.min(100, Math.round((amount / monthlyBudget) * 1000) / 10);
+
+        if (titleEl) titleEl.textContent = currentExpense.title;
+        if (amountEl) amountEl.textContent = `-₹${amount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        if (categoryIconEl) categoryIconEl.textContent = currentExpense.icon || 'receipt_long';
+        if (categoryNameEl) categoryNameEl.textContent = currentExpense.category || 'Personal Expense';
+        if (statusEl) statusEl.textContent = `Paid via ${currentExpense.method || 'UPI'} · Completed`;
+        if (timestampEl) {
+          timestampEl.innerHTML = `<span class="material-symbols-outlined text-[14px]">calendar_today</span><span>${currentExpense.date || 'Recently'}</span>`;
+        }
+        if (noteEl) {
+          const n = (currentExpense.note || '').trim();
+          noteEl.textContent = (n && n !== 'No note attached' && n !== '“No note attached”') ? n : 'None';
+        }
+        if (bankNameEl) bankNameEl.textContent = currentExpense.bank || (currentExpense.method === 'UPI' ? 'State Bank of India' : 'Cash');
+        if (upiIdEl) upiIdEl.textContent = currentExpense.method === 'UPI' ? `UPI ID ${currentExpense.upiId || '•••• 4210'}` : `Method: ${currentExpense.method}`;
+        if (txnIdTextEl) txnIdTextEl.textContent = `#${currentExpense.id}`;
+        
+        if (budgetPctEl) budgetPctEl.textContent = `${budgetPct}% of Budget`;
+        if (budgetBarEl) budgetBarEl.style.width = `${Math.max(2, budgetPct)}%`;
+        if (budgetContextEl) {
+          budgetContextEl.textContent = `₹${amount.toLocaleString()} of ₹${monthlyBudget.toLocaleString()} monthly spending limit.`;
+        }
+      }
+
+      renderExpenseDetails();
+
+      // 2. Copy Transaction ID
+      window.copyTxnId = function() {
+        const txnText = document.getElementById('txnIdText').innerText;
+        navigator.clipboard.writeText(txnText).then(() => {
+          const icon = document.getElementById('copyIcon');
+          icon.innerText = 'check';
+          icon.classList.add('text-primary');
+          if (window.SpendMateStore) window.SpendMateStore.showToast('Transaction ID copied to clipboard!');
+          setTimeout(() => {
+            icon.innerText = 'content_copy';
+            icon.classList.remove('text-primary');
+          }, 1800);
+        }).catch(() => {
+          alert('Copied ID: ' + txnText);
+        });
+      };
+
+      // 3. Share Receipt
+      document.getElementById('shareBtn')?.addEventListener('click', () => {
+        const shareText = `SpendMate Receipt: ${currentExpense.title} - ₹${currentExpense.amount} (Paid via ${currentExpense.method})`;
+        if (navigator.share) {
+          navigator.share({
+            title: 'SpendMate Expense Receipt',
+            text: shareText,
+            url: window.location.href,
+          }).catch(() => {});
+        } else {
+          navigator.clipboard.writeText(shareText).then(() => {
+            if (window.SpendMateStore) window.SpendMateStore.showToast('Receipt details copied to clipboard!');
+            else alert('Receipt copied to clipboard!');
+          });
+        }
+      });
+
+      // 4. Download PDF
+      document.getElementById('downloadBtn')?.addEventListener('click', () => {
+        if (window.SpendMateStore) window.SpendMateStore.showToast('Preparing formatted PDF receipt...');
+        setTimeout(() => {
+          window.print();
+        }, 500);
+      });
+
+      // 5. Delete Expense Action
+      document.getElementById('deleteBtn')?.addEventListener('click', () => {
+        if (confirm(`Are you sure you want to delete this expense of ₹${currentExpense.amount} for "${currentExpense.title}"?`)) {
+          if (window.SpendMateStore) {
+            window.SpendMateStore.deleteExpense(currentExpense.id);
+            window.SpendMateStore.showToast('Expense successfully deleted!');
+          }
+          setTimeout(() => {
+            window.location.href = 'expenses.html';
+          }, 500);
+        }
+      });
+
+      // 6. Edit Expense Action
+      document.getElementById('editBtn')?.addEventListener('click', () => {
+        const newTitle = prompt('Edit description / note:', currentExpense.title);
+        if (newTitle === null) return;
+        const newAmountStr = prompt('Edit amount (₹):', currentExpense.amount);
+        if (newAmountStr === null) return;
+        const newAmount = parseFloat(newAmountStr);
+        if (isNaN(newAmount) || newAmount <= 0) {
+          alert('Please enter a valid positive number');
+          return;
+        }
+
+        currentExpense.title = newTitle.trim() || currentExpense.title;
+        currentExpense.amount = newAmount;
+
+        if (window.SpendMateStore) {
+          const data = window.SpendMateStore.getData();
+          const target = data.expenses.find(e => e.id === currentExpense.id);
+          if (target) {
+            target.title = currentExpense.title;
+            target.amount = currentExpense.amount;
+            window.SpendMateStore.saveData(data);
+          }
+          window.SpendMateStore.showToast('Expense updated successfully!');
+        }
+        renderExpenseDetails();
+      });
+    });
+  </script>
+</body>
+</html>

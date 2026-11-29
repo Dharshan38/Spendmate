@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html class="h-full bg-[#F8FAFC] dark:bg-[#080E18]" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+  <title>Expenses - SpendMate</title>
+  <link rel="stylesheet" href="theme.css?v=5"/>
+  <script src="theme.js"></script>
+  <script src="store.js"></script>
+  <!-- Material Symbols Outlined -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <!-- Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#0D9488",
+            "primary-container": "#008378",
+            secondary: "#10B981",
+            "secondary-container": "#D1FAE5",
+            surface: "#F8FAFC",
+            "surface-container-lowest": "#FFFFFF",
+            "surface-container-low": "#F1F5F9",
+            "surface-container": "#E2E8F0",
+            "surface-container-high": "#CBD5E1",
+            "on-surface": "#0F172A",
+            "on-surface-variant": "#475569",
+            outline: "#64748B",
+            "outline-variant": "#E2E8F0",
+            error: "#DC2626",
+            warning: "#D97706"
+          },
+          fontFamily: {
+            sans: ["Inter", "sans-serif"],
+            display: ["Plus Jakarta Sans", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .material-symbols-fill {
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-[#F8FAFC] dark:bg-[#080E18] text-[#0F172A] dark:text-[#F8FAFC] antialiased flex justify-center min-h-screen selection:bg-teal-500/20">
+
+  <!-- Mobile Viewport Frame (390px target matching Home Page) -->
+  <main class="w-full max-w-[390px] min-h-screen bg-[#F8FAFC] dark:bg-[#0B1320] flex flex-col pb-28 relative shadow-2xl border-x border-slate-200/80 dark:border-slate-800/80">
+
+    <!-- Top App Bar (Prominent Left Logo + Brand Header) -->
+    <header class="sticky top-0 z-40 bg-white/90 dark:bg-[#0B1320]/90 backdrop-blur-md px-4 py-3 border-b border-slate-200/80 dark:border-slate-800/80 flex justify-between items-center transition-colors">
+      <div class="flex items-center gap-2.5">
+        <a href="index.html" class="w-9 h-9 rounded-xl overflow-hidden shadow-xs border border-teal-500/30 shrink-0 flex items-center justify-center hover:scale-105 transition-transform" title="SpendMate Home">
+          <img src="logo.png" alt="SpendMate Logo" class="w-full h-full object-cover"/>
+        </a>
+        <div>
+          <h1 class="font-display font-extrabold text-base tracking-tight text-slate-900 dark:text-white leading-tight">
+            Expenses
+          </h1>
+          <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">October 2024 &middot; <span id="expenses-count-badge" class="font-bold text-primary">8 txns</span></p>
+        </div>
+      </div>
+
+      <!-- Action items: Add Button -->
+      <div class="flex items-center gap-1.5">
+        <a href="add-expense.html" class="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-primary hover:bg-teal-600 text-white font-semibold text-xs active:scale-95 shadow-sm transition-all" title="Add Expense">
+          <span class="material-symbols-outlined text-[16px]">add</span>
+          <span>Add</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content Canvas -->
+    <div class="flex-1 flex flex-col px-4 gap-3.5 mt-2">
+
+      <!-- Search & Filter Controls -->
+      <section class="flex flex-col gap-2.5 pt-1">
+        <!-- Search Input -->
+        <div class="relative w-full flex items-center">
+          <span class="material-symbols-outlined absolute left-3.5 text-slate-400 dark:text-slate-500 text-[18px] pointer-events-none">search</span>
+          <input class="w-full h-10 pl-9 pr-8 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-primary shadow-xs transition-all" id="ledger-search" placeholder="Search merchant, note, or category..." type="text"/>
+          <button class="absolute right-2.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 active:scale-90 transition-transform" id="clear-search-btn" type="button" title="Clear search">
+            <span class="material-symbols-outlined text-[16px]">close</span>
+          </button>
+        </div>
+
+        <!-- Filter Chips (Horizontally Scrollable) -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 -mx-4 px-4" id="filter-chips">
+          <button class="filter-chip flex-shrink-0 h-7 px-3 rounded-full bg-teal-600 text-white font-semibold text-xs flex items-center gap-1.5 shadow-xs border border-teal-600 transition-all" data-filter="All" type="button">
+            <span>All</span>
+            <span id="all-count-badge" class="w-4 h-4 rounded-full bg-white/20 text-white text-[10px] flex items-center justify-center font-bold">8</span>
+          </button>
+          <button class="filter-chip flex-shrink-0 h-7 px-3 rounded-full bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white text-xs font-medium border border-slate-200 dark:border-slate-800 active:scale-95 transition-all" data-filter="Food" type="button">Food</button>
+          <button class="filter-chip flex-shrink-0 h-7 px-3 rounded-full bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white text-xs font-medium border border-slate-200 dark:border-slate-800 active:scale-95 transition-all" data-filter="Transport" type="button">Transport</button>
+          <button class="filter-chip flex-shrink-0 h-7 px-3 rounded-full bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white text-xs font-medium border border-slate-200 dark:border-slate-800 active:scale-95 transition-all" data-filter="Shopping" type="button">Shopping</button>
+          <button class="filter-chip flex-shrink-0 h-7 px-3 rounded-full bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white text-xs font-medium border border-slate-200 dark:border-slate-800 active:scale-95 transition-all" data-filter="UPI" type="button">UPI</button>
+          <button class="filter-chip flex-shrink-0 h-7 px-3 rounded-full bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white text-xs font-medium border border-slate-200 dark:border-slate-800 active:scale-95 transition-all" data-filter="Cash" type="button">Cash</button>
+          <button class="filter-chip flex-shrink-0 h-7 px-3 rounded-full bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white text-xs font-medium border border-slate-200 dark:border-slate-800 active:scale-95 transition-all" data-filter="Card" type="button">Card</button>
+        </div>
+      </section>
+
+      <!-- Summary Strip Card -->
+      <section class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between">
+        <div class="flex flex-col">
+          <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1 font-medium">
+            <span class="material-symbols-outlined text-[14px] text-primary">calendar_month</span>
+            Total Spent This Month
+          </span>
+          <div class="flex items-baseline gap-1.5 mt-0.5">
+            <span id="total-spent-display" class="font-display font-black text-2xl text-slate-900 dark:text-white tracking-tight tabular-nums">₹3,660</span>
+            <span id="total-txns-count" class="text-xs text-slate-500 dark:text-slate-400 font-medium">(8 txns)</span>
+          </div>
+        </div>
+        <div class="h-10 w-[1px] bg-slate-100 dark:bg-slate-800"></div>
+        <div class="flex flex-col items-end">
+          <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 font-medium">Daily Average</span>
+          <span id="daily-avg-display" class="font-display font-bold text-base text-slate-900 dark:text-white tabular-nums mt-0.5">₹122<span class="text-xs font-normal text-slate-500">/day</span></span>
+          <div class="flex items-center gap-0.5 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold mt-0.5">
+            <span class="material-symbols-outlined text-[12px]">trending_down</span>
+            <span id="budget-diff-label">4% below budget</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Grouped Transaction Ledger Container -->
+      <section id="ledger-container" class="flex flex-col gap-3.5 pb-4">
+        <!-- Dynamic transactions rendered via JavaScript -->
+      </section>
+
+    </div>
+
+    <!-- Pinned Bottom Navigation Bar (Matching Home Page) -->
+    <nav aria-label="Bottom Navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 max-w-[390px] w-full z-40 flex justify-around items-center px-3 h-16 bg-white/95 dark:bg-[#0B1320]/95 backdrop-blur-md border-t border-slate-200/80 dark:border-slate-800/80 shadow-lg">
+      <!-- 1. Home -->
+      <a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-primary transition-colors px-3 py-1" href="index.html">
+        <span class="material-symbols-outlined text-[22px]">home</span>
+        <span class="text-[11px] font-medium mt-0.5">Home</span>
+      </a>
+      <!-- 2. Expenses (ACTIVE) -->
+      <a class="flex flex-col items-center justify-center text-primary px-3 py-1 font-bold" href="expenses.html">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+        <span class="text-[11px] font-bold mt-0.5">Expenses</span>
+      </a>
+      <!-- 3. Analytics -->
+      <a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-primary transition-colors px-3 py-1" href="analytics.html">
+        <span class="material-symbols-outlined text-[22px]">bar_chart</span>
+        <span class="text-[11px] font-medium mt-0.5">Analytics</span>
+      </a>
+      <!-- 4. Budget -->
+      <a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-primary transition-colors px-3 py-1" href="budget.html">
+        <span class="material-symbols-outlined text-[22px]">account_balance_wallet</span>
+        <span class="text-[11px] font-medium mt-0.5">Budget</span>
+      </a>
+      <!-- 5. Profile -->
+      <a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-primary transition-colors px-3 py-1" href="profile.html">
+        <span class="material-symbols-outlined text-[22px]">person</span>
+        <span class="text-[11px] font-medium mt-0.5">Profile</span>
+      </a>
+    </nav>
+  </main>
+
+  <!-- Interactive Ledger Engine with Live Search, Categorized Filtering & Data Sync -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      let activeFilter = 'All';
+      let searchQuery = '';
+      let isSortAsc = false;
+
+      const ledgerContainer = document.getElementById('ledger-container');
+      const searchInput = document.getElementById('ledger-search');
+      const clearBtn = document.getElementById('clear-search-btn');
+      const filterChips = document.querySelectorAll('.filter-chip');
+      const expensesCountBadge = document.getElementById('expenses-count-badge');
+      const allCountBadge = document.getElementById('all-count-badge');
+      const totalSpentDisplay = document.getElementById('total-spent-display');
+      const totalTxnsCount = document.getElementById('total-txns-count');
+      const dailyAvgDisplay = document.getElementById('daily-avg-display');
+
+      function escapeHtml(str) {
+        if (!str) return '';
+        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function renderLedger() {
+        if (!window.SpendMateStore) return;
+        const data = window.SpendMateStore.getData();
+        const stats = window.SpendMateStore.getStats();
+        let list = [...data.expenses];
+
+        // Apply search query
+        if (searchQuery) {
+          const q = searchQuery.toLowerCase();
+          list = list.filter(item => 
+            (item.title && item.title.toLowerCase().includes(q)) ||
+            (item.category && item.category.toLowerCase().includes(q)) ||
+            (item.note && item.note.toLowerCase().includes(q)) ||
+            (item.method && item.method.toLowerCase().includes(q)) ||
+            String(item.amount).includes(q)
+          );
+        }
+
+        // Apply category / payment filter
+        if (activeFilter !== 'All') {
+          if (activeFilter === 'UPI' || activeFilter === 'Cash' || activeFilter === 'Card') {
+            list = list.filter(item => item.method && item.method.toLowerCase() === activeFilter.toLowerCase());
+          } else {
+            list = list.filter(item => item.category && item.category.toLowerCase().includes(activeFilter.toLowerCase()));
+          }
+        }
+
+        // Sort
+        if (isSortAsc) {
+          list.sort((a, b) => (Number(a.amount) || 0) - (Number(b.amount) || 0));
+        } else {
+          list.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+        }
+
+        // Update stats and badges
+        if (expensesCountBadge) expensesCountBadge.textContent = `${list.length} txns`;
+        if (allCountBadge) allCountBadge.textContent = data.expenses.length;
+        if (totalSpentDisplay) totalSpentDisplay.textContent = '₹' + stats.totalSpent.toLocaleString();
+        if (totalTxnsCount) totalTxnsCount.textContent = `(${stats.transactionCount} txns)`;
+        if (dailyAvgDisplay) dailyAvgDisplay.innerHTML = `₹${stats.dailyPace}<span class="text-xs font-normal text-slate-500">/day</span>`;
+
+        // If empty
+        if (list.length === 0) {
+          ledgerContainer.innerHTML = `
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-8 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col items-center justify-center text-center my-4">
+              <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 flex items-center justify-center mb-2">
+                <span class="material-symbols-outlined text-[24px]">receipt_long</span>
+              </div>
+              <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white">No expenses found</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-[240px]">No records match "${escapeHtml(searchQuery || activeFilter)}". Try adjusting your filter.</p>
+              <a href="add-expense.html" class="mt-4 px-4 py-2 bg-primary text-white rounded-xl text-xs font-semibold hover:bg-teal-600 active:scale-95 transition-all">
+                + Add Expense
+              </a>
+            </div>
+          `;
+          return;
+        }
+
+        // Group into Today, Yesterday, This Week, Earlier
+        const groups = {};
+        list.forEach(item => {
+          const g = item.group || 'THIS MONTH';
+          if (!groups[g]) groups[g] = [];
+          groups[g].push(item);
+        });
+
+        const groupOrder = ['TODAY', 'YESTERDAY', 'THIS WEEK', 'EARLIER THIS MONTH', 'THIS MONTH'];
+        let html = '';
+
+        groupOrder.forEach(grpName => {
+          if (!groups[grpName] || groups[grpName].length === 0) return;
+          const groupTotal = groups[grpName].reduce((s, it) => s + (Number(it.amount) || 0), 0);
+          
+          html += `
+            <div class="flex flex-col gap-2">
+              <div class="sticky top-[58px] z-30 bg-[#F8FAFC]/95 dark:bg-[#0B1320]/95 backdrop-blur-md py-1.5 px-0.5 flex items-center justify-between border-b border-slate-200/80 dark:border-slate-800/80 transition-colors">
+                <span class="text-xs font-bold text-slate-700 dark:text-slate-300 tracking-wider">${grpName}</span>
+                <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 tabular-nums">Total: ₹${groupTotal.toLocaleString()}</span>
+              </div>
+          `;
+
+          groups[grpName].forEach(item => {
+            const icon = item.icon || 'receipt_long';
+            const method = item.method || 'UPI';
+            html += `
+              <a href="expense-details.html?id=${encodeURIComponent(item.id)}" class="expense-card bg-white dark:bg-slate-900 rounded-2xl p-3 border border-slate-200 dark:border-slate-800 shadow-xs flex items-center justify-between hover:border-teal-500/40 hover:bg-slate-50/50 dark:hover:bg-slate-800/40 active:scale-[0.99] transition-all group cursor-pointer" title="View details for ${escapeHtml(item.title)}">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-primary flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform border border-slate-200/50 dark:border-slate-700/50">
+                    <span class="material-symbols-outlined text-[20px]">${icon}</span>
+                  </div>
+                  <div class="flex flex-col min-w-0">
+                    <h2 class="text-xs font-bold text-slate-900 dark:text-white leading-tight group-hover:text-primary transition-colors truncate">${escapeHtml(item.title)}</h2>
+                    <div class="flex items-center gap-1.5 mt-0.5">
+                      <span class="text-[11px] text-slate-500 dark:text-slate-400">${item.date || 'Recently'}</span>
+                      <span class="w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-700"></span>
+                      <span class="px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[10px] font-semibold">${escapeHtml(method)}</span>
+                      ${item.note ? `<span class="w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-700"></span><span class="text-[11px] text-slate-400 dark:text-slate-500 truncate max-w-[100px]">${escapeHtml(item.note)}</span>` : ''}
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1 shrink-0 ml-2">
+                  <span class="text-sm font-bold text-rose-600 dark:text-rose-400 tabular-nums tracking-tight">-₹${Number(item.amount).toLocaleString()}</span>
+                  <span class="material-symbols-outlined text-[16px] text-slate-400 group-hover:text-primary transition-colors">chevron_right</span>
+                </div>
+              </a>
+            `;
+          });
+
+          html += `</div>`;
+        });
+
+        ledgerContainer.innerHTML = html;
+      }
+
+      // Filter chips click handling
+      filterChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          filterChips.forEach(c => {
+            c.className = 'filter-chip flex-shrink-0 h-7 px-3 rounded-full bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white text-xs font-medium border border-slate-200 dark:border-slate-800 active:scale-95 transition-all';
+          });
+          chip.className = 'filter-chip flex-shrink-0 h-7 px-3 rounded-full bg-teal-600 text-white font-semibold text-xs flex items-center gap-1.5 shadow-xs border border-teal-600 transition-all';
+          activeFilter = chip.dataset.filter || 'All';
+          renderLedger();
+        });
+      });
+
+      // Search handling
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          searchQuery = e.target.value.trim();
+          renderLedger();
+        });
+      }
+
+      // Clear search
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          if (searchInput) searchInput.value = '';
+          searchQuery = '';
+          renderLedger();
+          if (searchInput) searchInput.focus();
+        });
+      }
+
+      // Initial Render
+      renderLedger();
+    });
+  </script>
+</body>
+</html>

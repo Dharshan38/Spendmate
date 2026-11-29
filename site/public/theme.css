@@ -1,0 +1,353 @@
+/* ============================================================
+   SpendMate Unified Dark Mode Engine
+   Pure CSS for Crisp, Modern, High-Legibility Dark Theme
+   Aligned with Home Page (index.html) Slate-Dark Tokens
+   ============================================================ */
+
+/* 1. Global Viewport & Base Canvas */
+html.dark,
+html.dark body {
+  background-color: #080E18 !important;
+  color: #f1f5f9 !important;
+  color-scheme: dark;
+}
+
+/* Desktop framing mock wrapper */
+@media (min-width: 640px) {
+  html.dark body {
+    background-color: #05070a !important;
+  }
+}
+
+/* 2. Mobile Viewport & Page Containers */
+html.dark main,
+html.dark .mobile-frame,
+html.dark [class*="max-w-[390px]"],
+html.dark [class*="max-w-[420px]"],
+html.dark [class*="min-h-screen"],
+html.dark .bg-surface,
+html.dark .bg-background,
+html.dark .bg-\[\#F8FAFC\],
+html.dark .bg-\[\#f8f9ff\],
+html.dark .bg-\[\#f1f5f9\],
+html.dark .bg-\[\#F1F5F9\],
+html.dark .bg-\[\#e2e8f0\] {
+  background-color: #0B1320 !important;
+  color: #f1f5f9 !important;
+}
+
+html.dark .mobile-frame {
+  border-color: #1e293b !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75) !important;
+}
+
+/* 3. Primary Cards, Articles, Dialogs, Modals & White Surfaces */
+html.dark .bg-surface-container-lowest,
+html.dark .bg-white,
+html.dark section.bg-white,
+html.dark article.bg-white,
+html.dark div.bg-white,
+html.dark section.bg-surface-container-lowest,
+html.dark article.bg-surface-container-lowest,
+html.dark div.bg-surface-container-lowest,
+html.dark a.bg-surface-container-lowest,
+html.dark button.bg-surface-container-lowest,
+html.dark .bg-surface-container-lowest\/95,
+html.dark .bg-surface\/95 {
+  background-color: #0F172A !important;
+  color: #f8fafc !important;
+  border-color: rgba(30, 41, 59, 0.8) !important;
+}
+
+/* 4. Secondary Surfaces, Pills, Chips & Low Containers */
+html.dark .bg-surface-container-low,
+html.dark .bg-surface-container,
+html.dark .bg-surface-container-high,
+html.dark .bg-surface-container-highest,
+html.dark .bg-slate-50,
+html.dark .bg-slate-100,
+html.dark .bg-slate-200,
+html.dark .bg-\[\#eff4ff\],
+html.dark .bg-\[\#e5eeff\],
+html.dark .bg-\[\#dce9ff\],
+html.dark .bg-\[\#d3e4fe\] {
+  background-color: #1E293B !important;
+  color: #e2e8f0 !important;
+  border-color: rgba(51, 65, 85, 0.8) !important;
+}
+
+/* 5. Sticky Top Headers, Subheaders & Docked Navigation */
+html.dark header,
+html.dark header.sticky,
+html.dark header.docked,
+html.dark [class*="bg-surface-container-lowest\/95"],
+html.dark [class*="bg-surface\/95"],
+html.dark [class*="bg-white\/95"],
+html.dark .bg-surface-container-lowest\/95,
+html.dark .bg-surface\/95,
+html.dark .bg-white\/95,
+html.dark .dark\:bg-inverse-surface,
+html.dark .bg-inverse-surface {
+  background-color: rgba(11, 19, 32, 0.94) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border-color: rgba(30, 41, 59, 0.8) !important;
+}
+
+/* Sticky Subheaders & Date Group Bars (TODAY, YESTERDAY, THIS WEEK, etc.) */
+html.dark .sticky.top-12,
+html.dark div[class*="sticky top-12"],
+html.dark div[class*="sticky top-[58px]"],
+html.dark div[class*="sticky top-[57px]"],
+html.dark div[class*="sticky top-[56px]"],
+html.dark [class*="bg-surface\/90"],
+html.dark .bg-surface\/90,
+html.dark [class*="bg-surface\/"],
+html.dark [class*="bg-surface-container-lowest\/80"] {
+  background-color: rgba(11, 19, 32, 0.96) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  color: #f8fafc !important;
+  border-color: rgba(30, 41, 59, 0.8) !important;
+}
+
+html.dark .sticky.top-12 span,
+html.dark div[class*="sticky top-12"] span {
+  color: #f8fafc !important;
+}
+
+html.dark .sticky.top-12 .text-on-surface-variant,
+html.dark div[class*="sticky top-12"] .text-on-surface-variant {
+  color: #94a3b8 !important;
+}
+
+html.dark nav,
+html.dark nav.fixed,
+html.dark footer.sticky {
+  background-color: rgba(11, 19, 32, 0.96) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border-color: rgba(30, 41, 59, 0.8) !important;
+}
+
+/* Ensure Bottom Navigation active tab has NO green oval pill across all pages */
+html.dark nav a.bg-secondary-container,
+html.dark nav a[class*="bg-secondary-container"],
+nav a.bg-secondary-container,
+nav a[class*="bg-secondary-container"] {
+  background-color: transparent !important;
+  color: #0D9488 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+/* 6. Typography Hierarchy */
+html.dark h1, 
+html.dark h2, 
+html.dark h3, 
+html.dark h4, 
+html.dark h5, 
+html.dark h6, 
+html.dark time,
+html.dark .text-on-surface,
+html.dark .text-\[\#0b1c30\],
+html.dark .text-\[\#0F172A\],
+html.dark .text-slate-900,
+html.dark .text-slate-800,
+html.dark .text-slate-700 {
+  color: #f8fafc !important;
+}
+
+html.dark .text-on-surface-variant,
+html.dark .text-outline,
+html.dark span.text-outline,
+html.dark p.text-outline,
+html.dark .text-\[\#3d4947\],
+html.dark .text-\[\#475569\],
+html.dark .text-slate-500,
+html.dark .text-slate-600 {
+  color: #94a3b8 !important;
+}
+
+/* 7. Brand Accent Colors */
+html.dark .text-primary,
+html.dark .text-\[\#00685f\],
+html.dark .text-\[\#0D9488\] {
+  color: #2dd4bf !important; /* Crisp, luminous teal */
+}
+
+html.dark .text-secondary,
+html.dark .text-\[\#006c49\],
+html.dark .text-\[\#10B981\],
+html.dark .text-\[\#15803D\] {
+  color: #34d399 !important; /* Luminous emerald */
+}
+
+html.dark .bg-primary {
+  background-color: #0d9488 !important;
+  color: #ffffff !important;
+}
+
+html.dark .bg-secondary-container {
+  background-color: rgba(16, 185, 129, 0.16) !important;
+  color: #6ee7b7 !important;
+}
+
+/* 8. Functional Status & Category Badges */
+html.dark .text-\[\#B45309\],
+html.dark .text-\[\#D97706\],
+html.dark .text-\[\#92400E\],
+html.dark .text-amber-700,
+html.dark .text-amber-800 {
+  color: #fbbf24 !important; /* Amber */
+}
+
+html.dark .text-\[\#0284C7\],
+html.dark .text-\[\#0369A1\],
+html.dark .text-sky-700,
+html.dark .text-blue-700 {
+  color: #38bdf8 !important; /* Sky Blue */
+}
+
+html.dark .text-\[\#7E22CE\],
+html.dark .text-\[\#6B21A8\],
+html.dark .text-purple-700 {
+  color: #c084fc !important; /* Purple */
+}
+
+html.dark .text-\[\#DC2626\],
+html.dark .text-\[\#B91C1C\],
+html.dark .text-rose-700,
+html.dark .text-red-600 {
+  color: #f87171 !important; /* Red */
+}
+
+/* Soft Alert / Category Tint Backgrounds */
+html.dark .bg-\[\#FFFBEB\],
+html.dark .bg-\[\#FEF3C7\],
+html.dark .bg-amber-50 {
+  background-color: rgba(245, 158, 11, 0.08) !important;
+  border-color: rgba(245, 158, 11, 0.25) !important;
+}
+
+html.dark .bg-amber-50 h3,
+html.dark .bg-amber-50 h4,
+html.dark .bg-amber-50 .text-on-surface {
+  color: #f8fafc !important;
+}
+
+html.dark .bg-amber-50 p,
+html.dark .bg-amber-50 .text-on-surface-variant {
+  color: #cbd5e1 !important;
+}
+
+html.dark .bg-\[\#E0F2FE\],
+html.dark .bg-blue-50,
+html.dark .bg-sky-50 {
+  background-color: rgba(14, 165, 233, 0.1) !important;
+  border-color: rgba(14, 165, 233, 0.25) !important;
+}
+
+html.dark .bg-\[\#DCFCE7\],
+html.dark .bg-\[\#E8F8F5\],
+html.dark .bg-emerald-50,
+html.dark .bg-teal-50 {
+  background-color: rgba(13, 148, 136, 0.12) !important;
+  border-color: rgba(13, 148, 136, 0.25) !important;
+}
+
+html.dark .bg-\[\#CCFBF1\] {
+  background-color: rgba(13, 148, 136, 0.18) !important;
+}
+
+html.dark .bg-\[\#F3E8FF\],
+html.dark .bg-purple-50 {
+  background-color: rgba(168, 85, 247, 0.1) !important;
+  border-color: rgba(168, 85, 247, 0.25) !important;
+}
+
+html.dark .bg-\[\#FEF2F2\],
+html.dark .bg-\[\#FEE2E2\],
+html.dark .bg-rose-50,
+html.dark .bg-red-50 {
+  background-color: rgba(244, 63, 94, 0.1) !important;
+  border-color: rgba(244, 63, 94, 0.25) !important;
+}
+
+/* 9. Borders & Dividers */
+html.dark .border,
+html.dark .border-b,
+html.dark .border-t,
+html.dark .border-x,
+html.dark [class*="border-outline"],
+html.dark [class*="border-\[\#"],
+html.dark [class*="divide-"] > *,
+html.dark .border-\[\#E2E8F0\],
+html.dark .border-\[\#F1F5F9\],
+html.dark .border-\[\#FDE68A\],
+html.dark .border-slate-100,
+html.dark .border-slate-200 {
+  border-color: rgba(30, 41, 59, 0.8) !important;
+}
+
+/* 10. Form Controls & Interactive Elements */
+html.dark input,
+html.dark select,
+html.dark textarea {
+  background-color: #0F172A !important;
+  color: #f8fafc !important;
+  border-color: rgba(51, 65, 85, 0.8) !important;
+}
+
+html.dark input:focus,
+html.dark select:focus,
+html.dark textarea:focus {
+  border-color: #0d9488 !important;
+  outline: none !important;
+}
+
+html.dark input::placeholder {
+  color: #64748b !important;
+}
+
+/* 11. Keypads & Buttons in Add Expense */
+html.dark .key-btn {
+  background-color: #0F172A !important;
+  color: #f8fafc !important;
+  border-color: rgba(30, 41, 59, 0.8) !important;
+}
+
+html.dark .key-btn:active {
+  background-color: #1E293B !important;
+}
+
+html.dark #backspace-btn {
+  background-color: #1E293B !important;
+  color: #f8fafc !important;
+  border-color: rgba(30, 41, 59, 0.8) !important;
+}
+
+/* 12. Floating Theme Toggle Badge */
+#floating-theme-toggle {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+html.dark #floating-theme-toggle {
+  background: rgba(15, 23, 42, 0.92) !important;
+  color: #f8fafc !important;
+  border-color: rgba(51, 65, 85, 0.8) !important;
+}
+
+/* 13. Clean Scrollbars & Pill Strips */
+.no-scrollbar::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+.no-scrollbar,
+body {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}

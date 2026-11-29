@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html class="h-full" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>SpendMate - Sign In</title>
+<link rel="stylesheet" href="theme.css?v=6"/>
+<script src="theme.js"></script>
+<script src="store.js"></script>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<!-- Plus Jakarta Sans & Inter Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          primary: "#0D9488"
+        },
+        fontFamily: {
+          sans: ["Inter", "sans-serif"],
+          display: ["Plus Jakarta Sans", "sans-serif"]
+        }
+      }
+    }
+  };
+</script>
+<style>
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    display: inline-block;
+    vertical-align: middle;
+    line-height: 1;
+  }
+  body {
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 100dvh);
+  }
+</style>
+</head>
+<body class="bg-[#F8FAFC] dark:bg-[#080E18] text-[#0F172A] dark:text-[#F8FAFC] min-h-screen antialiased flex justify-center selection:bg-teal-500/20">
+
+<!-- Mobile Viewport Container (Standard 390px width emulation) -->
+<div class="w-full max-w-[390px] min-h-screen bg-[#F8FAFC] dark:bg-[#0B1320] flex flex-col justify-between relative shadow-2xl border-x border-slate-200/80 dark:border-slate-800/80 overflow-x-hidden transition-colors">
+  
+  <!-- TOP AREA: Brand Header & Emulated Mobile Indicator -->
+  <header class="w-full pt-3 px-4 flex items-center justify-between text-slate-800 dark:text-slate-200 select-none z-20">
+    <a href="index.html" class="flex items-center gap-2 hover:opacity-90 transition-opacity" title="SpendMate Home">
+      <div class="w-7 h-7 rounded-xl overflow-hidden shadow-xs border border-teal-500/30 shrink-0">
+        <img src="logo.png" alt="SpendMate Logo" class="w-full h-full object-cover"/>
+      </div>
+      <span class="font-display font-extrabold text-sm tracking-tight text-slate-900 dark:text-white">Spend<span class="text-teal-600 dark:text-teal-400">Mate</span></span>
+    </a>
+    <div class="flex items-center space-x-1.5 text-slate-500 dark:text-slate-400 text-xs font-semibold">
+      <span>9:41</span>
+      <span class="material-symbols-outlined text-[15px]">wifi</span>
+      <span class="material-symbols-outlined text-[17px]">battery_full</span>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CANVAS -->
+  <main class="flex-1 px-4 pt-4 pb-8 flex flex-col space-y-5">
+    
+    <!-- Brand Icon & Title -->
+    <section class="flex flex-col items-center text-center pt-2">
+      <div class="w-16 h-16 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center shadow-md mb-2.5 overflow-hidden">
+        <img src="logo.png" alt="SpendMate Logo" class="w-full h-full object-cover rounded-xl"/>
+      </div>
+      <h1 class="font-display font-extrabold text-2xl tracking-tight text-slate-900 dark:text-white">
+        SpendMate
+      </h1>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 font-medium">
+        Track &middot; Plan &middot; Save &middot; Personal Edition
+      </p>
+    </section>
+
+    <!-- Authentication Card (Buttons Removed, Clean Direct Form) -->
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-xs flex flex-col transition-colors">
+      
+      <!-- Greeting Block -->
+      <div class="mb-4">
+        <h2 id="auth-heading" class="font-display font-bold text-lg text-slate-900 dark:text-white tracking-tight">
+          Welcome back
+        </h2>
+        <p id="auth-subheading" class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+          Enter your email to access your personal expense tracker and monthly ledger.
+        </p>
+      </div>
+
+      <!-- Form Elements -->
+      <form class="flex flex-col space-y-4" id="auth-form">
+        
+        <!-- Input 1: Username or Email -->
+        <div class="flex flex-col space-y-1.5">
+          <label class="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center justify-between" for="personal-email">
+            <span>Username or Email Address</span>
+            <span class="text-[10px] text-teal-600 dark:text-teal-400 font-semibold">Personal Vault</span>
+          </label>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-3.5 text-slate-400 text-[18px] pointer-events-none">person</span>
+            <input autocomplete="username" class="w-full h-11 pl-10 pr-3.5 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-semibold placeholder:text-slate-400 focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500 transition-all" id="personal-email" placeholder="e.g. rahul_sharma or rahul.sharma@gmail.com" type="text" value="rahul.sharma@gmail.com"/>
+          </div>
+        </div>
+
+        <!-- Input 2: Password -->
+        <div class="flex flex-col space-y-1.5">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-semibold text-slate-700 dark:text-slate-300" for="password-input">Password</label>
+          </div>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-3.5 text-slate-400 text-[18px] pointer-events-none">lock</span>
+            <input autocomplete="current-password" class="w-full h-11 pl-10 pr-10 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-semibold placeholder:text-slate-400 focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500 transition-all tracking-wider" id="password-input" placeholder="••••••••" type="password" value="spendMate2024"/>
+            <button aria-label="Toggle password visibility" class="absolute right-3 p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 flex items-center justify-center rounded focus:outline-none cursor-pointer" id="toggle-password" type="button">
+              <span class="material-symbols-outlined text-[18px]" id="eye-icon">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Remember Me & Forgot Password Row -->
+        <div class="flex items-center justify-between pt-0.5">
+          <label class="flex items-center space-x-2 cursor-pointer select-none">
+            <input checked="" class="w-4 h-4 rounded border-slate-300 text-teal-600 focus:ring-0 focus:ring-offset-0 transition-colors" type="checkbox"/>
+            <span class="text-xs text-slate-600 dark:text-slate-400 font-medium">Remember me</span>
+          </label>
+          <button type="button" id="link-forgot-pw" class="text-xs text-teal-600 dark:text-teal-400 font-semibold hover:underline cursor-pointer" onclick="forgotPassword()">
+            Forgot password?
+          </button>
+        </div>
+
+        <!-- Primary CTA Button -->
+        <button id="btn-submit-auth" class="w-full h-11 mt-1 bg-teal-600 hover:bg-teal-500 active:scale-[0.98] text-white rounded-xl text-xs font-bold flex items-center justify-center space-x-2 shadow-xs transition-all cursor-pointer" type="submit">
+          <span>Log In to SpendMate</span>
+          <span class="material-symbols-outlined text-base">arrow_forward</span>
+        </button>
+
+        <!-- Divider -->
+        <div class="relative flex py-1.5 items-center">
+          <div class="flex-grow border-t border-slate-200 dark:border-slate-800"></div>
+          <span class="flex-shrink mx-3 text-[11px] text-slate-400 uppercase tracking-wider font-semibold">or continue with</span>
+          <div class="flex-grow border-t border-slate-200 dark:border-slate-800"></div>
+        </div>
+
+        <!-- Google SSO Button -->
+        <button id="btn-google-sso" onclick="loginWithGoogle()" class="w-full h-11 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700/80 active:scale-[0.98] border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl text-xs font-semibold flex items-center justify-center space-x-2.5 transition-all shadow-2xs cursor-pointer" type="button">
+          <!-- Google Multi-Color SVG -->
+          <svg class="w-4 h-4 shrink-0" viewbox="0 0 24 24">
+            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" fill="#FBBC05"></path>
+            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" fill="#EA4335"></path>
+          </svg>
+          <span>Continue with Google</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- Footer & Switch Link -->
+    <footer class="flex flex-col items-center text-center space-y-2 pt-1">
+      <p class="text-xs text-slate-500 dark:text-slate-400">
+        <span>Don't have an account?</span> 
+        <a href="signup.html" id="link-create-account" class="text-teal-600 dark:text-teal-400 font-bold hover:underline ml-0.5 cursor-pointer">
+          Create personal account
+        </a>
+      </p>
+      <p class="text-[11px] text-slate-400 max-w-[320px] leading-tight">
+        By signing in, you agree to SpendMate 
+        <a class="underline hover:text-slate-600 dark:hover:text-slate-300" href="about.html">Terms</a> &amp; 
+        <a class="underline hover:text-slate-600 dark:hover:text-slate-300" href="about.html">Privacy Policy</a>.
+      </p>
+    </footer>
+  </main>
+
+  <!-- Bottom Gesture Bar Buffer for Modern Android/iOS Frames -->
+  <div class="w-full flex justify-center pb-2 pt-1 select-none">
+    <div class="w-28 h-1 bg-slate-300 dark:bg-slate-700 rounded-full"></div>
+  </div>
+</div>
+
+<!-- Interactive JavaScript -->
+<script>
+  let isSignUp = false;
+  const authHeading = document.getElementById('auth-heading');
+  const authSubheading = document.getElementById('auth-subheading');
+  const btnSubmit = document.getElementById('btn-submit-auth');
+  const authSwitchLabel = document.getElementById('auth-switch-label');
+  const linkCreateAccount = document.getElementById('link-create-account');
+  const authForm = document.getElementById('auth-form');
+
+  function toggleAuthMode() {
+    isSignUp = !isSignUp;
+    if (isSignUp) {
+      if (authHeading) authHeading.textContent = "Create your account";
+      if (authSubheading) authSubheading.textContent = "Set up your personal expense vault and start tracking in seconds.";
+      if (btnSubmit) {
+        btnSubmit.innerHTML = '<span>Create SpendMate Account</span><span class="material-symbols-outlined text-base">arrow_forward</span>';
+      }
+      if (authSwitchLabel) authSwitchLabel.textContent = "Already have an account?";
+      if (linkCreateAccount) linkCreateAccount.textContent = "Sign in instead";
+    } else {
+      if (authHeading) authHeading.textContent = "Welcome back";
+      if (authSubheading) authSubheading.textContent = "Enter your email to access your personal expense tracker and monthly ledger.";
+      if (btnSubmit) {
+        btnSubmit.innerHTML = '<span>Log In to SpendMate</span><span class="material-symbols-outlined text-base">arrow_forward</span>';
+      }
+      if (authSwitchLabel) authSwitchLabel.textContent = "Don't have an account?";
+      if (linkCreateAccount) linkCreateAccount.textContent = "Create personal account";
+    }
+  }
+
+  // Password visibility toggle interaction
+  const passwordInput = document.getElementById('password-input');
+  const togglePasswordBtn = document.getElementById('toggle-password');
+  const eyeIcon = document.getElementById('eye-icon');
+
+  if (togglePasswordBtn && passwordInput && eyeIcon) {
+    togglePasswordBtn.addEventListener('click', () => {
+      const isPassword = passwordInput.getAttribute('type') === 'password';
+      passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
+      eyeIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+    });
+  }
+
+  // Form submit
+  if (authForm) {
+    authForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const identifierInput = document.getElementById('personal-email');
+      const identifier = identifierInput ? identifierInput.value.trim() : 'rahul.sharma@gmail.com';
+      
+      let name = 'Rahul Sharma';
+      let email = identifier;
+      if (identifier.includes('@')) {
+        const prefix = identifier.split('@')[0];
+        name = prefix.split(/[._]/).map(part => part.charAt(0).toUpperCase() + part.slice(1)).join(' ');
+      } else {
+        name = identifier;
+        email = `${identifier.toLowerCase().replace(/\s+/g, '.')}@gmail.com`;
+      }
+
+      if (window.SpendMateStore) {
+        window.SpendMateStore.updateUserProfile({ email, name });
+        window.SpendMateStore.showToast(isSignUp ? 'Account created! Welcome to SpendMate' : 'Welcome back, ' + name + '!');
+      }
+
+      setTimeout(() => {
+        window.location.href = 'index.html';
+      }, 300);
+    });
+  }
+
+  function loginWithGoogle() {
+    if (window.SpendMateStore) {
+      window.SpendMateStore.updateUserProfile({
+        name: 'Rahul Sharma',
+        email: 'rahul.sharma@gmail.com'
+      });
+      window.SpendMateStore.showToast('Signed in with Google!');
+    }
+    setTimeout(() => {
+      window.location.href = 'index.html';
+    }, 300);
+  }
+
+  function forgotPassword() {
+    const email = document.getElementById('personal-email')?.value || 'your email';
+    if (window.SpendMateStore) {
+      window.SpendMateStore.showToast('Reset link sent to ' + email);
+    } else {
+      alert('Reset link sent to ' + email);
+    }
+  }
+</script>
+</body>
+</html>

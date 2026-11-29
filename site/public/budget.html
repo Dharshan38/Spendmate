@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Budget Planner - SpendMate</title>
+<link rel="stylesheet" href="theme.css?v=5"/>
+<script src="theme.js"></script>
+<script src="store.js"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary": "#ffffff",
+            "error": "#ba1a1a",
+            "surface": "#f8f9ff",
+            "primary-container": "#008378",
+            "on-secondary-fixed-variant": "#005236",
+            "inverse-primary": "#6bd8cb",
+            "outline": "#6d7a77",
+            "on-secondary": "#ffffff",
+            "error-container": "#ffdad6",
+            "outline-variant": "#bcc9c6",
+            "on-surface-variant": "#3d4947",
+            "on-secondary-container": "#00714d",
+            "tertiary-fixed-dim": "#ffb77d",
+            "surface-tint": "#006a61",
+            "on-primary-fixed": "#00201d",
+            "on-background": "#0b1c30",
+            "surface-dim": "#cbdbf5",
+            "surface-variant": "#d3e4fe",
+            "primary": "#00685f",
+            "on-error": "#ffffff",
+            "surface-container-highest": "#d3e4fe",
+            "secondary-fixed-dim": "#4edea3",
+            "on-primary-fixed-variant": "#005049",
+            "inverse-on-surface": "#eaf1ff",
+            "on-tertiary-fixed-variant": "#6e3900",
+            "inverse-surface": "#213145",
+            "tertiary-container": "#b15f00",
+            "background": "#f8f9ff",
+            "on-surface": "#0b1c30",
+            "secondary": "#006c49",
+            "primary-fixed-dim": "#6bd8cb",
+            "on-tertiary-fixed": "#2f1500",
+            "on-tertiary-container": "#fffbff",
+            "on-primary-container": "#f4fffc",
+            "surface-container": "#e5eeff",
+            "primary-fixed": "#89f5e7",
+            "surface-container-low": "#eff4ff",
+            "surface-bright": "#f8f9ff",
+            "on-tertiary": "#ffffff",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-high": "#dce9ff",
+            "secondary-fixed": "#6ffbbe",
+            "on-error-container": "#93000a",
+            "tertiary": "#8d4b00",
+            "on-secondary-fixed": "#002113",
+            "secondary-container": "#6cf8bb",
+            "tertiary-fixed": "#ffdcc3"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "gutter": "0.75rem",
+            "margin": "1rem",
+            "space-md": "0.75rem",
+            "space-lg": "1rem"
+          },
+          "fontFamily": {
+            "label-md": ["Inter"],
+            "title-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "display": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "currency-item": ["Inter"],
+            "currency-display": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "title-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+            "title-lg": ["16px", {"lineHeight": "22px", "fontWeight": "600"}],
+            "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+            "display": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+            "currency-item": ["15px", {"lineHeight": "20px", "fontWeight": "600"}],
+            "currency-display": ["32px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "label-sm": ["11px", {"lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500"}],
+            "headline-md": ["22px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "title-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+            "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+            "headline-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+            "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700"}]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-[#F8FAFC] dark:bg-[#080E18] text-[#0F172A] dark:text-[#F8FAFC] antialiased min-h-screen flex justify-center selection:bg-teal-500/20">
+<div class="w-full max-w-[390px] min-h-screen bg-[#F8FAFC] dark:bg-[#0B1320] relative flex flex-col pb-28 shadow-2xl border-x border-slate-200/80 dark:border-slate-800/80">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 bg-white/90 dark:bg-[#0B1320]/90 backdrop-blur-md px-4 py-3 border-b border-slate-200/80 dark:border-slate-800/80 flex justify-between items-center transition-colors">
+<div class="flex items-center gap-2.5">
+  <a href="index.html" class="w-9 h-9 rounded-xl overflow-hidden shadow-xs border border-teal-500/30 shrink-0 flex items-center justify-center hover:scale-105 transition-transform" title="SpendMate Home">
+    <img src="logo.png" alt="SpendMate Logo" class="w-full h-full object-cover"/>
+  </a>
+  <div>
+    <h1 class="font-display font-extrabold text-base tracking-tight text-slate-900 dark:text-white leading-tight">Budget Planner</h1>
+    <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Monthly Allocations &middot; <span class="text-primary font-bold">October 2024</span></p>
+  </div>
+</div>
+<div class="flex items-center gap-2">
+<!-- Month Selector Pill -->
+<button id="monthSelectorBtn" class="flex items-center gap-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-2.5 py-1 rounded-full text-xs font-semibold text-slate-700 dark:text-slate-300 hover:border-slate-400 transition-colors">
+<span>Oct 2024</span>
+<span class="material-symbols-outlined text-[14px]">expand_more</span>
+</button>
+<!-- Add Category Button -->
+<button id="addCategoryBtn" aria-label="Add Category" class="flex items-center justify-center w-8 h-8 rounded-xl bg-primary hover:bg-teal-600 text-white active:scale-95 transition-all shadow-sm" title="Add New Category">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 px-margin pt-space-md pb-28 space-y-space-xl">
+<!-- Sub Navigation Pills (Made Small & Compact) -->
+<div class="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
+<a href="budget.html" class="px-2.5 py-1 rounded-full bg-teal-600 text-white text-[11px] font-bold whitespace-nowrap shadow-xs">Category Limits</a>
+<a href="goals.html" class="px-2.5 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white text-[11px] font-semibold whitespace-nowrap shadow-2xs transition-colors">Savings Goals (3)</a>
+<a href="recurring.html" class="px-2.5 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white text-[11px] font-semibold whitespace-nowrap shadow-2xs transition-colors">Recurring Bills (4)</a>
+</div>
+<!-- Card 1: Overall Monthly Budget Summary -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant/40 p-space-lg shadow-sm">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="text-label-md font-label-md text-on-surface-variant">Monthly Allocation</span>
+<span id="budget-total-alloc" class="text-label-md font-label-md text-on-surface-variant font-semibold">₹6,000 Total</span>
+</div>
+<div class="mb-3">
+<div class="text-label-sm font-label-sm text-on-surface-variant">Remaining to Spend</div>
+<div class="flex items-baseline gap-1 mt-0.5">
+<span id="budget-remaining-spend" class="text-currency-display font-currency-display text-primary">₹2,340</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">left</span>
+</div>
+</div>
+<!-- Linear Progress Bar -->
+<div class="space-y-1.5 mb-space-md">
+<div class="w-full bg-surface-container-high h-2.5 rounded-full overflow-hidden">
+<div id="budget-progress-bar" class="bg-primary h-full rounded-full transition-all duration-300" style="width: 61%;"></div>
+</div>
+<div class="flex justify-between items-center text-label-sm font-label-sm">
+<span id="budget-spent-label" class="text-on-surface-variant">₹3,660 spent</span>
+<span id="budget-util-label" class="text-primary font-semibold">61% utilized</span>
+</div>
+</div>
+<!-- Sub-stats Row -->
+<div class="pt-3 border-t border-outline-variant/20 flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary text-[16px]">calendar_today</span>
+<span id="budget-daily-pace" class="text-body-sm font-body-sm text-on-surface">₹78/day left (11 days)</span>
+</div>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-label-sm font-label-sm font-semibold">
+            On Track
+          </span>
+</div>
+</section>
+<!-- Card 2: Smart Alert / Warning Card -->
+<section class="bg-tertiary-fixed/30 border border-tertiary/40 rounded-xl p-space-md flex gap-3 items-start">
+<div class="w-8 h-8 rounded-lg bg-tertiary-fixed flex items-center justify-center text-tertiary flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px]">warning</span>
+</div>
+<div class="flex-1 space-y-1">
+<div class="flex items-center justify-between">
+<h2 class="text-title-md font-title-md text-on-surface">Approaching Limit</h2>
+<span class="text-label-sm font-label-sm text-tertiary font-semibold">Alert</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">
+            Food &amp; Dining budget is 80% used (₹500 left). Limit cafeteria splurges for the next 7 days.
+          </p>
+<div class="pt-1">
+<button id="adjustAlertLimitBtn" class="inline-flex items-center gap-1 text-label-md font-label-md text-tertiary font-semibold hover:underline">
+<span>Adjust Limit</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Section 3: Category Budgets Breakdown -->
+<section class="space-y-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Category Budgets</h2>
+<span class="px-2 py-0.5 text-label-sm font-label-sm rounded-full bg-surface-container-high text-on-surface-variant">5 Active</span>
+</div>
+<button id="editAllBtn" class="text-label-md font-label-md text-primary font-semibold hover:underline">Edit All</button>
+</div>
+<div id="category-budgets-container" class="space-y-space-sm">
+<!-- Category 1: Food & Dining -->
+<article class="bg-surface-container-lowest border border-outline-variant/40 rounded-xl p-space-md shadow-sm">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2.5">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed/40 text-tertiary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">restaurant</span>
+</div>
+<div>
+<h3 class="text-title-md font-title-md text-on-surface">Food &amp; Dining</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant">80% used • ₹500 left</p>
+</div>
+</div>
+<div class="text-right">
+<div class="text-currency-item font-currency-item text-on-surface">₹2,000</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant">of ₹2,500</div>
+</div>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-tertiary-container h-full rounded-full" style="width: 80%;"></div>
+</div>
+</article>
+<!-- Category 2: Transport & Metro -->
+<article class="bg-surface-container-lowest border border-outline-variant/40 rounded-xl p-space-md shadow-sm">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2.5">
+<div class="w-10 h-10 rounded-full bg-surface-container-high text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">directions_subway</span>
+</div>
+<div>
+<h3 class="text-title-md font-title-md text-on-surface">Transport &amp; Metro</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant">72% used • ₹280 left</p>
+</div>
+</div>
+<div class="text-right">
+<div class="text-currency-item font-currency-item text-on-surface">₹720</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant">of ₹1,000</div>
+</div>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 72%;"></div>
+</div>
+</article>
+<!-- Category 3: College & Books -->
+<article class="bg-surface-container-lowest border border-outline-variant/40 rounded-xl p-space-md shadow-sm">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2.5">
+<div class="w-10 h-10 rounded-full bg-surface-container-high text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+</div>
+<div>
+<h3 class="text-title-md font-title-md text-on-surface">College &amp; Books</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant">60% used • ₹320 left</p>
+</div>
+</div>
+<div class="text-right">
+<div class="text-currency-item font-currency-item text-on-surface">₹480</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant">of ₹800</div>
+</div>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 60%;"></div>
+</div>
+</article>
+<!-- Category 4: Entertainment & Outings -->
+<article class="bg-surface-container-lowest border border-outline-variant/40 rounded-xl p-space-md shadow-sm">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2.5">
+<div class="w-10 h-10 rounded-full bg-surface-container-high text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">sports_esports</span>
+</div>
+<div>
+<h3 class="text-title-md font-title-md text-on-surface">Entertainment &amp; Outings</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant">70% used • ₹150 left</p>
+</div>
+</div>
+<div class="text-right">
+<div class="text-currency-item font-currency-item text-on-surface">₹350</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant">of ₹500</div>
+</div>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 70%;"></div>
+</div>
+</article>
+<!-- Category 5: Shopping & Supplies -->
+<article class="bg-surface-container-lowest border border-outline-variant/40 rounded-xl p-space-md shadow-sm">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2.5">
+<div class="w-10 h-10 rounded-full bg-secondary-container/40 text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+</div>
+<div>
+<h3 class="text-title-md font-title-md text-on-surface">Shopping &amp; Supplies</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant">28% used • ₹290 left</p>
+</div>
+</div>
+<div class="text-right">
+<div class="text-currency-item font-currency-item text-on-surface">₹110</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant">of ₹400</div>
+</div>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 28%;"></div>
+</div>
+</article>
+</div>
+</section>
+<!-- Section 4: Quick Budget Actions -->
+<section class="space-y-space-sm pt-1">
+<h2 class="text-title-lg font-title-lg text-on-surface">Quick Budget Actions</h2>
+<div class="grid grid-cols-1 gap-space-sm">
+<!-- Action 1: Adjust Targets -->
+<button id="adjustTargetsBtn" class="w-full flex items-center justify-between p-space-md bg-surface-container-lowest border border-outline-variant/40 rounded-xl hover:bg-surface-container-low transition-colors duration-150 active:scale-[0.99] text-left">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+</div>
+<div>
+<div class="text-title-md font-title-md text-on-surface">Adjust Budget Targets</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant">Rebalance category allocations</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px]">chevron_right</span>
+</button>
+<!-- Action 2: Rollover Savings -->
+<button id="rolloverSavingsBtn" class="w-full flex items-center justify-between p-space-md bg-surface-container-lowest border border-outline-variant/40 rounded-xl hover:bg-surface-container-low transition-colors duration-150 active:scale-[0.99] text-left">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-secondary-container/40 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">savings</span>
+</div>
+<div>
+<div class="text-title-md font-title-md text-on-surface">Rollover Savings</div>
+<div class="text-body-sm font-body-sm text-secondary font-medium">Transfer unspent balance to savings goals</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px]">chevron_right</span>
+</button>
+</div>
+</section>
+</main>
+<nav aria-label="Bottom Navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 max-w-[390px] w-full z-40 flex justify-around items-center px-3 h-16 bg-white/95 dark:bg-[#0B1320]/95 backdrop-blur-md border-t border-slate-200/80 dark:border-slate-800/80 shadow-lg">
+  <!-- 1. Home -->
+  <a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-primary transition-colors px-3 py-1" href="index.html">
+    <span class="material-symbols-outlined text-[22px]">home</span>
+    <span class="text-[11px] font-medium mt-0.5">Home</span>
+  </a>
+  <!-- 2. Expenses -->
+  <a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-primary transition-colors px-3 py-1" href="expenses.html">
+    <span class="material-symbols-outlined text-[22px]">receipt_long</span>
+    <span class="text-[11px] font-medium mt-0.5">Expenses</span>
+  </a>
+  <!-- 3. Analytics -->
+  <a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-primary transition-colors px-3 py-1" href="analytics.html">
+    <span class="material-symbols-outlined text-[22px]">bar_chart</span>
+    <span class="text-[11px] font-medium mt-0.5">Analytics</span>
+  </a>
+  <!-- 4. Budget (ACTIVE) -->
+  <a class="flex flex-col items-center justify-center text-primary px-3 py-1 font-bold" href="budget.html">
+    <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+    <span class="text-[11px] font-bold mt-0.5">Budget</span>
+  </a>
+  <!-- 5. Profile -->
+  <a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-primary transition-colors px-3 py-1" href="profile.html">
+    <span class="material-symbols-outlined text-[22px]">person</span>
+    <span class="text-[11px] font-medium mt-0.5">Profile</span>
+  </a>
+</nav>
+</div>
+
+  <!-- 1. ADJUST BUDGET TARGETS MODAL -->
+  <div id="adjustTargetsModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 hidden">
+    <div class="bg-surface-container-lowest dark:bg-[#121c2b] rounded-2xl p-5 border border-outline-variant/40 dark:border-slate-800 shadow-2xl w-full max-w-sm space-y-4 max-h-[90vh] flex flex-col">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between border-b border-outline-variant/20 pb-3 shrink-0">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-teal-50 dark:bg-teal-950/50 text-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">tune</span>
+          </div>
+          <div>
+            <h3 class="font-title-lg font-bold text-on-surface">Adjust Budget Targets</h3>
+            <p class="text-[11px] text-on-surface-variant">Rebalance category allocations</p>
+          </div>
+        </div>
+        <button id="closeAdjustModalBtn" type="button" class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <!-- Modal Body (Scrollable) -->
+      <div class="overflow-y-auto space-y-3.5 pr-1 flex-1">
+        <!-- Monthly Budget Total -->
+        <div>
+          <label class="text-xs font-semibold text-on-surface-variant block mb-1">Total Monthly Budget (₹)</label>
+          <div class="relative">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-primary font-bold text-sm">₹</span>
+            <input id="modalTotalMonthlyBudget" type="number" class="w-full pl-7 pr-3 py-2 rounded-xl bg-surface-container-low dark:bg-slate-900 border border-outline-variant/30 text-on-surface font-bold text-sm focus:outline-none focus:border-primary" value="6000"/>
+          </div>
+        </div>
+
+        <!-- Category Inputs Container -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="text-xs font-semibold text-on-surface-variant">Category Allocations (₹)</label>
+            <span class="text-[10px] text-primary font-semibold">Live Rebalance</span>
+          </div>
+          <div id="modalCategoryList" class="space-y-2">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- Total Allocations Counter -->
+        <div class="p-3 rounded-xl bg-surface-container-low dark:bg-slate-900/60 border border-outline-variant/20 flex items-center justify-between text-xs">
+          <span class="text-on-surface-variant font-medium">Allocated Sum:</span>
+          <div class="flex items-center gap-1.5 font-bold">
+            <span id="modalAllocatedSum" class="text-primary tabular-nums">₹0</span>
+            <span id="modalBufferBadge" class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200">Buffer</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="pt-2 border-t border-outline-variant/20 flex items-center gap-2 shrink-0">
+        <button id="cancelAdjustModalBtn" type="button" class="flex-1 py-2.5 rounded-xl border border-outline-variant/30 text-on-surface-variant hover:bg-surface-container-low text-xs font-semibold transition-all cursor-pointer">
+          Cancel
+        </button>
+        <button id="saveAdjustTargetsBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-primary hover:bg-primary-container text-white text-xs font-semibold shadow-xs transition-all active:scale-95 cursor-pointer">
+          Save Targets
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. ROLLOVER SAVINGS MODAL -->
+  <div id="rolloverSavingsModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 hidden">
+    <div class="bg-surface-container-lowest dark:bg-[#121c2b] rounded-2xl p-5 border border-outline-variant/40 dark:border-slate-800 shadow-2xl w-full max-w-sm space-y-4 max-h-[90vh] flex flex-col">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between border-b border-outline-variant/20 pb-3 shrink-0">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-secondary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">savings</span>
+          </div>
+          <div>
+            <h3 class="font-title-lg font-bold text-on-surface">Rollover Savings</h3>
+            <p class="text-[11px] text-on-surface-variant">Lock unspent budget into your goals</p>
+          </div>
+        </div>
+        <button id="closeRolloverModalBtn" type="button" class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="overflow-y-auto space-y-3.5 pr-1 flex-1">
+        <!-- Unspent Surplus Banner -->
+        <div class="p-3.5 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800">
+          <span class="text-[11px] font-semibold text-emerald-800 dark:text-emerald-300 uppercase tracking-wide block">Available Remaining Balance</span>
+          <div class="flex items-baseline gap-1 mt-0.5">
+            <span class="text-2xl font-bold font-display text-emerald-700 dark:text-emerald-300">₹</span>
+            <span id="rolloverAvailableBalance" class="text-2xl font-bold font-display text-emerald-700 dark:text-emerald-300 tabular-nums">2,340</span>
+          </div>
+          <p class="text-[11px] text-emerald-800/80 dark:text-emerald-300/80 mt-1">
+            Transfer this surplus into a personal savings goal to maintain disciplined growth.
+          </p>
+        </div>
+
+        <!-- Rollover Amount Input -->
+        <div>
+          <label class="text-xs font-semibold text-on-surface-variant block mb-1">Amount to Rollover (₹)</label>
+          <div class="relative">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-primary font-bold text-sm">₹</span>
+            <input id="rolloverAmountInput" type="number" class="w-full pl-7 pr-3 py-2 rounded-xl bg-surface-container-low dark:bg-slate-900 border border-outline-variant/30 text-on-surface font-bold text-sm focus:outline-none focus:border-primary" value="500"/>
+          </div>
+          <!-- Quick Preset Chips -->
+          <div class="flex items-center gap-1.5 mt-2">
+            <button type="button" class="rollover-chip px-2.5 py-1 rounded-lg bg-surface-container text-on-surface-variant text-[11px] font-semibold hover:bg-primary/20 hover:text-primary transition-colors cursor-pointer" data-amount="250">+₹250</button>
+            <button type="button" class="rollover-chip px-2.5 py-1 rounded-lg bg-surface-container text-on-surface-variant text-[11px] font-semibold hover:bg-primary/20 hover:text-primary transition-colors cursor-pointer" data-amount="500">+₹500</button>
+            <button type="button" class="rollover-chip px-2.5 py-1 rounded-lg bg-surface-container text-on-surface-variant text-[11px] font-semibold hover:bg-primary/20 hover:text-primary transition-colors cursor-pointer" data-amount="1000">+₹1,000</button>
+            <button type="button" id="rolloverMaxBtn" class="px-2.5 py-1 rounded-lg bg-surface-container text-on-surface-variant text-[11px] font-semibold hover:bg-primary/20 hover:text-primary transition-colors cursor-pointer">Max</button>
+          </div>
+        </div>
+
+        <!-- Destination Goal Selector -->
+        <div>
+          <label class="text-xs font-semibold text-on-surface-variant block mb-1.5">Select Savings Goal</label>
+          <div id="rolloverGoalList" class="space-y-2">
+            <!-- Dynamically populated list of goals -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="pt-2 border-t border-outline-variant/20 flex items-center gap-2 shrink-0">
+        <button id="cancelRolloverModalBtn" type="button" class="flex-1 py-2.5 rounded-xl border border-outline-variant/30 text-on-surface-variant hover:bg-surface-container-low text-xs font-semibold transition-all cursor-pointer">
+          Cancel
+        </button>
+        <button id="confirmRolloverBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-secondary hover:bg-secondary/90 text-white text-xs font-semibold shadow-xs transition-all active:scale-95 cursor-pointer">
+          Transfer to Goal
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. ADD CATEGORY BUDGET MODAL -->
+  <div id="addCategoryModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+    <div class="bg-surface-container-lowest rounded-2xl w-full max-w-sm border border-outline-variant/40 shadow-xl p-5 flex flex-col gap-4 animate-in fade-in zoom-in-95 duration-150">
+      <div class="flex items-center justify-between border-b border-outline-variant/20 pb-3">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">add_circle</span>
+          </div>
+          <div>
+            <h3 class="text-title-md font-bold text-on-surface">Add Category Budget</h3>
+            <p class="text-xs text-on-surface-variant">Set monthly spending limit</p>
+          </div>
+        </div>
+        <button id="closeAddCategoryModalBtn" type="button" class="text-on-surface-variant hover:text-on-surface p-1 rounded-full cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <div class="space-y-3.5">
+        <div>
+          <label class="text-xs font-semibold text-on-surface-variant block mb-1">Category Name</label>
+          <input id="newCatNameInput" type="text" placeholder="e.g. Groceries, Gym, Subscriptions" class="w-full px-3 py-2 rounded-xl bg-surface-container-low border border-outline-variant/30 text-on-surface text-xs font-semibold focus:outline-none focus:border-primary"/>
+          <div class="flex flex-wrap gap-1 mt-2" id="quickCatPresets">
+            <button type="button" class="quick-preset-chip px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant text-[10px] font-semibold hover:bg-primary/20 hover:text-primary transition-colors cursor-pointer" data-cat="Groceries" data-icon="local_mall">+ Groceries</button>
+            <button type="button" class="quick-preset-chip px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant text-[10px] font-semibold hover:bg-primary/20 hover:text-primary transition-colors cursor-pointer" data-cat="Gym & Health" data-icon="fitness_center">+ Gym & Health</button>
+            <button type="button" class="quick-preset-chip px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant text-[10px] font-semibold hover:bg-primary/20 hover:text-primary transition-colors cursor-pointer" data-cat="Subscriptions" data-icon="subscriptions">+ Subscriptions</button>
+            <button type="button" class="quick-preset-chip px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant text-[10px] font-semibold hover:bg-primary/20 hover:text-primary transition-colors cursor-pointer" data-cat="Travel & Fuel" data-icon="flight">+ Travel & Fuel</button>
+            <button type="button" class="quick-preset-chip px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant text-[10px] font-semibold hover:bg-primary/20 hover:text-primary transition-colors cursor-pointer" data-cat="Cafe & Snacks" data-icon="local_cafe">+ Cafe & Snacks</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="text-xs font-semibold text-on-surface-variant block mb-1">Monthly Budget Limit (₹)</label>
+          <div class="relative">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-primary font-bold text-sm">₹</span>
+            <input id="newCatAmountInput" type="number" placeholder="500" value="500" class="w-full pl-7 pr-3 py-2 rounded-xl bg-surface-container-low border border-outline-variant/30 text-on-surface font-bold text-sm focus:outline-none focus:border-primary"/>
+          </div>
+          <div class="flex items-center gap-1.5 mt-2">
+            <button type="button" class="new-cat-chip px-2 py-0.5 rounded-lg bg-surface-container text-on-surface-variant text-[10px] font-semibold hover:bg-primary/20 hover:text-primary transition-colors cursor-pointer" data-amt="300">₹300</button>
+            <button type="button" class="new-cat-chip px-2 py-0.5 rounded-lg bg-surface-container text-on-surface-variant text-[10px] font-semibold hover:bg-primary/20 hover:text-primary transition-colors cursor-pointer" data-amt="500">₹500</button>
+            <button type="button" class="new-cat-chip px-2 py-0.5 rounded-lg bg-surface-container text-on-surface-variant text-[10px] font-semibold hover:bg-primary/20 hover:text-primary transition-colors cursor-pointer" data-amt="1000">₹1,000</button>
+            <button type="button" class="new-cat-chip px-2 py-0.5 rounded-lg bg-surface-container text-on-surface-variant text-[10px] font-semibold hover:bg-primary/20 hover:text-primary transition-colors cursor-pointer" data-amt="1500">₹1,500</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="text-xs font-semibold text-on-surface-variant block mb-1">Select Icon</label>
+          <div class="flex items-center gap-2 overflow-x-auto py-1 no-scrollbar" id="newCatIconSelector">
+            <button type="button" class="cat-icon-opt w-9 h-9 rounded-xl border border-primary bg-primary/10 text-primary flex items-center justify-center shrink-0 cursor-pointer" data-icon="restaurant"><span class="material-symbols-outlined text-[18px]">restaurant</span></button>
+            <button type="button" class="cat-icon-opt w-9 h-9 rounded-xl border border-outline-variant/30 text-on-surface-variant flex items-center justify-center shrink-0 cursor-pointer" data-icon="shopping_bag"><span class="material-symbols-outlined text-[18px]">shopping_bag</span></button>
+            <button type="button" class="cat-icon-opt w-9 h-9 rounded-xl border border-outline-variant/30 text-on-surface-variant flex items-center justify-center shrink-0 cursor-pointer" data-icon="fitness_center"><span class="material-symbols-outlined text-[18px]">fitness_center</span></button>
+            <button type="button" class="cat-icon-opt w-9 h-9 rounded-xl border border-outline-variant/30 text-on-surface-variant flex items-center justify-center shrink-0 cursor-pointer" data-icon="subscriptions"><span class="material-symbols-outlined text-[18px]">subscriptions</span></button>
+            <button type="button" class="cat-icon-opt w-9 h-9 rounded-xl border border-outline-variant/30 text-on-surface-variant flex items-center justify-center shrink-0 cursor-pointer" data-icon="flight"><span class="material-symbols-outlined text-[18px]">flight</span></button>
+            <button type="button" class="cat-icon-opt w-9 h-9 rounded-xl border border-outline-variant/30 text-on-surface-variant flex items-center justify-center shrink-0 cursor-pointer" data-icon="local_cafe"><span class="material-symbols-outlined text-[18px]">local_cafe</span></button>
+            <button type="button" class="cat-icon-opt w-9 h-9 rounded-xl border border-outline-variant/30 text-on-surface-variant flex items-center justify-center shrink-0 cursor-pointer" data-icon="devices"><span class="material-symbols-outlined text-[18px]">devices</span></button>
+            <button type="button" class="cat-icon-opt w-9 h-9 rounded-xl border border-outline-variant/30 text-on-surface-variant flex items-center justify-center shrink-0 cursor-pointer" data-icon="school"><span class="material-symbols-outlined text-[18px]">school</span></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="pt-2 border-t border-outline-variant/20 flex items-center gap-2 shrink-0">
+        <button id="cancelAddCategoryModalBtn" type="button" class="flex-1 py-2.5 rounded-xl border border-outline-variant/30 text-on-surface-variant hover:bg-surface-container-low text-xs font-semibold transition-all cursor-pointer">
+          Cancel
+        </button>
+        <button id="saveNewCategoryBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-on-primary text-xs font-semibold shadow-xs transition-all active:scale-95 cursor-pointer">
+          Add to Budget
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Budget Planner Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!window.SpendMateStore) return;
+
+      const CATEGORY_META = {
+        'Food & Dining': { icon: 'restaurant', color: '#D97706', bg: 'bg-amber-50 dark:bg-amber-950/40', text: 'text-amber-600 dark:text-amber-400' },
+        'Transport & Metro': { icon: 'directions_subway', color: '#0D9488', bg: 'bg-teal-50 dark:bg-teal-950/40', text: 'text-primary' },
+        'College & Books': { icon: 'menu_book', color: '#6366F1', bg: 'bg-indigo-50 dark:bg-indigo-950/40', text: 'text-indigo-600 dark:text-indigo-400' },
+        'Entertainment & Outings': { icon: 'sports_esports', color: '#8B5CF6', bg: 'bg-purple-50 dark:bg-purple-950/40', text: 'text-purple-600 dark:text-purple-400' },
+        'Shopping & Supplies': { icon: 'shopping_bag', color: '#10B981', bg: 'bg-emerald-50 dark:bg-emerald-950/40', text: 'text-secondary' },
+        'Medical & Fitness': { icon: 'medical_services', color: '#EC4899', bg: 'bg-pink-50 dark:bg-pink-950/40', text: 'text-pink-600 dark:text-pink-400' }
+      };
+
+      // 1. Render Top Budget Stats
+      function renderBudgetStats() {
+        const stats = window.SpendMateStore.getStats();
+
+        const totalAllocEl = document.getElementById('budget-total-alloc');
+        const remSpendEl = document.getElementById('budget-remaining-spend');
+        const progressBar = document.getElementById('budget-progress-bar');
+        const spentLabel = document.getElementById('budget-spent-label');
+        const utilLabel = document.getElementById('budget-util-label');
+        const dailyPaceEl = document.getElementById('budget-daily-pace');
+
+        if (totalAllocEl) totalAllocEl.textContent = '₹' + stats.monthlyBudget.toLocaleString() + ' Total';
+        if (remSpendEl) remSpendEl.textContent = '₹' + stats.remainingBalance.toLocaleString();
+        if (progressBar) progressBar.style.width = stats.utilizationPct + '%';
+        if (spentLabel) spentLabel.textContent = '₹' + stats.totalSpent.toLocaleString() + ' spent';
+        if (utilLabel) utilLabel.textContent = stats.utilizationPct + '% utilized';
+        if (dailyPaceEl) dailyPaceEl.textContent = `₹${stats.dailyPace}/day left (${stats.daysLeft} days)`;
+      }
+
+      // 2. Render Category Budgets Dynamically
+      function renderCategoryBudgets() {
+        const container = document.getElementById('category-budgets-container');
+        if (!container) return;
+
+        const categoryBudgets = window.SpendMateStore.getCategoryBudgets();
+        const data = window.SpendMateStore.getData();
+
+        // Calculate spending per category
+        const spentMap = {};
+        (data.expenses || []).forEach(item => {
+          const cat = item.category || 'Other';
+          // normalize common names
+          let key = 'Food & Dining';
+          if (cat.includes('Food') || cat.includes('Dining') || cat.includes('Canteen')) key = 'Food & Dining';
+          else if (cat.includes('Transit') || cat.includes('Metro') || cat.includes('Transport')) key = 'Transport & Metro';
+          else if (cat.includes('College') || cat.includes('Print') || cat.includes('Book')) key = 'College & Books';
+          else if (cat.includes('Shopping')) key = 'Shopping & Supplies';
+          else if (cat.includes('Movie') || cat.includes('Entertainment')) key = 'Entertainment & Outings';
+          else if (cat.includes('Medical') || cat.includes('Fitness')) key = 'Medical & Fitness';
+
+          spentMap[key] = (spentMap[key] || 0) + (Number(item.amount) || 0);
+        });
+
+        // Default fallback spent numbers for demo display if fresh
+        const fallbackSpent = {
+          'Food & Dining': 2000,
+          'Transport & Metro': 720,
+          'College & Books': 480,
+          'Entertainment & Outings': 350,
+          'Shopping & Supplies': 110,
+          'Medical & Fitness': 180
+        };
+
+        let html = '';
+        Object.keys(categoryBudgets).forEach(catName => {
+          const limit = Number(categoryBudgets[catName]) || 500;
+          const spent = spentMap[catName] !== undefined ? spentMap[catName] : (fallbackSpent[catName] || 0);
+          const pct = Math.min(100, Math.round((spent / limit) * 100));
+          const remaining = Math.max(0, limit - spent);
+          const meta = CATEGORY_META[catName] || { icon: 'category', bg: 'bg-slate-100', text: 'text-primary' };
+
+          const isWarning = pct >= 80;
+          const barColor = isWarning ? 'bg-amber-500' : 'bg-primary';
+
+          html += `
+            <article class="bg-surface-container-lowest border border-outline-variant/40 rounded-xl p-space-md shadow-sm transition-all hover:border-primary/40">
+              <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-10 h-10 rounded-full ${meta.bg} ${meta.text} flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[20px]">${meta.icon}</span>
+                  </div>
+                  <div>
+                    <h3 class="text-title-md font-title-md text-on-surface font-semibold">${catName}</h3>
+                    <p class="text-body-sm font-body-sm text-on-surface-variant">${pct}% used &bull; ₹${remaining.toLocaleString()} left</p>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <div class="text-currency-item font-currency-item text-on-surface font-bold">₹${spent.toLocaleString()}</div>
+                  <div class="text-label-sm font-label-sm text-on-surface-variant">of ₹${limit.toLocaleString()}</div>
+                </div>
+              </div>
+              <div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+                <div class="${barColor} h-full rounded-full transition-all duration-500" style="width: ${pct}%;"></div>
+              </div>
+            </article>
+          `;
+        });
+
+        container.innerHTML = html;
+      }
+
+      // Initial Render
+      renderBudgetStats();
+      renderCategoryBudgets();
+
+      // 3. ADJUST BUDGET TARGETS MODAL LOGIC
+      const adjustModal = document.getElementById('adjustTargetsModal');
+      const closeAdjustBtn = document.getElementById('closeAdjustModalBtn');
+      const cancelAdjustBtn = document.getElementById('cancelAdjustModalBtn');
+      const saveAdjustBtn = document.getElementById('saveAdjustTargetsBtn');
+      const modalTotalBudgetInput = document.getElementById('modalTotalMonthlyBudget');
+      const modalCategoryList = document.getElementById('modalCategoryList');
+      const modalAllocatedSum = document.getElementById('modalAllocatedSum');
+      const modalBufferBadge = document.getElementById('modalBufferBadge');
+
+      function recalculateModalSum() {
+        let sum = 0;
+        document.querySelectorAll('.modal-cat-input').forEach(inp => {
+          sum += parseFloat(inp.value) || 0;
+        });
+        const totalBudget = parseFloat(modalTotalBudgetInput.value) || 0;
+        const diff = totalBudget - sum;
+
+        modalAllocatedSum.textContent = `₹${sum.toLocaleString()}`;
+        if (diff >= 0) {
+          modalBufferBadge.textContent = `₹${diff.toLocaleString()} Buffer`;
+          modalBufferBadge.className = 'text-[10px] px-1.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200';
+        } else {
+          modalBufferBadge.textContent = `₹${Math.abs(diff).toLocaleString()} Exceeded`;
+          modalBufferBadge.className = 'text-[10px] px-1.5 py-0.5 rounded bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200';
+        }
+      }
+
+      function openAdjustTargetsModal() {
+        const data = window.SpendMateStore.getData();
+        const currentBudgets = window.SpendMateStore.getCategoryBudgets();
+        const monthlyBudget = data.user.monthlyBudget || 6000;
+
+        modalTotalBudgetInput.value = monthlyBudget;
+
+        // Build list
+        let html = '';
+        Object.keys(currentBudgets).forEach(catName => {
+          const limit = currentBudgets[catName] || 500;
+          const meta = CATEGORY_META[catName] || { icon: 'tune', bg: 'bg-teal-50', text: 'text-primary' };
+
+          html += `
+            <div class="flex items-center justify-between p-2 rounded-xl bg-surface-container-low dark:bg-slate-900 border border-outline-variant/20">
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-lg ${meta.bg} ${meta.text} flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[18px]">${meta.icon}</span>
+                </div>
+                <span class="text-xs font-semibold text-on-surface">${catName}</span>
+              </div>
+              <div class="relative w-28">
+                <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-primary text-xs font-bold">₹</span>
+                <input type="number" data-cat="${catName}" class="modal-cat-input w-full pl-6 pr-2 py-1.5 rounded-lg bg-surface-container-lowest dark:bg-[#121c2b] border border-outline-variant/30 text-on-surface font-semibold text-xs text-right focus:outline-none focus:border-primary" value="${limit}"/>
+              </div>
+            </div>
+          `;
+        });
+
+        modalCategoryList.innerHTML = html;
+
+        // Attach input listeners
+        document.querySelectorAll('.modal-cat-input').forEach(inp => {
+          inp.addEventListener('input', recalculateModalSum);
+        });
+        modalTotalBudgetInput.addEventListener('input', recalculateModalSum);
+
+        recalculateModalSum();
+        adjustModal.classList.remove('hidden');
+      }
+
+      function closeAdjustTargetsModal() {
+        adjustModal.classList.add('hidden');
+      }
+
+      // Save adjustments
+      saveAdjustBtn?.addEventListener('click', () => {
+        const newTotal = parseFloat(modalTotalBudgetInput.value);
+        if (isNaN(newTotal) || newTotal <= 0) {
+          alert('Please enter a valid total monthly budget.');
+          return;
+        }
+
+        const newCategoryBudgets = {};
+        document.querySelectorAll('.modal-cat-input').forEach(inp => {
+          const cat = inp.dataset.cat;
+          const val = parseFloat(inp.value) || 0;
+          newCategoryBudgets[cat] = val;
+        });
+
+        window.SpendMateStore.updateUserProfile({ monthlyBudget: newTotal });
+        window.SpendMateStore.setCategoryBudgets(newCategoryBudgets);
+
+        closeAdjustTargetsModal();
+        renderBudgetStats();
+        renderCategoryBudgets();
+        window.SpendMateStore.showToast(`✅ Budget targets successfully updated! Total: ₹${newTotal.toLocaleString()}`);
+      });
+
+      document.getElementById('adjustTargetsBtn')?.addEventListener('click', openAdjustTargetsModal);
+      document.getElementById('editAllBtn')?.addEventListener('click', openAdjustTargetsModal);
+      document.getElementById('adjustAlertLimitBtn')?.addEventListener('click', openAdjustTargetsModal);
+      closeAdjustBtn?.addEventListener('click', closeAdjustTargetsModal);
+      cancelAdjustBtn?.addEventListener('click', closeAdjustTargetsModal);
+
+      // 4. ROLLOVER SAVINGS MODAL LOGIC
+      const rolloverModal = document.getElementById('rolloverSavingsModal');
+      const closeRolloverBtn = document.getElementById('closeRolloverModalBtn');
+      const cancelRolloverBtn = document.getElementById('cancelRolloverModalBtn');
+      const confirmRolloverBtn = document.getElementById('confirmRolloverBtn');
+      const rolloverAvailableBalEl = document.getElementById('rolloverAvailableBalance');
+      const rolloverAmountInput = document.getElementById('rolloverAmountInput');
+      const rolloverGoalList = document.getElementById('rolloverGoalList');
+      const rolloverMaxBtn = document.getElementById('rolloverMaxBtn');
+
+      let selectedGoalId = null;
+
+      function openRolloverSavingsModal() {
+        const stats = window.SpendMateStore.getStats();
+        const data = window.SpendMateStore.getData();
+        const goals = data.goals || [];
+
+        const remBal = stats.remainingBalance || 0;
+        rolloverAvailableBalEl.textContent = remBal.toLocaleString();
+        rolloverAmountInput.value = Math.min(500, remBal);
+        rolloverAmountInput.max = remBal;
+
+        // Render Goals list
+        if (goals.length === 0) {
+          rolloverGoalList.innerHTML = `<div class="p-3 text-center text-xs text-on-surface-variant">No savings goals found. Create one in Savings Goals tab.</div>`;
+        } else {
+          selectedGoalId = goals[0].id;
+          rolloverGoalList.innerHTML = goals.map((g, idx) => {
+            const isChecked = idx === 0 ? 'checked' : '';
+            const pct = Math.min(100, Math.round(((Number(g.saved) || 0) / (Number(g.target) || 1)) * 100));
+            return `
+              <label class="flex items-center justify-between p-3 rounded-xl border border-outline-variant/30 hover:border-secondary/60 bg-surface-container-low dark:bg-slate-900 cursor-pointer transition-all">
+                <div class="flex items-center gap-2.5">
+                  <input type="radio" name="rolloverGoal" value="${g.id}" ${isChecked} class="text-secondary focus:ring-secondary"/>
+                  <div>
+                    <span class="text-xs font-bold text-on-surface block">${g.title}</span>
+                    <span class="text-[11px] text-on-surface-variant font-medium">₹${(Number(g.saved) || 0).toLocaleString()} of ₹${(Number(g.target) || 0).toLocaleString()} (${pct}%)</span>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-secondary text-[20px]">${g.icon || 'savings'}</span>
+              </label>
+            `;
+          }).join('');
+
+          // Radio selection handler
+          document.querySelectorAll('input[name="rolloverGoal"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+              selectedGoalId = e.target.value;
+            });
+          });
+        }
+
+        rolloverModal.classList.remove('hidden');
+      }
+
+      function closeRolloverSavingsModal() {
+        rolloverModal.classList.add('hidden');
+      }
+
+      // Quick amount chips
+      document.querySelectorAll('.rollover-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const amt = parseFloat(btn.dataset.amount);
+          const stats = window.SpendMateStore.getStats();
+          const rem = stats.remainingBalance || 0;
+          rolloverAmountInput.value = Math.min(amt, rem);
+        });
+      });
+
+      rolloverMaxBtn?.addEventListener('click', () => {
+        const stats = window.SpendMateStore.getStats();
+        rolloverAmountInput.value = stats.remainingBalance || 0;
+      });
+
+      confirmRolloverBtn?.addEventListener('click', () => {
+        const amt = parseFloat(rolloverAmountInput.value);
+        if (isNaN(amt) || amt <= 0) {
+          alert('Please enter a valid amount to rollover.');
+          return;
+        }
+
+        const stats = window.SpendMateStore.getStats();
+        if (amt > stats.remainingBalance) {
+          alert(`Amount exceeds available balance of ₹${stats.remainingBalance.toLocaleString()}`);
+          return;
+        }
+
+        if (!selectedGoalId) {
+          alert('Please select a destination savings goal.');
+          return;
+        }
+
+        const data = window.SpendMateStore.getData();
+        const goal = data.goals.find(g => g.id === selectedGoalId);
+        const goalName = goal ? goal.title : 'Savings Goal';
+
+        window.SpendMateStore.addSavings(selectedGoalId, amt);
+        closeRolloverSavingsModal();
+        renderBudgetStats();
+        window.SpendMateStore.showToast(`🎉 Successfully rolled over ₹${amt.toLocaleString()} into "${goalName}"!`);
+      });
+
+      document.getElementById('rolloverSavingsBtn')?.addEventListener('click', openRolloverSavingsModal);
+      closeRolloverBtn?.addEventListener('click', closeRolloverSavingsModal);
+      cancelRolloverBtn?.addEventListener('click', closeRolloverSavingsModal);
+
+      // 5. ADD CATEGORY MODAL LOGIC (+ Button in header)
+      const addCategoryModal = document.getElementById('addCategoryModal');
+      const addCategoryBtn = document.getElementById('addCategoryBtn');
+      const closeAddCategoryModalBtn = document.getElementById('closeAddCategoryModalBtn');
+      const cancelAddCategoryModalBtn = document.getElementById('cancelAddCategoryModalBtn');
+      const saveNewCategoryBtn = document.getElementById('saveNewCategoryBtn');
+      const newCatNameInput = document.getElementById('newCatNameInput');
+      const newCatAmountInput = document.getElementById('newCatAmountInput');
+      let selectedCatIcon = 'restaurant';
+
+      function openAddCategoryModal() {
+        if (!addCategoryModal) return;
+        newCatNameInput.value = '';
+        newCatAmountInput.value = '500';
+        addCategoryModal.classList.remove('hidden');
+        setTimeout(() => newCatNameInput?.focus(), 100);
+      }
+
+      function closeAddCategoryModal() {
+        if (!addCategoryModal) return;
+        addCategoryModal.classList.add('hidden');
+      }
+
+      addCategoryBtn?.addEventListener('click', openAddCategoryModal);
+      closeAddCategoryModalBtn?.addEventListener('click', closeAddCategoryModal);
+      cancelAddCategoryModalBtn?.addEventListener('click', closeAddCategoryModal);
+
+      // Quick preset chips
+      document.querySelectorAll('.quick-preset-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          newCatNameInput.value = chip.dataset.cat;
+          if (chip.dataset.icon) {
+            selectedCatIcon = chip.dataset.icon;
+            updateIconSelection();
+          }
+        });
+      });
+
+      // Quick amount chips
+      document.querySelectorAll('.new-cat-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          newCatAmountInput.value = chip.dataset.amt;
+        });
+      });
+
+      // Icon selection
+      function updateIconSelection() {
+        document.querySelectorAll('.cat-icon-opt').forEach(opt => {
+          if (opt.dataset.icon === selectedCatIcon) {
+            opt.className = 'cat-icon-opt w-9 h-9 rounded-xl border-2 border-primary bg-primary/10 text-primary flex items-center justify-center shrink-0 cursor-pointer shadow-xs';
+          } else {
+            opt.className = 'cat-icon-opt w-9 h-9 rounded-xl border border-outline-variant/30 text-on-surface-variant flex items-center justify-center shrink-0 cursor-pointer hover:border-primary/50';
+          }
+        });
+      }
+
+      document.querySelectorAll('.cat-icon-opt').forEach(opt => {
+        opt.addEventListener('click', () => {
+          selectedCatIcon = opt.dataset.icon;
+          updateIconSelection();
+        });
+      });
+
+      // Save category to store
+      saveNewCategoryBtn?.addEventListener('click', () => {
+        const catName = newCatNameInput.value.trim();
+        const amt = parseFloat(newCatAmountInput.value);
+
+        if (!catName) {
+          alert('Please enter a category name.');
+          newCatNameInput.focus();
+          return;
+        }
+
+        if (isNaN(amt) || amt <= 0) {
+          alert('Please enter a valid budget amount.');
+          newCatAmountInput.focus();
+          return;
+        }
+
+        // Register in CATEGORY_META dynamically
+        CATEGORY_META[catName] = {
+          icon: selectedCatIcon || 'category',
+          color: '#0D9488',
+          bg: 'bg-teal-50 dark:bg-teal-950/40',
+          text: 'text-primary'
+        };
+
+        // Save into SpendMateStore categoryBudgets
+        const updates = {};
+        updates[catName] = amt;
+        window.SpendMateStore.setCategoryBudgets(updates);
+
+        closeAddCategoryModal();
+        renderCategoryBudgets();
+        renderBudgetStats();
+        window.SpendMateStore.showToast(`✅ "${catName}" added with ₹${amt.toLocaleString()} budget!`);
+      });
+
+      // Month selector
+      document.getElementById('monthSelectorBtn')?.addEventListener('click', () => {
+        window.SpendMateStore.showToast('Currently viewing active cycle: October 2024');
+      });
+    });
+  </script>
+</body></html>

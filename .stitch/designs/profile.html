@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>CampusCash · Student Profile &amp; Settings</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS v3 -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-error-container": "#93000a",
+            "inverse-on-surface": "#eaf1ff",
+            "outline": "#6d7a77",
+            "surface-bright": "#f8f9ff",
+            "surface-container": "#e5eeff",
+            "surface-container-high": "#dce9ff",
+            "surface-dim": "#cbdbf5",
+            "surface-container-highest": "#d3e4fe",
+            "on-primary": "#ffffff",
+            "secondary": "#006c49",
+            "primary-container": "#008378",
+            "error": "#ba1a1a",
+            "on-tertiary": "#ffffff",
+            "on-surface-variant": "#3d4947",
+            "tertiary-fixed": "#ffdcc3",
+            "secondary-container": "#6cf8bb",
+            "secondary-fixed": "#6ffbbe",
+            "outline-variant": "#bcc9c6",
+            "surface-tint": "#006a61",
+            "surface-container-low": "#eff4ff",
+            "secondary-fixed-dim": "#4edea3",
+            "on-surface": "#0b1c30",
+            "on-tertiary-container": "#fffbff",
+            "inverse-primary": "#6bd8cb",
+            "on-error": "#ffffff",
+            "surface-container-lowest": "#ffffff",
+            "surface": "#f8f9ff",
+            "on-primary-fixed-variant": "#005049",
+            "tertiary": "#8d4b00",
+            "on-background": "#0b1c30",
+            "primary-fixed": "#89f5e7",
+            "on-secondary-fixed-variant": "#005236",
+            "inverse-surface": "#213145",
+            "on-secondary-container": "#00714d",
+            "tertiary-fixed-dim": "#ffb77d",
+            "on-tertiary-fixed": "#2f1500",
+            "primary": "#00685f",
+            "background": "#f8f9ff",
+            "on-primary-container": "#f4fffc",
+            "on-secondary-fixed": "#002113",
+            "error-container": "#ffdad6",
+            "on-primary-fixed": "#00201d",
+            "tertiary-container": "#b15f00",
+            "on-secondary": "#ffffff",
+            "surface-variant": "#d3e4fe",
+            "primary-fixed-dim": "#6bd8cb",
+            "on-tertiary-fixed-variant": "#6e3900"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin": "1rem",
+            "space-xl": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1rem",
+            "gutter": "0.75rem",
+            "space-md": "0.75rem"
+          },
+          "fontFamily": {
+            "body-md": ["Inter"],
+            "label-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "currency-item": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "display": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "currency-display": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "title-lg": ["Plus Jakarta Sans"],
+            "title-md": ["Inter"]
+          },
+          "fontSize": {
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "currency-item": ["15px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "display": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "currency-display": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "title-lg": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "title-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    /* Hide scrollbars while preserving scrolling */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-[#F8FAFC] text-on-surface antialiased flex justify-center items-start min-h-screen">
+<!-- Mobile Frame Container (Compact 390px x 844px spec) -->
+<main class="w-full max-w-[390px] min-h-[844px] bg-[#F8FAFC] flex flex-col relative pb-28 shadow-xl overflow-x-hidden">
+<!-- Top System / App Bar -->
+<header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md px-margin h-14 flex items-center justify-between border-b border-[#E2E8F0]">
+<div class="flex items-center gap-2">
+<h1 class="text-headline-sm font-headline-sm text-on-surface font-bold tracking-tight">
+          Profile &amp; Settings
+        </h1>
+</div>
+<button aria-label="Support &amp; Help" class="w-9 h-9 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors duration-150 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[22px]" data-icon="help_outline">help_outline</span>
+</button>
+</header>
+<!-- Scrollable Canvas Content -->
+<div class="px-margin pt-space-md flex flex-col gap-space-lg">
+<!-- 1. Student Identity Card -->
+<section class="bg-white rounded-xl border border-[#E2E8F0] p-space-lg shadow-[0_1px_3px_rgba(15,23,42,0.04)] relative">
+<div class="flex items-start gap-space-md">
+<!-- Profile Avatar with Edit Badge -->
+<div class="relative shrink-0">
+<div class="w-16 h-16 rounded-full overflow-hidden border-2 border-primary/20 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Close up professional portrait of a cheerful 20-year-old male Indian university computer science student with neat dark hair and kind eyes wearing a casual collegiate navy blue crewneck sweater against a soft-lit campus library setting. Clean editorial lighting and sharp focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAkIt97h9Kuyk-HqD0s4i2GidSboTkN9B8xmGwVGhSK_4v93XgyrPDdWiAxWWwnwKpZVTaTbP_Rf0d4Y9KerQ60QD3FUMAxttcK1XWr262msvDg_dT4LdXZAOf_drhxkYp_E_DISaEDVR3OJikzcvIHxnkfbt4mKEN6juA_N8Vh2arhhZbI91bYS4y76TBEm5A1OWZ-Fx2W9EzEOLicbm6qz4AqyLxo6VAJSf4eAXs9z0Sl6cBQUGzA9HGGVkhNsYeD2CILgtucrw"/>
+</div>
+<button class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center shadow-sm active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[14px]" data-icon="edit">edit</span>
+</button>
+</div>
+<!-- Student Name & Core Info -->
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5 flex-wrap">
+<h2 class="text-title-lg font-headline-md text-on-surface truncate">Rahul Sharma</h2>
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<p class="text-body-sm font-body-sm text-outline truncate mt-0.5">rahul.sharma@university.edu</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant font-medium mt-1">B.Tech Computer Science · 3rd Year</p>
+</div>
+</div>
+<!-- Verified ID Tag & University Badges -->
+<div class="mt-space-md pt-space-sm border-t border-[#F1F5F9] flex flex-col gap-2">
+<div class="inline-flex items-center gap-1.5 self-start px-2.5 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-label-sm font-label-sm font-medium">
+<span class="material-symbols-outlined text-[14px]" data-icon="badge">badge</span>
+<span>ID: CS23B042 · Verified Student</span>
+</div>
+<div class="grid grid-cols-2 gap-2 mt-1">
+<div class="bg-[#F8FAFC] rounded-lg p-2.5 border border-[#E2E8F0] flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="calendar_month">calendar_month</span>
+<div class="min-w-0">
+<span class="text-[10px] uppercase font-semibold text-outline block leading-none">Term</span>
+<span class="text-body-sm font-title-md text-on-surface truncate block mt-0.5">Fall 2024</span>
+</div>
+</div>
+<div class="bg-[#F8FAFC] rounded-lg p-2.5 border border-[#E2E8F0] flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="apartment">apartment</span>
+<div class="min-w-0">
+<span class="text-[10px] uppercase font-semibold text-outline block leading-none">Campus</span>
+<span class="text-body-sm font-title-md text-on-surface truncate block mt-0.5">Hostel Block B</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. Appearance & Theme Settings -->
+<section class="flex flex-col gap-2">
+<h3 class="text-label-md font-label-md uppercase tracking-wider text-outline px-1">Appearance</h3>
+<div class="bg-white rounded-xl border border-[#E2E8F0] p-1.5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] grid grid-cols-3 gap-1">
+<!-- Light (Active) -->
+<button class="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-lg bg-primary/10 border border-primary text-primary font-semibold text-body-sm transition-all shadow-xs" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="light_mode" style="font-variation-settings: 'FILL' 1;">light_mode</span>
+<span>Light</span>
+</button>
+<!-- Dark -->
+<button class="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-lg text-on-surface-variant hover:bg-[#F8FAFC] text-body-sm transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="dark_mode">dark_mode</span>
+<span>Dark</span>
+</button>
+<!-- System -->
+<button class="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-lg text-on-surface-variant hover:bg-[#F8FAFC] text-body-sm transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="settings_brightness">settings_brightness</span>
+<span>System</span>
+</button>
+</div>
+</section>
+<!-- 3. Finance & Budget Preferences -->
+<section class="flex flex-col gap-2">
+<h3 class="text-label-md font-label-md uppercase tracking-wider text-outline px-1">Budget &amp; Alerts</h3>
+<div class="bg-white rounded-xl border border-[#E2E8F0] divide-y divide-[#F1F5F9] shadow-[0_1px_3px_rgba(15,23,42,0.04)] overflow-hidden">
+<!-- Monthly Allowance Row -->
+<div class="p-space-lg flex items-center justify-between">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-full bg-[#F1F5F9] flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+<div>
+<p class="text-title-md font-title-md text-on-surface">Monthly Allowance</p>
+<p class="text-body-sm font-body-sm text-outline">Allocated by Guardian</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-currency-item font-currency-item text-primary">₹6,000</span>
+<button class="px-2.5 py-1 text-label-sm font-label-sm font-semibold rounded-md bg-[#F1F5F9] text-on-surface hover:bg-[#E2E8F0] transition-colors">
+                Edit
+              </button>
+</div>
+</div>
+<!-- Daily Spending Alert -->
+<div class="p-space-lg flex items-center justify-between">
+<div class="flex items-center gap-space-md pr-3">
+<div class="w-10 h-10 rounded-full bg-[#F1F5F9] flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]" data-icon="notifications_active">notifications_active</span>
+</div>
+<div>
+<p class="text-title-md font-title-md text-on-surface">Daily Spending Alert</p>
+<p class="text-body-sm font-body-sm text-outline">Alert when crossing ₹78/day limit</p>
+</div>
+</div>
+<!-- Android Toggle ON -->
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-[#CBD5E1] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-[#CBD5E1] after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Budget Overrun Warning -->
+<div class="p-space-lg flex items-center justify-between">
+<div class="flex items-center gap-space-md pr-3">
+<div class="w-10 h-10 rounded-full bg-[#F1F5F9] flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]" data-icon="trending_up">trending_up</span>
+</div>
+<div>
+<p class="text-title-md font-title-md text-on-surface">Approaching 80% Limit</p>
+<p class="text-body-sm font-body-sm text-outline">Pushes mid-month throttle nudge</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-[#CBD5E1] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-[#CBD5E1] after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Campus Split Ledger -->
+<div class="p-space-lg flex items-center justify-between">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-full bg-[#F1F5F9] flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]" data-icon="groups">groups</span>
+</div>
+<div>
+<p class="text-title-md font-title-md text-on-surface">Campus Split Ledger</p>
+<p class="text-body-sm font-body-sm text-outline">Hostel &amp; Mess auto-settlements</p>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-secondary-container text-on-secondary-container">
+              Enabled
+            </span>
+</div>
+</div>
+</section>
+<!-- 4. Security & Privacy -->
+<section class="flex flex-col gap-2">
+<h3 class="text-label-md font-label-md uppercase tracking-wider text-outline px-1">Security &amp; Privacy</h3>
+<div class="bg-white rounded-xl border border-[#E2E8F0] divide-y divide-[#F1F5F9] shadow-[0_1px_3px_rgba(15,23,42,0.04)] overflow-hidden">
+<!-- Biometric Unlock -->
+<div class="p-space-lg flex items-center justify-between">
+<div class="flex items-center gap-space-md pr-3">
+<div class="w-10 h-10 rounded-full bg-[#F1F5F9] flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]" data-icon="fingerprint">fingerprint</span>
+</div>
+<div>
+<p class="text-title-md font-title-md text-on-surface">Biometric Unlock</p>
+<p class="text-body-sm font-body-sm text-outline">Fingerprint / Face ID for payments</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-[#CBD5E1] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-[#CBD5E1] after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- App PIN Lock -->
+<div class="p-space-lg flex items-center justify-between cursor-pointer hover:bg-[#F8FAFC] transition-colors">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-full bg-[#F1F5F9] flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]" data-icon="pin">pin</span>
+</div>
+<div>
+<p class="text-title-md font-title-md text-on-surface">Change 4-Digit Security PIN</p>
+<p class="text-body-sm font-body-sm text-outline">Active and enforced</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px]" data-icon="chevron_right">chevron_right</span>
+</div>
+<!-- Hide Balances -->
+<div class="p-space-lg flex items-center justify-between">
+<div class="flex items-center gap-space-md pr-3">
+<div class="w-10 h-10 rounded-full bg-[#F1F5F9] flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]" data-icon="visibility_off">visibility_off</span>
+</div>
+<div>
+<p class="text-title-md font-title-md text-on-surface">Hide Balances on Launch</p>
+<p class="text-body-sm font-body-sm text-outline">Privacy in crowded lecture halls</p>
+</div>
+</div>
+<!-- Android Toggle OFF -->
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-[#CBD5E1] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-[#CBD5E1] after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</section>
+<!-- 5. Data & Backup -->
+<section class="flex flex-col gap-2">
+<h3 class="text-label-md font-label-md uppercase tracking-wider text-outline px-1">Data &amp; Backup</h3>
+<div class="bg-white rounded-xl border border-[#E2E8F0] divide-y divide-[#F1F5F9] shadow-[0_1px_3px_rgba(15,23,42,0.04)] overflow-hidden">
+<!-- Google Drive Sync -->
+<div class="p-space-lg flex items-center justify-between">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-full bg-[#F1F5F9] flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]" data-icon="cloud_sync">cloud_sync</span>
+</div>
+<div>
+<p class="text-title-md font-title-md text-on-surface">Google Drive Backup</p>
+<p class="text-body-sm font-body-sm text-outline">Last synced today, 11:42 AM</p>
+</div>
+</div>
+<button class="px-3 py-1.5 rounded-lg border border-[#CBD5E1] text-label-sm font-label-sm font-semibold text-on-surface hover:bg-[#F1F5F9] active:scale-95 transition-all">
+              Sync Now
+            </button>
+</div>
+<!-- Export All Expense Data -->
+<div class="p-space-lg flex items-center justify-between cursor-pointer hover:bg-[#F8FAFC] transition-colors">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-full bg-[#F1F5F9] flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]" data-icon="file_download">file_download</span>
+</div>
+<div>
+<p class="text-title-md font-title-md text-on-surface">Export All Expense Data</p>
+<p class="text-body-sm font-body-sm text-outline">CSV &amp; PDF reports for parents/wardens</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px]" data-icon="download">download</span>
+</div>
+<!-- Reset Academic Term Ledger -->
+<div class="p-space-lg flex items-center justify-between cursor-pointer hover:bg-error-container/30 transition-colors">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-full bg-[#FEE2E2] flex items-center justify-center text-error shrink-0">
+<span class="material-symbols-outlined text-[20px]" data-icon="delete_forever">delete_forever</span>
+</div>
+<div>
+<p class="text-title-md font-title-md text-error">Reset Academic Term Ledger</p>
+<p class="text-body-sm font-body-sm text-outline">Archive past logs and restart fresh</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-error text-[20px]" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+</section>
+<!-- 6. About & Campus Support -->
+<section class="flex flex-col gap-2">
+<h3 class="text-label-md font-label-md uppercase tracking-wider text-outline px-1">About</h3>
+<div class="bg-white rounded-xl border border-[#E2E8F0] p-space-lg shadow-[0_1px_3px_rgba(15,23,42,0.04)] flex flex-col gap-4">
+<!-- App Info Badge -->
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-xl bg-primary flex items-center justify-center text-white shadow-xs">
+<span class="material-symbols-outlined text-[28px]" data-icon="account_balance">account_balance</span>
+</div>
+<div>
+<h4 class="text-title-md font-headline-sm text-on-surface font-bold">CampusCash</h4>
+<p class="text-body-sm font-body-sm text-primary font-medium">Track. Plan. Save.</p>
+<p class="text-[11px] font-body-sm text-outline">Version 1.4.2 (Build 204)</p>
+</div>
+</div>
+<div class="h-px bg-[#F1F5F9] -mx-4"></div>
+<!-- Quick Links -->
+<div class="flex flex-col gap-3">
+<a class="flex items-center justify-between text-body-sm font-body-sm text-on-surface hover:text-primary transition-colors" href="#">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-outline" data-icon="school">school</span>
+<span>Campus Ambassador Program</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[18px]" data-icon="open_in_new">open_in_new</span>
+</a>
+<a class="flex items-center justify-between text-body-sm font-body-sm text-on-surface hover:text-primary transition-colors" href="#">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-outline" data-icon="policy">policy</span>
+<span>Privacy Policy &amp; Terms of Service</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[18px]" data-icon="chevron_right">chevron_right</span>
+</a>
+<a class="flex items-center justify-between text-body-sm font-body-sm text-on-surface hover:text-primary transition-colors" href="#">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-outline" data-icon="star">star</span>
+<span>Rate on Play Store</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</div>
+</section>
+</div>
+<!-- 7. Shared Component: BottomNavBar (Active: Profile) -->
+<!-- Executing Shared Components JSON tokens precisely -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-gutter h-16 pb-safe bg-surface-container-lowest dark:bg-inverse-surface border-t border-outline-variant/30 dark:border-outline/20">
+<!-- Home (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-3 py-1 hover:text-primary dark:hover:text-primary-fixed transition-colors duration-150 active:scale-95" href="index.html">
+<span class="material-symbols-outlined text-[20px]" data-icon="home">home</span>
+<span class="text-label-sm font-label-sm mt-0.5">Home</span>
+</a>
+<!-- Expenses (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-3 py-1 hover:text-primary dark:hover:text-primary-fixed transition-colors duration-150 active:scale-95" href="expenses.html">
+<span class="material-symbols-outlined text-[20px]" data-icon="receipt_long">receipt_long</span>
+<span class="text-label-sm font-label-sm mt-0.5">Expenses</span>
+</a>
+<!-- Analytics (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-3 py-1 hover:text-primary dark:hover:text-primary-fixed transition-colors duration-150 active:scale-95" href="analytics.html">
+<span class="material-symbols-outlined text-[20px]" data-icon="bar_chart">bar_chart</span>
+<span class="text-label-sm font-label-sm mt-0.5">Analytics</span>
+</a>
+<!-- Budget (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-3 py-1 hover:text-primary dark:hover:text-primary-fixed transition-colors duration-150 active:scale-95" href="budget.html">
+<span class="material-symbols-outlined text-[20px]" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="text-label-sm font-label-sm mt-0.5">Budget</span>
+</a>
+<!-- Profile (ACTIVE - Mapped strictly per semantic lock) -->
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-full px-3 py-1 font-semibold hover:text-primary dark:hover:text-primary-fixed transition-colors duration-150 active:scale-95" href="profile.html">
+<span class="material-symbols-outlined text-[20px]" data-icon="person" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="text-label-sm font-label-sm mt-0.5">Profile</span>
+</a>
+</nav>
+</main>
+</body></html>
